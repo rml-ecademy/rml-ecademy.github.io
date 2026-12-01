@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildSextant } from './sextant.js';
 import { PARTS, PART_BY_ID } from './parts.js';
+import { createSky, BODIES } from './sky.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('c'), stage = $('stage');
@@ -22,7 +23,7 @@ Object.assign(key.shadow.camera, { left: -17, right: 17, top: 12, bottom: -24, n
 const rim = new THREE.DirectionalLight(0xffffff, 0.8); rim.position.set(14, 6, -26); scene.add(rim);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8894a3, 0.55));
 
-const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 600);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 1200);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = 0.09;
 controls.minDistance = 4; controls.maxDistance = 140;
@@ -31,6 +32,7 @@ controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 const sx = buildSextant(renderer);
 scene.add(sx.root);
 const CENTER = new THREE.Vector3(-0.2, -8.3, 0.3), RADIUS = 12.6;
+const sky = createSky(scene, camera, sx);
 
 // ---------- part bookkeeping ----------
 function ownMeshes(group, includeChildParts, out = []) {
@@ -65,7 +67,7 @@ function flyTo(target, dir, radius, ms = 750) {
   if (ms <= 0) { camera.position.copy(pos); controls.target.copy(target); controls.update(); camTween = null; return; }
   camTween = { t0: performance.now(), ms, p0: camera.position.clone(), p1: pos, q0: controls.target.clone(), q1: target.clone() };
 }
-const VIEWS = { front: [0, 0, 1], rear: [0, 0, -1], side: [1, 0.04, 0.04], quarter: [-0.5, 0.22, 1] };
+const VIEWS = { front: [0, 0, 1], rear: [0, 0, -1], side: [1, 0.04, 0.04], quarter: [-0.5, 0.22, 1], sea: [0.62, -0.2, 1], sky: [0.85, -0.5, 0.42] };
 function setView(name, ms) { flyTo(CENTER, VIEWS[name] || VIEWS.front, explodeTarget ? RADIUS * 1.45 : RADIUS, ms); }
 
 // ---------- selection ----------
@@ -143,7 +145,20 @@ $('tXray').onclick = () => { xray = !xray; setToggle($('tXray'), xray); applyLoo
 $('tExplode').onclick = () => setExplode(!explodeTarget);
 function setExplode(on) { explodeTarget = on ? 1 : 0; setToggle($('tExplode'), !!on); if (!selected) setView('quarter'); }
 document.querySelectorAll('#views [data-view]').forEach(b => b.onclick = () => { select(null, false); setView(b.dataset.view); });
-$('reset').onclick = () => { select(null, false); setExplode(false); setReading(0, 0); setView('quarter'); };
+$('reset').onclick = () => { select(null, false); setExplode(false); setReading(0, 0); setView(sky.body ? 'sea' : 'quarter'); };
+
+// ---------- sky: sea, horizon, body, rays, telescope view ----------
+const scope = $('scope'), scopeBox = $('scopeBox'), scopeMsg = $('scopeMsg');
+function setSky(k, fly = true) {
+  sky.setBody(k);
+  document.querySelectorAll('#sky [data-body]').forEach(b => b.classList.toggle('on', b.dataset.body === (sky.body || 'off')));
+  scopeBox.style.display = sky.body ? '' : 'none'; $('tRays').style.display = sky.body ? '' : 'none';
+  stage.classList.toggle('sea', !!sky.body);
+  camera.fov = sky.body ? 40 : 32; camera.updateProjectionMatrix();
+  if (fly) { select(null, false); setView(sky.body ? 'sea' : 'quarter'); }
+}
+document.querySelectorAll('#sky [data-body]').forEach(b => b.onclick = () => setSky(b.dataset.body === 'off' ? null : b.dataset.body));
+$('tRays').onclick = () => { sky.setRays(!sky.rays); setToggle($('tRays'), sky.rays); };
 
 // ---------- instrument state ----------
 // deg: whole degrees held by the rack tooth. min: minutes shown on the drum.
@@ -220,6 +235,12 @@ function tick(now) {
     if (k >= 1) camTween = null;
   }
   controls.update();
+  if (sky.body) {
+    sky.update(s, now);
+    const size = Math.round(scope.clientWidth * Math.min(window.devicePixelRatio || 1, 2)); if (size && scope.width !== size) { scope.width = scope.height = size; }
+    const r = sky.drawScope(scope, s);
+    if (r && scopeMsg.textContent !== r.msg) { scopeMsg.textContent = r.msg; scopeBox.classList.toggle('ok', r.ok); }
+  }
   // highlight pulse + floating name tag
   if (selected) {
     const pulse = 0.28 + 0.2 * Math.sin(now / 260);
@@ -234,7 +255,7 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 
-applyLook(); renderInfo(); sync(); setView('quarter', 0);
+applyLook(); renderInfo(); sync(); setSky('sun', false); setView('sea', 0);
 requestAnimationFrame(tick);
 
 // small scripting surface used for review renders and for SX-2 to build on
@@ -246,6 +267,7 @@ window.SX1 = {
   shade: (k, i, on) => { const g = sx.shades[k][i]; g.userData.target = on ? 1 : 0; },
   look: (target, dir, radius) => flyTo(new THREE.Vector3(...target), dir, radius, 0),
   shot: on => document.body.classList.toggle('shot', !!on),
+  sky: (k, fly = false) => setSky(k, fly), skyApi: sky, bodies: BODIES,
   center: id => { sx.root.updateMatrixWorld(true); const c = partBox(id).getCenter(new THREE.Vector3()); return [c.x, c.y, c.z]; },
   sextant: sx, three: THREE,
 };

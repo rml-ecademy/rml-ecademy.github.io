@@ -19,6 +19,15 @@ header small{font-size:11px;opacity:.7}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #tag{position:absolute;left:0;top:0;transform:translate(-50%,-125%);background:var(--navy);color:#fff;font-weight:600;font-size:13px;padding:5px 10px;border-radius:4px;pointer-events:none;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #tag:after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--navy)}
+#sky{position:absolute;right:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;max-width:60%}
+#sky span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#stage.sea #sky span,#stage.sea #hint{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#scopeBox{position:absolute;right:12px;bottom:12px;width:250px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#scopeBox .cap{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+#scope{width:100%;aspect-ratio:1;display:block;border-radius:50%}
+#scopeMsg{font-size:13.5px;line-height:1.35;margin-top:7px;font-weight:600;color:var(--ink);min-height:3.9em}
+#scopeBox.ok{border-color:#2fb56a;box-shadow:0 0 0 3px rgba(47,181,106,.35),0 4px 16px rgba(0,0,0,.18)}
+#scopeBox.ok #scopeMsg{color:#11703c}
 #hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
 #views{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px)}
 button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:13px;cursor:pointer;touch-action:manipulation}
@@ -49,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .mv .row{display:flex;gap:6px;align-items:center}
 .mv input[type=range]{flex:1;min-width:0;height:28px;accent-color:var(--navy)}
 #toggles{grid-column:2 / span 2;display:flex;flex-wrap:wrap;gap:6px}
-body.shot header,body.shot #side,body.shot #ctrl,body.shot #views,body.shot #hint,body.shot #tag{display:none!important}
+body.shot header,body.shot #side,body.shot #ctrl,body.shot #views,body.shot #hint,body.shot #tag,body.shot #sky{display:none!important}
 body.shot #app{grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:"stage"}
 @media (max-width:860px){
   #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"head" "side" "stage" "info" "ctrl"}
@@ -70,20 +79,29 @@ body.shot #app{grid-template-columns:1fr;grid-template-rows:1fr;grid-template-ar
   #toggles button{flex:none;white-space:nowrap}
   .mv label em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #toggles{grid-column:auto}
-  #views{left:8px;top:8px}
+  #views{left:8px;top:8px;right:8px;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #views button{flex:none;white-space:nowrap}
   #views button,#toggles button{padding:6px 9px;font-size:12px}
   #hint{display:none}
+  #sky{right:8px;top:46px;left:8px;max-width:none;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #sky button{flex:none;white-space:nowrap}
+  #sky button{padding:6px 9px;font-size:12px}
+  #scopeBox{width:132px;right:6px;bottom:6px;padding:5px 6px 6px}
+  #scopeBox .cap{display:none}
+  #scopeMsg{font-size:11px;min-height:0;margin-top:4px}
 }
 </style>
 </head>
 <body>
 <div id="app">
-  <header><b>ECADEMY</b><span>Sextant Trainer &middot; SX-1 &middot; The instrument and its parts</span><div class="sp"></div><small>Training model only</small></header>
+  <header><b>ECADEMY</b><span>3D Sextant Trainer &middot; The instrument, its parts and bringing a body down to the horizon</span><div class="sp"></div><small>Training model only</small></header>
   <div id="stage">
     <canvas id="c" tabindex="0" aria-label="3D sextant. Drag to rotate, pinch or scroll to zoom, tap a part to learn about it."></canvas>
     <div id="views">
-      <button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="quarter">3/4 view</button><button id="reset">Reset</button>
+      <button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="quarter">3/4 view</button><button data-view="sky" id="vSky">Look at the sky</button><button id="reset">Reset</button>
     </div>
+    <div id="sky"><span>Sky</span><button data-body="sun">Sun</button><button data-body="moon">Moon</button><button data-body="star">Star</button><button data-body="off">Off</button><button id="tRays" class="on" aria-pressed="true">Light rays</button></div>
+    <div id="scopeBox"><div class="cap">Through the telescope</div><canvas id="scope" aria-label="View through the telescope"></canvas><div id="scopeMsg" aria-live="polite"></div></div>
     <div id="tag"></div>
     <div id="hint">Drag to rotate &middot; Scroll or pinch to zoom &middot; Right-drag or two fingers to pan &middot; Tap a part</div>
   </div>
