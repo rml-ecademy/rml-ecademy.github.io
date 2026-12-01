@@ -145,7 +145,7 @@ export function createSky(scene, camera, sx) {
     image.scale.setScalar(2 * DIST * Math.tan(rShow * D2R));
     image.material.opacity = gap < -2 * rShow - 0.5 ? 0.25 : 1;
     image.material.depthTest = !eyeMode; image.renderOrder = eyeMode ? 20 : -8;
-    tagPos.image.copy(image.position); tagPos.real.copy(sprites[b.kind].position); tagPos.imageVisible = s > 0.5;
+    tagPos.image.copy(image.position); tagPos.real.copy(sprites[b.kind].position); tagPos.imageVisible = s > 0.5 && Math.abs(gap) > 2.5;      // label steps aside near the horizon so the contact is clear
     image.visible = s > 0.2 || eyeMode;
     // dotted arc from the real body down to its image
     const pa = pathGeo.attributes.position; path.visible = !eyeMode && s > 0.5;

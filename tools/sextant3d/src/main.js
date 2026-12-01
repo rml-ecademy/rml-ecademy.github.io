@@ -332,7 +332,7 @@ function tick(now) {
     const el = $(id); let show = !!sky.body && !sky.eye && (key === 'real' || sky.tagPos.imageVisible);
     if (show) { v3.copy(sky.tagPos[key]).project(camera); show = v3.z < 1 && Math.abs(v3.x) < 0.98 && Math.abs(v3.y) < 0.98; if (show) { el.style.left = ((v3.x + 1) / 2 * stage.clientWidth) + 'px'; el.style.top = ((1 - v3.y) / 2 * stage.clientHeight) + 'px'; } }
     el.style.display = show ? 'block' : 'none';
-    if (show && sky.body) el.textContent = key === 'real' ? 'Real ' + BODIES[sky.body].name : BODIES[sky.body].name + ' as the sextant shows it';
+    if (show && sky.body) el.textContent = key === 'real' ? 'Real ' + BODIES[sky.body].name : BODIES[sky.body].name + ' in the sextant';
   }
   const sOpt = ieOn ? s - err.ie / 60 : s;            // what the mirrors really do once the index error is in play
   { const size = Math.round(scope.clientWidth * Math.min(window.devicePixelRatio || 1, 2)); if (size && scope.width !== size) { scope.width = scope.height = size; } }
