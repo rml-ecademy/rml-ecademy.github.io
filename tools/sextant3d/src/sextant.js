@@ -167,10 +167,17 @@ export function buildSextant(renderer) {
   const n0 = Math.atan2(d1[1], d1[0] - 1);                 // index mirror normal at 0 deg
   const MZ = DIM.mirrorZ;
 
+  function adjScrew(parent, y, z, name) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.55, 20), M.steel());
+    m.rotation.order = 'ZYX'; m.rotation.z = -Math.PI / 2; m.position.set(-0.47, y, z); m.name = name;
+    const slot = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 0.07), std({ color: 0x15171a, roughness: 0.6 })); slot.position.y = -0.275; slot.name = name + '_slot'; m.add(slot);
+    parent.add(m); return m;
+  }
+  const adj = {};
   // ================= HORIZON MIRROR (fixed) =================
   const horizonMirror = part('horizonMirror', root, [-1.5, 0, 7]);
   {
-    const g = new THREE.Group(); g.position.set(H[0], H[1], 0); g.rotation.z = n0 + Math.PI; horizonMirror.add(g);
+    const g = new THREE.Group(); g.rotation.order = 'ZYX'; g.position.set(H[0], H[1], 0); g.rotation.z = n0 + Math.PI; horizonMirror.add(g); adj.horizonGroup = g;
     const b = M.brass(); const w = 3.0, zb = 0.7, zt = 3.7;
     add(g, box(M.mirror(), 0.1, w, MZ - zb, -0.05, 0, (MZ + zb) / 2), 'horizon_mirror_silvered_half');
     add(g, box(M.glass(), 0.1, w, zt - MZ, -0.05, 0, (zt + MZ) / 2), 'horizon_mirror_clear_half');
@@ -178,7 +185,7 @@ export function buildSextant(renderer) {
     for (const y of [-w / 2 - 0.1, w / 2 + 0.1]) add(g, box(b, 0.3, 0.2, zt - zb + 0.3, -0.08, y, (zt + zb) / 2), 'horizon_mirror_frame_side');
     add(g, box(b, 0.3, w + 0.4, 0.2, -0.08, 0, zt + 0.1), 'horizon_mirror_frame_top');
     add(g, box(b, 0.9, 2.2, zb - ZF, -0.2, 0, (zb + ZF) / 2), 'horizon_mirror_base');
-    for (const y of [-0.9, 0.9]) add(g, cyl(b, 0.16, 0.5, -0.45, y, 1.2, 'x', 16), 'horizon_mirror_adjusting_screw');
+    adj.horizonScrewNear = adjScrew(g, 0, 0.98, 'horizon_mirror_screw_near_frame'); adj.horizonScrewFar = adjScrew(g, 0, 1.95, 'horizon_mirror_screw_far_from_frame');
   }
 
   // ================= SHADES =================
@@ -253,14 +260,14 @@ export function buildSextant(renderer) {
   // ---- index mirror (rides on the arm, exactly over the pivot) ----
   const indexMirror = part('indexMirror', indexArm, [0, 0, 4]);
   {
-    const g = new THREE.Group(); g.rotation.z = n0 - 30 * D2R; indexMirror.add(g);
+    const g = new THREE.Group(); g.rotation.order = 'ZYX'; g.rotation.z = n0 - 30 * D2R; indexMirror.add(g); adj.indexGroup = g;
     const b = M.brass(); const w = 4.2, zb = 0.75, zt = 3.65;
     add(g, box(M.mirror(), 0.1, w, zt - zb, -0.05, 0, (zt + zb) / 2), 'index_mirror_glass');
     add(g, box(b, 0.14, w + 0.3, zt - zb + 0.2, -0.17, 0, (zt + zb) / 2), 'index_mirror_backing');
     add(g, box(b, 0.3, w + 0.4, 0.2, -0.08, 0, zt + 0.1), 'index_mirror_frame_top');
     for (const y of [-w / 2 - 0.1, w / 2 + 0.1]) add(g, box(b, 0.3, 0.2, zt - zb + 0.3, -0.08, y, (zt + zb) / 2), 'index_mirror_frame_side');
     add(g, box(b, 0.9, w + 0.4, zb - ZA - TA, -0.2, 0, (zb + ZA + TA) / 2), 'index_mirror_base');
-    add(g, cyl(b, 0.16, 0.5, -0.45, 0, 1.3, 'x', 16), 'index_mirror_adjusting_screw');
+    adj.indexScrew = adjScrew(g, 0, 2.2, 'index_mirror_adjusting_screw');
   }
 
   // ---- worm carrier: tangent screw + drum; drops slightly when the clamp is squeezed ----
@@ -358,5 +365,5 @@ export function buildSextant(renderer) {
   }
   setAngle(0, 0); setClamp(0);
 
-  return { root, parts, arrowList, shades: { index: indexShadeList, horizon: horizonShadeList }, setAngle, setClamp, setExplode, updateShades, state };
+  return { root, parts, adj, n0, arrowList, shades: { index: indexShadeList, horizon: horizonShadeList }, setAngle, setClamp, setExplode, updateShades, state };
 }

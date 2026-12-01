@@ -144,7 +144,7 @@ function applyLook() {
   for (const p of PARTS) for (const m of partMeshes[p.id]) {
     const mat = m.material;
     const tinted = learning && p.color && !mat.transparent_glass;
-    const isOptic = /glass|silvered|clear|lens/.test(m.name) || m.userData.baseTransparent;
+    const isOptic = /glass|silvered|clear|lens|screw/.test(m.name) || m.userData.baseTransparent;
     if (!isOptic) {
       if (learning && p.color) mat.color.set(p.color).lerp(m.userData.baseColor, mat.map ? 0.0 : 0.12);
       else mat.color.copy(m.userData.baseColor);
@@ -203,7 +203,18 @@ function guideTick(gs, s, sOpt, dt) {
     guideOk(gs, ok);
   }
 }
-function endDemo() { gDemo = null; const b = $('gShow'); if (b) { b.disabled = false; b.textContent = 'Show me again'; } const st = $('gStatus'); if (st && !gDone[STEPS[guide].id]) { st.textContent = 'Now you do it. Copy what you just saw.'; st.className = 'do'; } }
+let auto = false, autoT = 0;
+function startDemo() {
+  const gs = STEPS[guide], b = $('gShow'); if (gs.err) err[gs.err] = ERR0[gs.err]; if (gs.id === 'ie') setReading(0, 0);
+  gDemo = { t0: performance.now() }; if (b) { b.disabled = true; b.textContent = 'Watch\u2026'; }
+  const st = $('gStatus'); if (st) { st.textContent = auto ? 'Sample: watch the guide do it. The next check follows by itself.' : 'Watch the guide do it.'; st.className = ''; }
+}
+function endDemo() { gDemo = null;
+  if (auto) { autoT = setTimeout(() => { if (!auto || guide === null) return; if (STEPS[guide].id !== 'shade') { enterStep(guide + 1); startDemo(); } else { auto = false; enterStep(1); const st = $('gStatus'); if (st) { st.textContent = 'That was the sample of all four checks. Now it is your turn. Start with Check 1.'; st.className = 'do'; } } }, 900); } const b = $('gShow'); if (b) { b.disabled = false; b.textContent = 'Show me again'; } const st = $('gStatus'); if (st && !gDone[STEPS[guide].id]) { st.textContent = 'Now you do it. Copy what you just saw.'; st.className = 'do'; } }
+function mirrorView(a, at, sg = 1) {      // a: world angle of the mirror normal; view from behind and along the mirror
+  const L = [-Math.sin(a), Math.cos(a)], B = [-Math.cos(a), -Math.sin(a)];
+  flyTo(new THREE.Vector3(at[0], at[1], 2.1), [sg * L[0] + B[0] * 0.5, sg * L[1] + B[1] * 0.5, 0.6], 3.6);
+}
 function renderGuide() {
   const gs = STEPS[guide], last = guide === STEPS.length - 1, needs = gs.id !== 'intro' && gs.id !== 'done';
   let h = `<div class="gstep">Step ${guide + 1} of ${STEPS.length}</div><h3>${gs.title}</h3>${gs.html}`;
@@ -217,23 +228,26 @@ function enterStep(i) {
   guide = i; gDemo = null; const gs = STEPS[i]; document.body.classList.add('guiding'); setToggle($('startGuide'), true);
   for (const k of ['index', 'horizon']) sx.shades[k].forEach(g => g.userData.target = 0);
   if (gs.id === 'intro') { setSky(null, false); setView('quarter'); select(null, false); }
-  if (gs.id === 'perp') { err.perp = ERR0.perp; setSky(null, false); setReading(35, 0); select('indexMirror'); }
-  if (gs.id === 'side') { err.side = ERR0.side; setSky('star', false); setReading(0, 0); select('horizonMirror'); }
+  if (gs.id === 'perp') { err.perp = ERR0.perp; setSky(null, false); setReading(35, 0); select('indexMirror', false); mirrorView(sx.n0 - 17.5 * Math.PI / 180, [0, 0], -1); }
+  if (gs.id === 'side') { err.side = ERR0.side; setSky('star', false); setReading(0, 0); select('horizonMirror', false); mirrorView(sx.n0 + Math.PI, DIM.H); }
   if (gs.id === 'ie') { ieOn = true; setSky('sun', false); setReading(0, 0); select('drum'); }
   if (gs.id === 'shade') { setSky('lowsun', false); const t = targetReading(BODIES.lowsun) * 60 + (ieOn ? err.ie : 0); setReading(Math.floor(t / 60), t - Math.floor(t / 60) * 60); select(null, false); setView('eye'); }
   if (gs.id === 'done') { setSky('sun', false); setReading(0, 0); select(null, false); setView('sky'); }
   scopeBox.style.display = (sky.body || gs.id !== 'intro') ? '' : 'none';
+  scopeBox.querySelector('.cap').textContent = gs.id === 'perp' ? 'Looking into the index mirror' : 'Through the telescope';
   renderGuide();
 }
-function exitGuide() { guide = null; gDemo = null; document.body.classList.remove('guiding'); setToggle($('startGuide'), false); scopeBox.style.display = sky.body ? '' : 'none'; select(null, false); renderInfo(); if (!sky.body) setSky('sun', true); else setView('sky'); }
+function exitGuide() { scopeBox.querySelector('.cap').textContent = 'Through the telescope'; auto = false; clearTimeout(autoT); guide = null; gDemo = null; document.body.classList.remove('guiding'); setToggle($('startGuide'), false); scopeBox.style.display = sky.body ? '' : 'none'; select(null, false); renderInfo(); if (!sky.body) setSky('sun', true); else setView('sky'); }
 $('startGuide').onclick = () => guide === null ? enterStep(0) : exitGuide();
 $('info').addEventListener('click', e => {
   const b = e.target.closest('[data-g]'); if (!b || guide === null) return; const a = b.dataset.g, gs = STEPS[guide];
+  if (a !== 'auto') { auto = false; clearTimeout(autoT); }
   if (a === 'next') { if (guide === STEPS.length - 1) exitGuide(); else enterStep(guide + 1); }
   else if (a === 'back') enterStep(Math.max(0, guide - 1));
   else if (a === 'exit') exitGuide();
   else if (a === 'flip') { err.ie = err.ie >= 0 ? -2.6 : 2.4; ERR0.ie = err.ie; delete gDone.ie; setReading(0, 0); renderGuide(); }
-  else if (a === 'show') { if (gs.err) err[gs.err] = ERR0[gs.err]; if (gs.id === 'ie') setReading(0, 0); gDemo = { t0: performance.now() }; b.disabled = true; b.textContent = 'Watch\u2026'; const st = $('gStatus'); if (st) { st.textContent = 'Watch the guide do it.'; st.className = ''; } }
+  else if (a === 'show') startDemo();
+  else if (a === 'auto') { auto = true; enterStep(1); startDemo(); }
 });
 $('info').addEventListener('input', e => { if (e.target.id === 'gSlider' && guide !== null && !gDemo) err[STEPS[guide].err] = +e.target.value; });
 
@@ -324,6 +338,10 @@ function tick(now) {
   { const size = Math.round(scope.clientWidth * Math.min(window.devicePixelRatio || 1, 2)); if (size && scope.width !== size) { scope.width = scope.height = size; } }
   if (sky.body) sky.update(sOpt, now);
   const gs = guide !== null ? STEPS[guide] : null;
+  { const pv = gs && gs.id === 'perp' ? err.perp : 0, sv = gs && gs.id === 'side' ? err.side : 0, A = sx.adj, pulse = 0.35 + 0.3 * Math.sin(now / 200);
+    A.indexGroup.rotation.y = pv * 1.6 * Math.PI / 180; A.indexScrew.rotation.y = pv * 0.9; A.indexScrew.material.emissive.setRGB(pv || (gs && gs.id === 'perp') ? pulse : 0, pv || (gs && gs.id === 'perp') ? pulse * 0.45 : 0, 0);
+    A.horizonGroup.rotation.y = sv * 1.6 * Math.PI / 180; A.horizonScrewFar.rotation.y = sv * 0.9; A.horizonScrewFar.material.emissive.setRGB(gs && gs.id === 'side' ? pulse : 0, gs && gs.id === 'side' ? pulse * 0.45 : 0, 0);
+    A.horizonScrewNear.material.emissive.setRGB(gs && gs.id === 'ie' ? pulse * 0.5 : 0, gs && gs.id === 'ie' ? pulse * 0.22 : 0, 0); }
   if (gs) guideTick(gs, s, sOpt, dt);
   if (sky.body && !(gs && (gs.id === 'perp' || gs.id === 'side' || gs.id === 'ie'))) {
     const r = sky.drawScope(scope, sOpt);
@@ -336,7 +354,7 @@ function tick(now) {
   // highlight pulse + floating name tag
   if (selected) {
     const pulse = 0.28 + 0.2 * Math.sin(now / 260);
-    for (const m of partMeshes[selected]) if (m.material.emissive) m.material.emissive.copy(HILITE).multiplyScalar(pulse);
+    for (const m of partMeshes[selected]) if (m.material.emissive && !/screw/.test(m.name)) m.material.emissive.copy(HILITE).multiplyScalar(pulse);
     partBox(selected).getBoundingSphere(sphT);
     v3.copy(camera.up).applyQuaternion(camera.quaternion.clone().multiply(qInv.copy(camera.quaternion).invert())).set(0, 1, 0).applyQuaternion(camera.quaternion).multiplyScalar(sphT.radius * 0.8).add(sphT.center).project(camera);
     const tag = $('tag'); tag.style.left = Math.max(70, Math.min(stage.clientWidth - 70, (v3.x + 1) / 2 * stage.clientWidth)) + 'px'; tag.style.top = Math.max(64, (1 - v3.y) / 2 * stage.clientHeight) + 'px';
