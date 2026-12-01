@@ -28,6 +28,16 @@ header small{font-size:11px;opacity:.7}
 #scopeMsg{font-size:13.5px;line-height:1.35;margin-top:7px;font-weight:600;color:var(--ink);min-height:3.9em}
 #scopeBox.ok{border-color:#2fb56a;box-shadow:0 0 0 3px rgba(47,181,106,.35),0 4px 16px rgba(0,0,0,.18)}
 #scopeBox.ok #scopeMsg{color:#11703c}
+.skyTag{position:absolute;left:0;top:0;transform:translate(-50%,26px);background:rgba(12,24,40,.78);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;pointer-events:none;white-space:nowrap;display:none}
+#eyeRing{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle closest-side at 50% 50%,transparent 0 92%,#0b0e12 93% 100%),#0b0e12;-webkit-mask:radial-gradient(circle closest-side at 50% 50%,transparent 0 92%,#000 93%);mask:radial-gradient(circle closest-side at 50% 50%,transparent 0 92%,#000 93%)}
+#stage.eye #eyeRing{display:block}
+#glare{display:none;position:absolute;inset:0;pointer-events:none}
+#stage.eye #glare.index{display:block;background:radial-gradient(circle at 50% 50%,#fff 0 22%,rgba(255,255,255,.96) 40%,rgba(255,250,220,.7) 100%)}
+#stage.eye #glare.horizon{display:block;background:radial-gradient(ellipse 60% 45% at 38% 56%,#fff 0 30%,rgba(255,252,225,.9) 60%,rgba(255,250,215,0) 100%)}
+#quick{display:flex;gap:6px;justify-content:center;margin-top:7px}#quick button{padding:5px 8px;font-size:12px}
+#scopeBox.warn{border-color:#e08a00;box-shadow:0 0 0 3px rgba(240,160,30,.4),0 4px 16px rgba(0,0,0,.18)}#scopeBox.warn #scopeMsg{color:#8a4a00}
+#views,#sky,#scopeBox{z-index:3}
+#stage.eye #hint,#stage.eye #tag{display:none!important}
 #hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
 #views{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px)}
 button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:13px;cursor:pointer;touch-action:manipulation}
@@ -58,7 +68,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .mv .row{display:flex;gap:6px;align-items:center}
 .mv input[type=range]{flex:1;min-width:0;height:28px;accent-color:var(--navy)}
 #toggles{grid-column:2 / span 2;display:flex;flex-wrap:wrap;gap:6px}
-body.shot header,body.shot #side,body.shot #ctrl,body.shot #views,body.shot #hint,body.shot #tag,body.shot #sky{display:none!important}
+body.shot header,body.shot #side,body.shot #ctrl,body.shot #views,body.shot #hint,body.shot #tag,body.shot #sky,body.shot .skyTag{display:none!important}
 body.shot #app{grid-template-columns:1fr;grid-template-rows:1fr;grid-template-areas:"stage"}
 @media (max-width:860px){
   #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:"head" "side" "stage" "info" "ctrl"}
@@ -89,6 +99,7 @@ body.shot #app{grid-template-columns:1fr;grid-template-rows:1fr;grid-template-ar
   #scopeBox{width:132px;right:6px;bottom:6px;padding:5px 6px 6px}
   #scopeBox .cap{display:none}
   #scopeMsg{font-size:11px;min-height:0;margin-top:4px}
+  #quick{flex-direction:column;gap:4px;margin-top:4px}#quick button{padding:4px;font-size:11px}
 }
 </style>
 </head>
@@ -98,11 +109,12 @@ body.shot #app{grid-template-columns:1fr;grid-template-rows:1fr;grid-template-ar
   <div id="stage">
     <canvas id="c" tabindex="0" aria-label="3D sextant. Drag to rotate, pinch or scroll to zoom, tap a part to learn about it."></canvas>
     <div id="views">
-      <button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="quarter">3/4 view</button><button data-view="sky" id="vSky">Look at the sky</button><button id="reset">Reset</button>
+      <button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="quarter">3/4 view</button><button data-view="sky" id="vSky">Look at the sky</button><button data-view="eye" id="vEye">Eye at the telescope</button><button id="reset">Reset</button>
     </div>
-    <div id="sky"><span>Sky</span><button data-body="sun">Sun</button><button data-body="moon">Moon</button><button data-body="star">Star</button><button data-body="off">Off</button><button id="tRays" class="on" aria-pressed="true">Light rays</button></div>
-    <div id="scopeBox"><div class="cap">Through the telescope</div><canvas id="scope" aria-label="View through the telescope"></canvas><div id="scopeMsg" aria-live="polite"></div></div>
+    <div id="sky"><span>Sky</span><button data-body="sun">Sun</button><button data-body="lowsun">Low Sun (glare)</button><button data-body="moon">Moon</button><button data-body="star">Star</button><button data-body="off">Off</button><button id="tRays" class="on" aria-pressed="true">Light rays</button></div>
+    <div id="scopeBox"><div class="cap">Through the telescope</div><canvas id="scope" aria-label="View through the telescope"></canvas><div id="scopeMsg" aria-live="polite"></div><div id="quick"><button id="qIdx">Index shade</button><button id="qHor">Horizon shade</button></div></div>
     <div id="tag"></div>
+    <div class="skyTag" id="tagReal"></div><div class="skyTag" id="tagImage"></div><div id="glare"></div><div id="eyeRing"></div>
     <div id="hint">Drag to rotate &middot; Scroll or pinch to zoom &middot; Right-drag or two fingers to pan &middot; Tap a part</div>
   </div>
   <aside id="side">

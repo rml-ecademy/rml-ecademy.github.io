@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { buildSextant } from './sextant.js';
+import { buildSextant, DIM } from './sextant.js';
 import { PARTS, PART_BY_ID } from './parts.js';
 import { createSky, BODIES } from './sky.js';
 
@@ -64,11 +64,26 @@ function fitDistance(radius) {
 function flyTo(target, dir, radius, ms = 750) {
   const d = new THREE.Vector3(...dir).normalize();
   const pos = target.clone().addScaledVector(d, fitDistance(radius));
-  if (ms <= 0) { camera.position.copy(pos); controls.target.copy(target); controls.update(); camTween = null; return; }
+  if (ms <= 0) { setEye(false); camera.position.copy(pos); controls.target.copy(target); controls.update(); camTween = null; return; }
+  setEye(false);
   camTween = { t0: performance.now(), ms, p0: camera.position.clone(), p1: pos, q0: controls.target.clone(), q1: target.clone() };
 }
-const VIEWS = { front: [0, 0, 1], rear: [0, 0, -1], side: [1, 0.04, 0.04], quarter: [-0.5, 0.22, 1], sea: [0.62, -0.2, 1], sky: [0.85, -0.5, 0.42] };
-function setView(name, ms) { flyTo(CENTER, VIEWS[name] || VIEWS.front, explodeTarget ? RADIUS * 1.45 : RADIUS, ms); }
+const VIEWS = { front: [0, 0, 1], rear: [0, 0, -1], side: [1, 0.04, 0.04], quarter: [-0.5, 0.22, 1], sea: [0.62, -0.2, 1], sky: [0.9, -0.3, 0.36] };
+const EYE = new THREE.Vector3(0.95, DIM.H[1], DIM.mirrorZ);
+function setEye(on) {
+  if (!sky || sky.eye === !!on) return;
+  sky.setEye(on); stage.classList.toggle('eye', !!on);
+  for (const m of partMeshes.horizonMirror) if (/silvered|backing|base|screw/.test(m.name)) m.visible = !on;
+  for (const a of sx.arrowList) a.visible = learning && !on;
+  for (const k of ['indexShades', 'horizonShades']) for (const m of partMeshes[k]) if (/_glass$/.test(m.name)) m.material.opacity = on ? 0.3 : 0.62;
+  camera.fov = on ? 9 : (sky.body ? 46 : 32); camera.near = on ? 0.05 : 0.5; camera.updateProjectionMatrix();
+  controls.enabled = !on;
+}
+function setView(name, ms) {
+  if (name === 'eye') { if (!sky.body) setSky('sun', false); camTween = null; setEye(true); camera.position.copy(EYE); controls.target.set(-60, DIM.H[1], DIM.mirrorZ); camera.lookAt(controls.target); return; }
+  setEye(false);
+  flyTo(CENTER, VIEWS[name] || VIEWS.front, explodeTarget ? RADIUS * 1.45 : RADIUS, ms);
+}
 
 // ---------- selection ----------
 let selected = null;
@@ -145,7 +160,7 @@ $('tXray').onclick = () => { xray = !xray; setToggle($('tXray'), xray); applyLoo
 $('tExplode').onclick = () => setExplode(!explodeTarget);
 function setExplode(on) { explodeTarget = on ? 1 : 0; setToggle($('tExplode'), !!on); if (!selected) setView('quarter'); }
 document.querySelectorAll('#views [data-view]').forEach(b => b.onclick = () => { select(null, false); setView(b.dataset.view); });
-$('reset').onclick = () => { select(null, false); setExplode(false); setReading(0, 0); setView(sky.body ? 'sea' : 'quarter'); };
+$('reset').onclick = () => { select(null, false); setExplode(false); setReading(0, 0); setView(sky.body ? 'sky' : 'quarter'); };
 
 // ---------- sky: sea, horizon, body, rays, telescope view ----------
 const scope = $('scope'), scopeBox = $('scopeBox'), scopeMsg = $('scopeMsg');
@@ -154,10 +169,13 @@ function setSky(k, fly = true) {
   document.querySelectorAll('#sky [data-body]').forEach(b => b.classList.toggle('on', b.dataset.body === (sky.body || 'off')));
   scopeBox.style.display = sky.body ? '' : 'none'; $('tRays').style.display = sky.body ? '' : 'none';
   stage.classList.toggle('sea', !!sky.body);
-  camera.fov = sky.body ? 40 : 32; camera.updateProjectionMatrix();
-  if (fly) { select(null, false); setView(sky.body ? 'sea' : 'quarter'); }
+  if (!sky.eye) { camera.fov = sky.body ? 46 : 32; camera.updateProjectionMatrix(); }
+  if (!sky.body) setEye(false);
+  if (fly && !sky.eye) { select(null, false); setView(sky.body ? 'sky' : 'quarter'); }
 }
 document.querySelectorAll('#sky [data-body]').forEach(b => b.onclick = () => setSky(b.dataset.body === 'off' ? null : b.dataset.body));
+$('qIdx').onclick = () => { const g = sx.shades.index[0]; g.userData.target = g.userData.target ? 0 : 1; if (selected) renderInfo(); };
+$('qHor').onclick = () => { const g = sx.shades.horizon[0]; g.userData.target = g.userData.target ? 0 : 1; if (selected) renderInfo(); };
 $('tRays').onclick = () => { sky.setRays(!sky.rays); setToggle($('tRays'), sky.rays); };
 
 // ---------- instrument state ----------
@@ -234,12 +252,21 @@ function tick(now) {
     camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.q0, camTween.q1, e);
     if (k >= 1) camTween = null;
   }
-  controls.update();
+  if (!sky.eye) controls.update();
+  for (const [id, key] of [['tagReal', 'real'], ['tagImage', 'image']]) {
+    const el = $(id); let show = !!sky.body && !sky.eye && (key === 'real' || sky.tagPos.imageVisible);
+    if (show) { v3.copy(sky.tagPos[key]).project(camera); show = v3.z < 1 && Math.abs(v3.x) < 0.98 && Math.abs(v3.y) < 0.98; if (show) { el.style.left = ((v3.x + 1) / 2 * stage.clientWidth) + 'px'; el.style.top = ((1 - v3.y) / 2 * stage.clientHeight) + 'px'; } }
+    el.style.display = show ? 'block' : 'none';
+    if (show && sky.body) el.textContent = key === 'real' ? 'Real ' + BODIES[sky.body].name : BODIES[sky.body].name + ' as the sextant shows it';
+  }
   if (sky.body) {
     sky.update(s, now);
     const size = Math.round(scope.clientWidth * Math.min(window.devicePixelRatio || 1, 2)); if (size && scope.width !== size) { scope.width = scope.height = size; }
     const r = sky.drawScope(scope, s);
-    if (r && scopeMsg.textContent !== r.msg) { scopeMsg.textContent = r.msg; scopeBox.classList.toggle('ok', r.ok); }
+    if (r && scopeMsg.textContent !== r.msg) { scopeMsg.textContent = r.msg; scopeBox.classList.toggle('ok', r.ok); scopeBox.classList.toggle('warn', !!r.glare); }
+    if (r) { const gl = $('glare'); gl.className = r.glare || ''; }
+    const si = sx.shades.index[0].userData.target, sh = sx.shades.horizon[0].userData.target;
+    $('qIdx').classList.toggle('on', !!si); $('qHor').classList.toggle('on', !!sh);
   }
   // highlight pulse + floating name tag
   if (selected) {
@@ -255,7 +282,7 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 
-applyLook(); renderInfo(); sync(); setSky('sun', false); setView('sea', 0);
+applyLook(); renderInfo(); sync(); setSky('sun', false); setView('sky', 0);
 requestAnimationFrame(tick);
 
 // small scripting surface used for review renders and for SX-2 to build on

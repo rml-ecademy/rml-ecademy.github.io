@@ -6,9 +6,10 @@ import { DIM } from './sextant.js';
 
 const D2R = Math.PI / 180;
 export const BODIES = {
-  sun:  { name: 'Sun',  alt: 34 + 43.0 / 60, sd: 16.0 / 60, limb: true,  sky: 'day',  color: '#fff3c4' },
-  moon: { name: 'Moon', alt: 22 + 30.5 / 60, sd: 15.5 / 60, limb: true,  sky: 'dusk', color: '#eef0f2' },
-  star: { name: 'Star', alt: 46 + 18.0 / 60, sd: 0,         limb: false, sky: 'dusk', color: '#ffffff' },
+  sun:  { kind: 'sun', name: 'Sun',  alt: 34 + 43.0 / 60, sd: 16.0 / 60, limb: true,  sky: 'day',  color: '#fff3c4' },
+  lowsun: { kind: 'sun', name: 'Sun', alt: 12 + 34.0 / 60, sd: 16.0 / 60, limb: true, sky: 'glare', glareSea: true, color: '#fff3c4' },
+  moon: { kind: 'moon', name: 'Moon', alt: 22 + 30.5 / 60, sd: 15.5 / 60, limb: true,  sky: 'dusk', color: '#eef0f2' },
+  star: { kind: 'star', name: 'Star', alt: 46 + 18.0 / 60, sd: 0,         limb: false, sky: 'dusk', color: '#ffffff' },
 };
 export const targetReading = b => b.alt - b.sd;       // lower limb (or the star itself) on the horizon
 const FIELD = 3.5;                                    // telescope half field of view, degrees
@@ -21,6 +22,7 @@ function gradTex(stops) {
 }
 const SKIES = {
   day:  [[0, '#2f6fb7'], [0.3, '#5f9bd6'], [0.47, '#b9d7ee'], [0.4995, '#e3eef6'], [0.5005, '#2c5f86'], [0.56, '#1f4d73'], [1, '#12324f']],
+  glare: [[0, '#3f7dc0'], [0.3, '#86b4de'], [0.44, '#e6eef2'], [0.4995, '#fffbe6'], [0.5005, '#f4f1dc'], [0.53, '#9fc0cf'], [0.6, '#3f7697'], [1, '#17405f']],
   dusk: [[0, '#0d1b33'], [0.3, '#1d3557'], [0.44, '#56608a'], [0.485, '#c98f6b'], [0.4995, '#f0c08a'], [0.5005, '#1b3046'], [0.56, '#14263a'], [1, '#0a1622']],
 };
 function glowTex(kind) {
@@ -35,7 +37,7 @@ function glowTex(kind) {
 
 export function createSky(scene, camera, sx) {
   // ---- sky dome: follows the camera, so the horizon is always at eye level and the body is at infinity ----
-  const texes = { day: gradTex(SKIES.day), dusk: gradTex(SKIES.dusk) };
+  const texes = { day: gradTex(SKIES.day), dusk: gradTex(SKIES.dusk), glare: gradTex(SKIES.glare) };
   const dome = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 32), new THREE.MeshBasicMaterial({ map: texes.day, side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false }));
   dome.renderOrder = -10; dome.visible = false; scene.add(dome);
   const sprites = {};
@@ -43,6 +45,21 @@ export function createSky(scene, camera, sx) {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(k), transparent: true, depthWrite: false, toneMapped: false }));
     s.scale.setScalar(size); s.visible = false; s.renderOrder = -9; scene.add(s); sprites[k] = s;
   }
+
+  // ---- the body as the two mirrors show it: a second, crisp image that comes DOWN to the horizon as the arm moves ----
+  function discTex(fill, edge) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = fill; g.beginPath(); g.arc(128, 128, 122, 0, 7); g.fill(); g.lineWidth = 6; g.strokeStyle = edge; g.stroke();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const imgTex = { sun: discTex('#ffb52e', '#e07a10'), moon: discTex('#e9ecef', '#aab1b9'), star: glowTex('star') };
+  const image = new THREE.Sprite(new THREE.SpriteMaterial({ map: imgTex.sun, transparent: true, depthWrite: false, toneMapped: false }));
+  image.visible = false; image.renderOrder = -8; scene.add(image);
+  const NP = 40, pathGeo = new THREE.BufferGeometry(); pathGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NP * 3), 3));
+  const path = new THREE.Line(pathGeo, new THREE.LineDashedMaterial({ color: 0xffffff, dashSize: 6, gapSize: 5, transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }));
+  path.frustumCulled = false; path.visible = false; path.renderOrder = -8; scene.add(path);
+  let eyeMode = false;
+  const tagPos = { real: new THREE.Vector3(), image: new THREE.Vector3(), imageVisible: false };
 
   // ---- rays ----
   const rays = new THREE.Group(); rays.userData.noPick = true; rays.visible = false; scene.add(rays);
@@ -80,14 +97,15 @@ export function createSky(scene, camera, sx) {
   function setBody(k) {
     body = BODIES[k] ? k : null;
     dome.visible = !!body; rays.visible = !!body && showRays;
-    for (const n in sprites) sprites[n].visible = n === body;
+    for (const n in sprites) sprites[n].visible = !!body && n === BODIES[body].kind;
+    image.visible = path.visible = !!body; if (body) { image.material.map = imgTex[BODIES[body].kind]; image.material.needsUpdate = true; }
     if (body) { dome.material.map = texes[BODIES[body].sky]; dome.material.needsUpdate = true; }
   }
   function update(s, now) {
     if (!body) return;
     const b = BODIES[body], h = b.alt * D2R;
     dome.position.copy(camera.position);
-    sprites[body].position.set(camera.position.x - 380 * Math.cos(h), camera.position.y + 380 * Math.sin(h), camera.position.z);
+    sprites[b.kind].position.set(camera.position.x - 380 * Math.cos(h), camera.position.y + 380 * Math.sin(h), camera.position.z);
     // --- body ray ---
     const inc = [Math.cos(h), -Math.sin(h)];
     const nI = [Math.cos(n0 - s / 2 * D2R), Math.sin(n0 - s / 2 * D2R)];
@@ -118,14 +136,29 @@ export function createSky(scene, camera, sx) {
     beads.forEach((bd, i) => along(near, (ph + i / beads.length) % 1, bd.position));
     const hn = [new THREE.Vector3(-20, H[1], ZH), new THREE.Vector3(telX, H[1], ZH)];
     hbeads.forEach((bd, i) => along(hn, (ph * 1.3 + i / hbeads.length) % 1, bd.position));
-    state.offset = b.alt - s;                // degrees the body's centre sits above the horizon in the mirror
+    state.offset = b.alt - s;
+    // image of the body: its bottom edge (or the star) is exactly (target - reading) above the horizon
+    const DIST = 380, gap = targetReading(b) - s;
+    const rShow = eyeMode ? (b.limb ? b.sd : 0.22) : (b.limb ? 1.7 : 1.5);       // enlarged in the overview so it is easy to see
+    const e = (gap + (b.limb ? rShow : 0)) * D2R;
+    image.position.set(camera.position.x - DIST * Math.cos(e), camera.position.y + DIST * Math.sin(e), camera.position.z);
+    image.scale.setScalar(2 * DIST * Math.tan(rShow * D2R));
+    image.material.opacity = gap < -2 * rShow - 0.5 ? 0.25 : 1;
+    image.material.depthTest = !eyeMode; image.renderOrder = eyeMode ? 20 : -8;
+    tagPos.image.copy(image.position); tagPos.real.copy(sprites[b.kind].position); tagPos.imageVisible = s > 0.5;
+    image.visible = s > 0.2 || eyeMode;
+    // dotted arc from the real body down to its image
+    const pa = pathGeo.attributes.position; path.visible = !eyeMode && s > 0.5;
+    for (let i = 0; i < NP; i++) { const a = h + (e - h) * (i / (NP - 1)); pa.setXYZ(i, camera.position.x - (DIST - 4) * Math.cos(a), camera.position.y + (DIST - 4) * Math.sin(a), camera.position.z); }
+    pa.needsUpdate = true; path.computeLineDistances();
+    rays.visible = showRays && !eyeMode;                // degrees the body's centre sits above the horizon in the mirror
   }
 
   // ---- 2D view through the telescope ----
   function drawScope(cv, s) {
     const g = cv.getContext('2d'), W = cv.width, R = W / 2, sc = R / FIELD;
     g.clearRect(0, 0, W, W); if (!body) return null;
-    const b = BODIES[body], dusk = b.sky === 'dusk';
+    const b = BODIES[body], dusk = b.sky === 'dusk', kind = b.kind;
     const idxIn = sx.shades.index.filter(x => x.userData.t > 0.6).length, horIn = sx.shades.horizon.filter(x => x.userData.t > 0.6).length;
     g.save(); g.beginPath(); g.arc(R, R, R - 2, 0, 7); g.clip();
     const skyTop = dusk ? '#22395c' : '#6aa3da', skyLow = dusk ? '#f0c08a' : '#dcebf5', seaTop = dusk ? '#1b3046' : '#2c5f86', seaLow = dusk ? '#0f2030' : '#1b4466';
@@ -138,6 +171,8 @@ export function createSky(scene, camera, sx) {
     g.fillStyle = '#000'; g.fillRect(0, 0, W, W);
     // direct view (clear glass): horizon across the middle; the mirror half shows the sky the index mirror is looking at
     paint(0, R, R, horIn ? 0.45 : 1);
+    const seaGlare = !!b.glareSea && !horIn;
+    if (seaGlare) { const gl = g.createRadialGradient(R * 0.55, R * 1.02, 0, R * 0.55, R * 1.02, R * 1.1); gl.addColorStop(0, 'rgba(255,255,255,1)'); gl.addColorStop(0.5, 'rgba(255,252,225,.92)'); gl.addColorStop(1, 'rgba(255,250,215,.55)'); g.fillStyle = gl; g.fillRect(0, 0, R, W); }
     paint(R, W, R + s * sc, 1);
     g.fillStyle = dusk ? 'rgba(10,18,34,.35)' : 'rgba(20,60,110,.12)'; g.fillRect(R, 0, R, W);
     // the body, where the mirrors put it
@@ -145,12 +180,12 @@ export function createSky(scene, camera, sx) {
     let glare = false;
     const drawBody = alpha => {
       g.globalAlpha = alpha;
-      if (body === 'star') { if (idxIn) return; g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by, Math.max(2.2, W * 0.012), 0, 7); g.fill(); const gl = g.createRadialGradient(bx, by, 0, bx, by, W * 0.05); gl.addColorStop(0, 'rgba(255,255,255,.7)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(bx - W * 0.05, by - W * 0.05, W * 0.1, W * 0.1); return; }
+      if (kind === 'star') { if (idxIn) return; g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by, Math.max(2.2, W * 0.012), 0, 7); g.fill(); const gl = g.createRadialGradient(bx, by, 0, bx, by, W * 0.05); gl.addColorStop(0, 'rgba(255,255,255,.7)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(bx - W * 0.05, by - W * 0.05, W * 0.1, W * 0.1); return; }
       const rad = b.sd * sc;
-      if (body === 'sun' && !idxIn) { if (Math.abs(b.alt - s) > FIELD + 1.5) return; glare = true; const gl = g.createRadialGradient(bx, by, 0, bx, by, R * 1.5); gl.addColorStop(0, '#fff'); gl.addColorStop(0.35, 'rgba(255,255,255,.95)'); gl.addColorStop(1, 'rgba(255,250,220,.25)'); g.fillStyle = gl; g.fillRect(0, 0, W, W); return; }
-      const cols = body === 'sun' ? ['#ffd24a', '#ffae2b', '#ff8a1f', '#e0601a'] : ['#f1f2f4', '#cfd3d8', '#a9afb6', '#80868d'];
-      if (body === 'moon' && idxIn > 2) return;
-      g.fillStyle = cols[Math.min(cols.length - 1, body === 'sun' ? idxIn - 1 : idxIn)]; g.beginPath(); g.arc(bx, by, rad, 0, 7); g.fill();
+      if (kind === 'sun' && !idxIn) { if (Math.abs(b.alt - s) > FIELD + 1.5) return; glare = true; const gl = g.createRadialGradient(bx, by, 0, bx, by, R * 1.5); gl.addColorStop(0, '#fff'); gl.addColorStop(0.35, 'rgba(255,255,255,.95)'); gl.addColorStop(1, 'rgba(255,250,220,.25)'); g.fillStyle = gl; g.fillRect(0, 0, W, W); return; }
+      const cols = kind === 'sun' ? ['#ffd24a', '#ffae2b', '#ff8a1f', '#e0601a'] : ['#f1f2f4', '#cfd3d8', '#a9afb6', '#80868d'];
+      if (kind === 'moon' && idxIn > 2) return;
+      g.fillStyle = cols[Math.min(cols.length - 1, kind === 'sun' ? idxIn - 1 : idxIn)]; g.beginPath(); g.arc(bx, by, rad, 0, 7); g.fill();
     };
     g.save(); g.beginPath(); g.rect(R - 0.35 * sc, 0, W, W); g.clip(); drawBody(1); g.restore();
     g.save(); g.beginPath(); g.rect(0, 0, R - 0.35 * sc, W); g.clip(); drawBody(0.3); g.restore();
@@ -161,13 +196,14 @@ export function createSky(scene, camera, sx) {
     // plain-language coaching
     const gapMin = (targetReading(b) - s) * 60, far = Math.abs(b.alt - s) > FIELD + b.sd;
     const what = b.limb ? `the bottom edge of the ${b.name}` : 'the star';
-    if (glare) return { ok: false, msg: 'Too bright for your eye. Tap "Index shades" in the parts list and swing one shade in.', hint: 'shade' };
-    if (body === 'star' && idxIn) return { ok: false, msg: 'A star is too faint to see through a shade. Tap "Index shades" and swing them out.', hint: 'shade' };
+    if (glare) return { ok: false, glare: 'index', msg: 'The Sun is glaring in the mirror. Swing in an INDEX shade.' };
+    if (seaGlare && !far) return { ok: false, glare: 'horizon', msg: 'The sea is glaring, so the horizon is hard to see. Swing in a HORIZON shade.' };
+    if (kind === 'star' && idxIn) return { ok: false, msg: 'A star is too faint to see through a shade. Swing the index shade out.' };
     if (far) return { ok: false, msg: `The ${b.name} is not in the mirror yet. Use Big move and slide the arm until it comes down into view.` };
     if (Math.abs(gapMin) <= 0.25) return { ok: true, msg: `${b.limb ? 'The bottom edge is' : 'The star is'} sitting on the horizon. Now read the arc and the drum.` };
     if (gapMin > 0) return { ok: false, msg: `Still above the horizon. Turn the drum + to bring ${what} down.` };
     return { ok: false, msg: `Gone below the horizon. Turn the drum − to lift ${what} back up.` };
   }
 
-  return { setBody, update, drawScope, state, get body() { return body; }, setRays(on) { showRays = !!on; rays.visible = !!body && showRays; }, get rays() { return showRays; } };
+  return { setBody, update, drawScope, state, tagPos, setEye(on) { eyeMode = !!on; }, get eye() { return eyeMode; }, get body() { return body; }, setRays(on) { showRays = !!on; rays.visible = !!body && showRays; }, get rays() { return showRays; } };
 }
