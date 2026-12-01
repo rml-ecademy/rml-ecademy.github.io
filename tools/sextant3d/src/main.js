@@ -4,7 +4,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildSextant, DIM } from './sextant.js';
 import { PARTS, PART_BY_ID } from './parts.js';
-import { createSky, BODIES } from './sky.js';
+import { createSky, BODIES, targetReading } from './sky.js';
+import { STEPS, drawPerp, drawSide, drawIE } from './guide.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('c'), stage = $('stage');
@@ -102,6 +103,7 @@ function select(id, zoom = true) {
 }
 function renderInfo() {
   const el = $('info');
+  if (guide !== null) { renderGuide(); return; }
   if (!selected) {
     el.innerHTML = '<h3>Meet the sextant</h3><p>A sextant measures the angle between the horizon and the sun, the moon or a star.</p><p><b>Try this</b>Tap any part of the sextant, or pick a name from the list. The part lights up and the view moves closer.</p><p><b>Coloured parts move</b>Use the two sliders to move them. Grey and black parts stay still.</p>';
     return;
@@ -160,14 +162,14 @@ $('tXray').onclick = () => { xray = !xray; setToggle($('tXray'), xray); applyLoo
 $('tExplode').onclick = () => setExplode(!explodeTarget);
 function setExplode(on) { explodeTarget = on ? 1 : 0; setToggle($('tExplode'), !!on); if (!selected) setView('quarter'); }
 document.querySelectorAll('#views [data-view]').forEach(b => b.onclick = () => { select(null, false); setView(b.dataset.view); });
-$('reset').onclick = () => { select(null, false); setExplode(false); setReading(0, 0); setView(sky.body ? 'sky' : 'quarter'); };
+$('reset').onclick = () => { ieOn = false; Object.assign(ERR0, { perp: 6, side: -5, ie: 2.4 }); Object.assign(err, ERR0); for (const k in gDone) delete gDone[k]; if (guide !== null) { guide = null; document.body.classList.remove('guiding'); setToggle($('startGuide'), false); } select(null, false); setExplode(false); setReading(0, 0); setView(sky.body ? 'sky' : 'quarter'); };
 
 // ---------- sky: sea, horizon, body, rays, telescope view ----------
 const scope = $('scope'), scopeBox = $('scopeBox'), scopeMsg = $('scopeMsg');
 function setSky(k, fly = true) {
   sky.setBody(k);
   document.querySelectorAll('#sky [data-body]').forEach(b => b.classList.toggle('on', b.dataset.body === (sky.body || 'off')));
-  scopeBox.style.display = sky.body ? '' : 'none'; $('tRays').style.display = sky.body ? '' : 'none';
+  scopeBox.style.display = (sky.body || guide !== null) ? '' : 'none'; $('tRays').style.display = sky.body ? '' : 'none';
   stage.classList.toggle('sea', !!sky.body);
   if (!sky.eye) { camera.fov = sky.body ? 46 : 32; camera.updateProjectionMatrix(); }
   if (!sky.body) setEye(false);
@@ -178,6 +180,63 @@ $('qIdx').onclick = () => { const g = sx.shades.index[0]; g.userData.target = g.
 $('qHor').onclick = () => { const g = sx.shades.horizon[0]; g.userData.target = g.userData.target ? 0 : 1; if (selected) renderInfo(); };
 $('tRays').onclick = () => { sky.setRays(!sky.rays); setToggle($('tRays'), sky.rays); };
 
+// ---------- guided checks before a sight: the guide shows it, then the student copies it ----------
+const ERR0 = { perp: 6, side: -5, ie: 2.4 };
+const err = { ...ERR0 }; let ieOn = false, guide = null, gDemo = null; const gDone = {};
+function guideOk(gs, ok) {
+  if (ok && !gDemo && !gDone[gs.id]) { gDone[gs.id] = true; const n = $('gNext'); if (n) n.disabled = false; const st = $('gStatus'); if (st) { st.textContent = 'Well done. You did it yourself. Press Next.'; st.className = 'ok'; } }
+}
+function setMsg(msg, ok) { if (scopeMsg.textContent !== msg) scopeMsg.textContent = msg; scopeBox.classList.toggle('ok', !!ok); scopeBox.classList.remove('warn'); $('glare').className = ''; }
+function guideTick(gs, s, sOpt, dt) {
+  // demonstration first
+  if (gDemo) {
+    const t = (performance.now() - gDemo.t0) / 1000;
+    if (gs.err) { const k = Math.min(1, Math.max(0, (t - 0.6) / 2.6)); err[gs.err] = ERR0[gs.err] * (1 - k); const sl = $('gSlider'); if (sl) sl.value = err[gs.err]; if (t > 4.8) { err[gs.err] = ERR0[gs.err]; if (sl) sl.value = err[gs.err]; endDemo(); } }
+    else if (gs.id === 'ie') { if (t > 0.6 && Math.abs(deg * 60 + min - err.ie) > 0.04) { min += Math.sign(err.ie - (deg * 60 + min)) * Math.min(Math.max(dt, 0.03) * 1.1, Math.abs(err.ie - (deg * 60 + min))); normalise(); sync(); gDemo.hold = t; } else if (t > (gDemo.hold || 0.6) + 2.2) { setReading(0, 0); endDemo(); } }
+    else if (gs.id === 'shade') { sx.shades.index[0].userData.target = t > 0.8 ? 1 : 0; sx.shades.horizon[0].userData.target = t > 2.4 ? 1 : 0; if (t > 5.2) { sx.shades.index[0].userData.target = 0; sx.shades.horizon[0].userData.target = 0; endDemo(); } }
+  }
+  if (gs.id === 'perp') { drawPerp(scope, err.perp); const ok = Math.abs(err.perp) < 0.5; setMsg(ok ? 'One unbroken line. The index mirror is upright.' : 'The arc in the mirror is ' + (err.perp > 0 ? 'higher' : 'lower') + ' than the real arc. The mirror is leaning.', ok); guideOk(gs, ok); }
+  else if (gs.id === 'side') { drawSide(scope, err.side); const ok = Math.abs(err.side) < 0.5; setMsg(ok ? 'The two stars are one. No side error.' : 'The star in the mirror is to the ' + (err.side > 0 ? 'right' : 'left') + '. That is side error.', ok); guideOk(gs, ok); }
+  else if (gs.id === 'ie') {
+    const d = s * 60 - err.ie; drawIE(scope, d); const ok = Math.abs(d) < 0.12, v = Math.abs(err.ie).toFixed(1);
+    setMsg(ok ? `One straight horizon. The reading is ${v}\u2032 ${err.ie >= 0 ? 'ON the arc, so SUBTRACT' : 'OFF the arc, so ADD'} ${v}\u2032 ${err.ie >= 0 ? 'from' : 'to'} every sight.` : 'The horizon is broken into a step. Turn the drum ' + (d < 0 ? '+' : '\u2212') + ' slowly until it is one straight line.', ok);
+    guideOk(gs, ok);
+  }
+}
+function endDemo() { gDemo = null; const b = $('gShow'); if (b) { b.disabled = false; b.textContent = 'Show me again'; } const st = $('gStatus'); if (st && !gDone[STEPS[guide].id]) { st.textContent = 'Now you do it. Copy what you just saw.'; st.className = 'do'; } }
+function renderGuide() {
+  const gs = STEPS[guide], last = guide === STEPS.length - 1, needs = gs.id !== 'intro' && gs.id !== 'done';
+  let h = `<div class="gstep">Step ${guide + 1} of ${STEPS.length}</div><h3>${gs.title}</h3>${gs.html}`;
+  if (needs) h += `<div class="gbtns"><button id="gShow" data-g="show">Show me how</button>${gs.id === 'ie' ? `<button data-g="flip">Try ${err.ie >= 0 ? 'an OFF' : 'an ON'} the arc sextant</button>` : ''}</div>`;
+  if (gs.err) h += `<label class="gsl">${gs.screw}<input id="gSlider" type="range" min="-10" max="10" step="0.1" value="${err[gs.err]}"></label>`;
+  if (needs) h += `<div id="gStatus" class="${gDone[gs.id] ? 'ok' : ''}">${gDone[gs.id] ? 'Done. Press Next.' : 'First press "Show me how" and watch. Then copy it yourself.'}</div>`;
+  h += `<div class="gnav"><button data-g="back" ${guide === 0 ? 'disabled' : ''}>Back</button><button id="gNext" data-g="next" class="on" ${needs && !gDone[gs.id] ? 'disabled' : ''}>${last ? 'Finish' : 'Next'}</button><button data-g="exit">Exit</button></div>`;
+  $('info').innerHTML = h; $('info').scrollTop = 0;
+}
+function enterStep(i) {
+  guide = i; gDemo = null; const gs = STEPS[i]; document.body.classList.add('guiding'); setToggle($('startGuide'), true);
+  for (const k of ['index', 'horizon']) sx.shades[k].forEach(g => g.userData.target = 0);
+  if (gs.id === 'intro') { setSky(null, false); setView('quarter'); select(null, false); }
+  if (gs.id === 'perp') { err.perp = ERR0.perp; setSky(null, false); setReading(35, 0); select('indexMirror'); }
+  if (gs.id === 'side') { err.side = ERR0.side; setSky('star', false); setReading(0, 0); select('horizonMirror'); }
+  if (gs.id === 'ie') { ieOn = true; setSky('sun', false); setReading(0, 0); select('drum'); }
+  if (gs.id === 'shade') { setSky('lowsun', false); const t = targetReading(BODIES.lowsun) * 60 + (ieOn ? err.ie : 0); setReading(Math.floor(t / 60), t - Math.floor(t / 60) * 60); select(null, false); setView('eye'); }
+  if (gs.id === 'done') { setSky('sun', false); setReading(0, 0); select(null, false); setView('sky'); }
+  scopeBox.style.display = (sky.body || gs.id !== 'intro') ? '' : 'none';
+  renderGuide();
+}
+function exitGuide() { guide = null; gDemo = null; document.body.classList.remove('guiding'); setToggle($('startGuide'), false); scopeBox.style.display = sky.body ? '' : 'none'; select(null, false); renderInfo(); if (!sky.body) setSky('sun', true); else setView('sky'); }
+$('startGuide').onclick = () => guide === null ? enterStep(0) : exitGuide();
+$('info').addEventListener('click', e => {
+  const b = e.target.closest('[data-g]'); if (!b || guide === null) return; const a = b.dataset.g, gs = STEPS[guide];
+  if (a === 'next') { if (guide === STEPS.length - 1) exitGuide(); else enterStep(guide + 1); }
+  else if (a === 'back') enterStep(Math.max(0, guide - 1));
+  else if (a === 'exit') exitGuide();
+  else if (a === 'flip') { err.ie = err.ie >= 0 ? -2.6 : 2.4; ERR0.ie = err.ie; delete gDone.ie; setReading(0, 0); renderGuide(); }
+  else if (a === 'show') { if (gs.err) err[gs.err] = ERR0[gs.err]; if (gs.id === 'ie') setReading(0, 0); gDemo = { t0: performance.now() }; b.disabled = true; b.textContent = 'Watch\u2026'; const st = $('gStatus'); if (st) { st.textContent = 'Watch the guide do it.'; st.className = ''; } }
+});
+$('info').addEventListener('input', e => { if (e.target.id === 'gSlider' && guide !== null && !gDemo) err[STEPS[guide].err] = +e.target.value; });
+
 // ---------- instrument state ----------
 // deg: whole degrees held by the rack tooth. min: minutes shown on the drum.
 let deg = 0, min = 0, free = null, clampT = 0, jog = 0, demo = null, snap = null;
@@ -187,7 +246,7 @@ function normalise() {
   while (min >= 60) { min -= 60; deg++; }
   while (min < 0) { min += 60; deg--; }
   if (deg + min / 60 > MAXS) { deg = MAXS; min = 0; }
-  if (deg < 0) { deg = 0; min = 0; }
+  if (deg + min / 60 < -3) { deg = -3; min = 0; }
 }
 function sync() {
   const s = deg + min / 60;
@@ -195,7 +254,9 @@ function sync() {
   $('fine').value = min;
   const mm = (Math.round(min * 10) / 10).toFixed(1).padStart(4, '0');
   if (free !== null) { $('rBig').textContent = 'Arm is free'; $('rSub').textContent = 'Let go to lock it on the arc'; }
-  else { $('rBig').innerHTML = `${deg}&deg; ${mm}&prime;`; $('rSub').innerHTML = `Arc ${deg}&deg; + Drum ${mm}&prime;`; }
+  else if (s < -1e-6) { const off = -s * 60, od = Math.floor(off / 60), om = (off - od * 60).toFixed(1).padStart(4, '0');
+    $('rBig').innerHTML = `${od}&deg; ${om}&prime; <span style="font-size:.5em">OFF the arc</span>`; $('rSub').innerHTML = `Drum shows ${mm}&prime;, so 60 &minus; ${mm} = ${om}&prime; off the arc`; }
+  else { $('rBig').innerHTML = `${deg}&deg; ${mm}&prime;`; $('rSub').innerHTML = `Arc ${deg}&deg; + Drum ${mm}&prime;` + (ieOn ? ` &middot; Index error ${Math.abs(err.ie).toFixed(1)}&prime; ${err.ie >= 0 ? 'ON (subtract)' : 'OFF (add)'}` : ''); }
 }
 function releaseCoarse() {
   if (free === null) return;
@@ -259,10 +320,14 @@ function tick(now) {
     el.style.display = show ? 'block' : 'none';
     if (show && sky.body) el.textContent = key === 'real' ? 'Real ' + BODIES[sky.body].name : BODIES[sky.body].name + ' as the sextant shows it';
   }
-  if (sky.body) {
-    sky.update(s, now);
-    const size = Math.round(scope.clientWidth * Math.min(window.devicePixelRatio || 1, 2)); if (size && scope.width !== size) { scope.width = scope.height = size; }
-    const r = sky.drawScope(scope, s);
+  const sOpt = ieOn ? s - err.ie / 60 : s;            // what the mirrors really do once the index error is in play
+  { const size = Math.round(scope.clientWidth * Math.min(window.devicePixelRatio || 1, 2)); if (size && scope.width !== size) { scope.width = scope.height = size; } }
+  if (sky.body) sky.update(sOpt, now);
+  const gs = guide !== null ? STEPS[guide] : null;
+  if (gs) guideTick(gs, s, sOpt, dt);
+  if (sky.body && !(gs && (gs.id === 'perp' || gs.id === 'side' || gs.id === 'ie'))) {
+    const r = sky.drawScope(scope, sOpt);
+    if (gs && gs.id === 'shade' && r) guideOk(gs, r.ok && !!sx.shades.index[0].userData.target && !!sx.shades.horizon[0].userData.target);
     if (r && scopeMsg.textContent !== r.msg) { scopeMsg.textContent = r.msg; scopeBox.classList.toggle('ok', r.ok); scopeBox.classList.toggle('warn', !!r.glare); }
     if (r) { const gl = $('glare'); gl.className = r.glare || ''; }
     const si = sx.shades.index[0].userData.target, sh = sx.shades.horizon[0].userData.target;
@@ -294,7 +359,7 @@ window.SX1 = {
   shade: (k, i, on) => { const g = sx.shades[k][i]; g.userData.target = on ? 1 : 0; },
   look: (target, dir, radius) => flyTo(new THREE.Vector3(...target), dir, radius, 0),
   shot: on => document.body.classList.toggle('shot', !!on),
-  sky: (k, fly = false) => setSky(k, fly), skyApi: sky, bodies: BODIES,
+  sky: (k, fly = false) => setSky(k, fly), guide: i => i === null ? exitGuide() : enterStep(i), err, skyApi: sky, bodies: BODIES,
   center: id => { sx.root.updateMatrixWorld(true); const c = partBox(id).getCenter(new THREE.Vector3()); return [c.x, c.y, c.z]; },
   sextant: sx, three: THREE,
 };
