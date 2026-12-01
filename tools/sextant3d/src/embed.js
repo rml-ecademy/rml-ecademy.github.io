@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { buildSextant, DIM } from './sextant.js';
+import { attachManual } from './manual.js';
 
 const D2R = Math.PI / 180;
 function mount(el) {
@@ -70,6 +71,14 @@ function mount(el) {
     if (hit && pickCb) pickCb(hit.object.userData.hostId, e.shiftKey);
   });
 
+  // hands-on: drag the arm / the drum (registered in the capture phase, so it wins over the orbit controls)
+  let man = null;
+  attachManual({ canvas, camera, root: sx.root, pickList,
+    kindOf: m => /^arm_drum_index/.test(m.name) ? 'drum' : (m.userData.hostId === 'p_arm' || m.userData.hostId === 'p_clamp') ? 'arm' : m.userData.hostId === 'p_drum' ? 'drum' : null,
+    enabled: () => !!man, onArmStart: () => { tween = null; return man.armStart(); }, onArmMove: d => man.armMove(d), onArmEnd: () => man.armEnd(), onDrum: n => man.drum(n),
+    onTap: (m, e) => { if (pickCb) pickCb(m.userData.hostId, e.shiftKey); } });
+  const tmp = new THREE.Vector3(), box = new THREE.Box3();
+  function screenOf(id) { sx.root.updateMatrixWorld(true); box.makeEmpty(); for (const m of groups[id] || []) box.expandByObject(m); box.getCenter(tmp).project(camera); const r = canvas.getBoundingClientRect(); return [r.left + (tmp.x + 1) / 2 * r.width, r.top + (1 - tmp.y) / 2 * r.height]; }
   let w = 0, h = 0, clampT = 0, last = performance.now(), hlPrev = null, first = true;
   const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   function render(st) {
@@ -93,6 +102,6 @@ function mount(el) {
     if (tween) { const k = Math.min(1, (now - tween.t0) / tween.ms), e = ease(k); camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.q0, tween.q1, e); if (k >= 1) tween = null; }
     controls.update(); renderer.render(scene, camera);
   }
-  return { render, view, onPick: fn => { pickCb = fn; }, get currentView() { return curView; }, canvas };
+  return { render, view, onPick: fn => { pickCb = fn; }, onManual: m => { man = m; }, screenOf, hitAt: (x, y) => { const r = canvas.getBoundingClientRect(); v2.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(v2, camera); const hh = ray.intersectObjects(pickList, false)[0]; return hh ? hh.object.userData.hostId + ':' + hh.object.name : null; }, get currentView() { return curView; }, canvas };
 }
 window.SX3D = { mount };

@@ -6,6 +6,7 @@ import { buildSextant, DIM } from './sextant.js';
 import { PARTS, PART_BY_ID } from './parts.js';
 import { createSky, BODIES, targetReading } from './sky.js';
 import { STEPS, drawPerp, drawSide, drawIE } from './guide.js';
+import { attachManual } from './manual.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('c'), stage = $('stage');
@@ -280,7 +281,7 @@ function releaseCoarse() {
 const coarse = $('coarse'), fine = $('fine');
 coarse.addEventListener('input', () => { demo = null; free = +coarse.value; sync(); });
 coarse.addEventListener('pointerdown', () => { demo = null; free = +coarse.value; sync(); });
-for (const ev of ['change', 'pointerup', 'pointercancel', 'blur']) coarse.addEventListener(ev, releaseCoarse);
+for (const ev of ['change', 'pointerup', 'pointercancel', 'blur']) coarse.addEventListener(ev, () => { if (!handArm) releaseCoarse(); });
 fine.addEventListener('input', () => { demo = null; min = +fine.value; normalise(); sync(); });
 function hold(btn, dir) {
   const start = e => { e.preventDefault(); demo = null; jog = dir; }, stop = () => { jog = 0; };
@@ -290,6 +291,18 @@ function hold(btn, dir) {
 hold($('minus'), -1); hold($('plus'), 1);
 $('demoBig').onclick = () => { const s = deg + min / 60; demo = { type: 'big', t: 0, from: s, to: s < 60 ? s + 40 : s - 40 }; };
 $('demoFine').onclick = () => { demo = { type: 'fine', t: 0, left: 90 }; };
+
+// ---------- hands-on: drag the index arm along the arc, drag the drum to turn it ----------
+let handArm = false;
+attachManual({ canvas, camera, root: sx.root, pickList,
+  kindOf: m => /^arm_drum_index/.test(m.name) ? 'drum' : (m.userData.owner === 'indexArm' || m.userData.owner === 'clamp') ? 'arm' : (m.userData.owner === 'drum' || m.userData.owner === 'tangentScrew') ? 'drum' : null,
+  enabled: () => !sky.eye && !gDemo && !demo,
+  onArmStart: () => { camTween = null; handArm = true; free = deg + min / 60; handArm0 = free; sync(); return true; },
+  onArmMove: d => { free = Math.max(0, Math.min(MAXS, handArm0 + d)); coarse.value = free; sync(); },
+  onArmEnd: () => { handArm = false; releaseCoarse(); },
+  onDrum: n => { camTween = null; min += n * 0.2; normalise(); sync(); },
+  onTap: m => select(m.userData.owner) });
+let handArm0 = 0;
 
 // ---------- resize ----------
 function resize() {
@@ -377,6 +390,7 @@ window.SX1 = {
   shade: (k, i, on) => { const g = sx.shades[k][i]; g.userData.target = on ? 1 : 0; },
   look: (target, dir, radius) => flyTo(new THREE.Vector3(...target), dir, radius, 0),
   shot: on => document.body.classList.toggle('shot', !!on),
+  screen: id => { sx.root.updateMatrixWorld(true); const c = partBox(id).getCenter(new THREE.Vector3()).project(camera), r = canvas.getBoundingClientRect(); return [r.left + (c.x + 1) / 2 * r.width, r.top + (1 - c.y) / 2 * r.height]; },
   sky: (k, fly = false) => setSky(k, fly), guide: i => i === null ? exitGuide() : enterStep(i), err, skyApi: sky, bodies: BODIES,
   center: id => { sx.root.updateMatrixWorld(true); const c = partBox(id).getCenter(new THREE.Vector3()); return [c.x, c.y, c.z]; },
   sextant: sx, three: THREE,
