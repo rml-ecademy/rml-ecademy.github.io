@@ -1,0 +1,90 @@
+{
+  "source": "barge_lod0.mq.glb",
+  "frame": "x stbd, h above keel, f forward of midships (m)",
+  "lanterns": {
+    "sidelightPort": {
+      "x": -10.4,
+      "h": 7.7,
+      "f": 36.9,
+      "type": "sidelight",
+      "side": "port",
+      "rule": "24(e)(i), 24(f)"
+    },
+    "sidelightStbd": {
+      "x": 10.4,
+      "h": 7.7,
+      "f": 36.9,
+      "type": "sidelight",
+      "side": "starboard",
+      "rule": "24(e)(i), 24(f)"
+    },
+    "sternlight": {
+      "x": 0,
+      "h": 7.7,
+      "f": -37,
+      "type": "sternlight",
+      "rule": "24(e)(ii)"
+    },
+    "mastheadFwd": {
+      "x": 0,
+      "h": 17.6,
+      "f": 33.5,
+      "type": "masthead",
+      "rule": "24(b) composite unit: forward masthead light (Rule 23(a)(i))",
+      "onlyWith": "COMPOSITE_MAST"
+    }
+  },
+  "mounts": {
+    "sidelightPort": {
+      "x": -10.4,
+      "h": 7.5,
+      "f": 36.9
+    },
+    "sidelightStbd": {
+      "x": 10.4,
+      "h": 7.5,
+      "f": 36.9
+    },
+    "sternlight": {
+      "x": 0,
+      "h": 7.5,
+      "f": -37
+    }
+  },
+  "hoists": {
+    "diamond": {
+      "x": 0,
+      "h": 10.25,
+      "f": 36,
+      "signal": "diamond",
+      "mount": "rigid on the staff top (top of shape)",
+      "rule": "24(e)(iv): tow length > 200 m"
+    }
+  },
+  "tow": {
+    "TOW_bridleApex": {
+      "x": 0,
+      "h": 3.8,
+      "f": 46.5,
+      "use": "towline attachment when towed astern"
+    },
+    "TOW_pushStern": {
+      "x": 0,
+      "h": 3.5,
+      "f": -37.5,
+      "use": "pushing contact (tug bow) when pushed ahead"
+    },
+    "TOW_alongsidePort": {
+      "x": -11,
+      "h": 3.5,
+      "f": 0
+    },
+    "TOW_alongsideStbd": {
+      "x": 11,
+      "h": 3.5,
+      "f": 0
+    }
+  },
+  "contact": {},
+  "pivots": {}
+}

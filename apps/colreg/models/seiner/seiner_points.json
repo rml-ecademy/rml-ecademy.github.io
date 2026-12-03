@@ -1,0 +1,480 @@
+{
+  "source": "seiner_lod0.mq.glb",
+  "frame": "x stbd, h above keel, f forward of midships (m)",
+  "lanterns": {
+    "anchorAft": {
+      "x": 0,
+      "h": 12.945,
+      "f": -29.6,
+      "type": "allRound",
+      "rule": "30(a)(ii): after anchor light, lower than the forward one"
+    },
+    "anchorFwd": {
+      "x": 0,
+      "h": 24.4,
+      "f": 27.05,
+      "type": "allRound",
+      "rule": "30(a)(i): forward anchor light (forward bracket; exempt from the 6 deg limit, Annex I 9(b)(i))"
+    },
+    "annexIIYellowLower": {
+      "x": 0,
+      "h": 18.4,
+      "f": 26.5,
+      "type": "allRoundYellow",
+      "annexII": true,
+      "rangeNM": 1,
+      "flash": {
+        "periodS": 2,
+        "onS": 1,
+        "phaseS": 1
+      },
+      "rule": "Annex II 3: second yellow, half a period out of phase"
+    },
+    "annexIIYellowUpper": {
+      "x": 0,
+      "h": 19.4,
+      "f": 26.5,
+      "type": "allRoundYellow",
+      "annexII": true,
+      "rangeNM": 1,
+      "flash": {
+        "periodS": 2,
+        "onS": 1,
+        "phaseS": 0
+      },
+      "rule": "Annex II 3: purse seiner hampered by its gear (close proximity, Rule 26(d)) - yellow, flashing alternately"
+    },
+    "fishingRed": {
+      "x": 0,
+      "h": 23.6,
+      "f": 26.5,
+      "type": "allRoundRed",
+      "rule": "26(c)(i): fishing other than trawling - all-round red, upper"
+    },
+    "fishingWhite": {
+      "x": 0,
+      "h": 21.6,
+      "f": 26.5,
+      "type": "allRound",
+      "rule": "26(c)(i): all-round white, lower"
+    },
+    "mastheadAft": {
+      "x": 0,
+      "h": 30.4,
+      "f": -4.5,
+      "type": "masthead",
+      "rule": "23(a)(ii): after masthead light, compulsory >= 50 m (not engaged in fishing)"
+    },
+    "mastheadFwd": {
+      "x": 0,
+      "h": 20.2,
+      "f": 27,
+      "type": "masthead",
+      "rule": "23(a)(i): forward masthead light (not engaged in fishing, 26(e))"
+    },
+    "outlyingGearPort": {
+      "x": -3.5,
+      "h": 17.6,
+      "f": 26.5,
+      "type": "allRound",
+      "rule": "26(c)(ii): outlying gear > 150 m to PORT (Annex I 4(a))"
+    },
+    "outlyingGearStbd": {
+      "x": 3.5,
+      "h": 17.6,
+      "f": 26.5,
+      "type": "allRound",
+      "rule": "26(c)(ii): outlying gear > 150 m to STARBOARD (Annex I 4(a))"
+    },
+    "sidelightPort": {
+      "x": -5.75,
+      "h": 13.45,
+      "f": 14.95,
+      "type": "sidelight"
+    },
+    "sidelightStbd": {
+      "x": 5.75,
+      "h": 13.45,
+      "f": 14.95,
+      "type": "sidelight"
+    },
+    "sternlight": {
+      "x": 0,
+      "h": 11.195,
+      "f": -30.15,
+      "type": "sternlight"
+    }
+  },
+  "mounts": {},
+  "hoists": {
+    "fishingShapes": {
+      "x": -1.1,
+      "h": 26.73,
+      "f": 27.6,
+      "signal": "26(c)(i): two cones apexes together; at anchor (not fishing): ball"
+    },
+    "gearPort": {
+      "x": -2.3,
+      "h": 25.22,
+      "f": 26.5,
+      "signal": "26(c)(ii): cone apex upwards, gear to port"
+    },
+    "gearStbd": {
+      "x": 2.3,
+      "h": 25.22,
+      "f": 26.5,
+      "signal": "26(c)(ii): cone apex upwards, gear to starboard"
+    }
+  },
+  "tow": {},
+  "contact": {
+    "bow": {
+      "x": 0,
+      "h": 10.4,
+      "f": 30.9
+    },
+    "sidePortAft": {
+      "x": -6.4,
+      "h": 6.8,
+      "f": -18
+    },
+    "sidePortFwd": {
+      "x": -6.4,
+      "h": 6.8,
+      "f": 10
+    },
+    "sideStbdAft": {
+      "x": 6.4,
+      "h": 6.8,
+      "f": -18
+    },
+    "sideStbdFwd": {
+      "x": 6.4,
+      "h": 6.8,
+      "f": 10
+    },
+    "stern": {
+      "x": 0,
+      "h": 7.15,
+      "f": -31.05
+    }
+  },
+  "pivots": {
+    "BRAILER": {
+      "x": -7,
+      "h": 22.6,
+      "f": -11,
+      "pivot": "brailer (scoop net): hangs plumb from the brailing-boom hook",
+      "carriedBy": "BRAIL_BOOM",
+      "states": "brailing"
+    },
+    "BRAIL_BOOM": {
+      "x": -0.7,
+      "h": 8.75,
+      "f": -5.9,
+      "pivot": "brailing boom: slew / luff at the heel"
+    },
+    "BRAIL_LINE": {
+      "x": -7,
+      "h": 24.7,
+      "f": -11,
+      "pivot": "brailer whip to the sack",
+      "states": "brailing",
+      "span_from": "PT_brailHead",
+      "span_to": "state:brailTo",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "CRANE_JIB": {
+      "x": -4.15,
+      "h": 12.503,
+      "f": -20.1,
+      "pivot": "crane jib: fold about the knuckle",
+      "carriedBy": "CRANE"
+    },
+    "CRANE": {
+      "x": -5.35,
+      "h": 8.903,
+      "f": -19,
+      "pivot": "knuckle-boom crane: slew about glTF Y"
+    },
+    "PB_SHEAVE": {
+      "x": 0,
+      "h": 27.436,
+      "f": -17.95,
+      "pivot": "power-block sheave: rotates about glTF X while hauling",
+      "carriedBy": "POWER_BLOCK"
+    },
+    "POWER_BLOCK": {
+      "x": 0,
+      "h": 28.836,
+      "f": -17.75,
+      "pivot": "power block: swivel about the hanger; sheave turns while hauling (S-3)"
+    },
+    "MAIN_BOOM": {
+      "x": 0,
+      "h": 9.15,
+      "f": -6.2,
+      "pivot": "main boom: luff about glTF X / slew about glTF Y at the heel"
+    },
+    "NET_PILE": {
+      "x": 0,
+      "h": 7.6,
+      "f": -16.6,
+      "pivot": "net pile: scale glTF Y (height) by 0.12 + 0.88 x netPileFill"
+    },
+    "NET_TO_BLOCK": {
+      "x": 7.5,
+      "h": 5.9,
+      "f": -14,
+      "pivot": "net hauled up over the side into the power block (a sheet of netting)",
+      "states": "hauling",
+      "span_from": "PT_netOverSide",
+      "span_to": "PT_powerBlock",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "NET_TO_PILE": {
+      "x": 0,
+      "h": 26.636,
+      "f": -17.95,
+      "pivot": "net from the power block down onto the net pile (a sheet of netting)",
+      "states": "hauling",
+      "span_from": "PT_powerBlock",
+      "span_to": "PT_netPileTop",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "PROP": {
+      "x": 0,
+      "h": 2.05,
+      "f": -26,
+      "pivot": "propeller: rotate about the shaft (glTF Z)"
+    },
+    "PURSE_DAVIT": {
+      "x": 5.75,
+      "h": 8.8,
+      "f": -1.8,
+      "pivot": "purse davit: slew about glTF Y (0 deg = arm outboard to starboard, 90 deg = stowed fore-and-aft)"
+    },
+    "PURSE_LEAD": {
+      "x": 1.95,
+      "h": 9.4,
+      "f": 0.9,
+      "pivot": "purse line, winch to the davit block",
+      "states": "setting,encircling,pursing",
+      "span_from": "PT_winchLead",
+      "span_to": "PT_purseBlockIn",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "PURSE_LINE": {
+      "x": 6.2,
+      "h": 10.4,
+      "f": 0.5,
+      "pivot": "purse line from the davit block to the rings at depth",
+      "states": "setting,encircling,pursing",
+      "span_from": "PT_purseBlock",
+      "span_to": "state:purseTo",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "PURSE_WIRE": {
+      "x": 0,
+      "h": 8.7,
+      "f": 1.4,
+      "pivot": "purse line on the drums: scale glTF Y,Z by 0.55 + 0.45 x purseFill",
+      "carriedBy": "PURSE_WINCH"
+    },
+    "PURSE_WINCH": {
+      "x": 0,
+      "h": 8.7,
+      "f": 1.4,
+      "pivot": "3-drum purse winch: drums turn about glTF X while pursing"
+    },
+    "RADAR_S": {
+      "x": 1,
+      "h": 15.3,
+      "f": -5.9,
+      "pivot": "S-band scanner: rotate about glTF Y"
+    },
+    "RADAR_X": {
+      "x": -1,
+      "h": 15.3,
+      "f": -4.1,
+      "pivot": "X-band scanner: rotate about glTF Y"
+    },
+    "RUDDER": {
+      "x": 0,
+      "h": 2.4,
+      "f": -28.6,
+      "pivot": "rudder: rotate about the stock (glTF +Y)"
+    },
+    "SKIFF": {
+      "x": 0,
+      "h": 7.32,
+      "f": -26.1,
+      "pivot": "power skiff: whole-vessel node placed per gear state (on the ramp / holding the net end / towing the seiner off)"
+    },
+    "SKIFF_HAUL_LINE": {
+      "x": 0,
+      "h": 12.495,
+      "f": -29.3,
+      "pivot": "skiff haul-in / release line (launch and retrieval)",
+      "states": "launching,retrieving",
+      "span_from": "PT_sternWinch",
+      "span_to": "PT_skiffBow",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "SKIFF_TOWLINE": {
+      "x": -5.9,
+      "h": 8.6,
+      "f": -12,
+      "pivot": "skiff towline (skiff holds the seiner off the net)",
+      "states": "pursing,hauling,brailing",
+      "span_from": "PT_towBitt",
+      "span_to": "PT_skiffBitt",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "TOPLIFT_BRAIL": {
+      "x": -1,
+      "h": 26.95,
+      "f": -6.1,
+      "pivot": "brailing-boom topping lift",
+      "states": "stowed,launching,setting,encircling,pursing,hauling,brailing,retrieving",
+      "span_from": "PT_tlBrailTop",
+      "span_to": "PT_brailHead",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "TOPLIFT_MAIN": {
+      "x": 0,
+      "h": 26.9,
+      "f": -6.3,
+      "pivot": "main-boom topping lift",
+      "states": "stowed,launching,setting,encircling,pursing,hauling,brailing,retrieving",
+      "span_from": "PT_tlMainTop",
+      "span_to": "PT_boomHead",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "VANG_PORT": {
+      "x": 0,
+      "h": 28.336,
+      "f": -17.45,
+      "pivot": "main-boom vang, port",
+      "states": "stowed,launching,setting,encircling,pursing,hauling,brailing,retrieving",
+      "span_from": "PT_boomVang",
+      "span_to": "PT_vangDeckPort",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    },
+    "VANG_STBD": {
+      "x": 0,
+      "h": 28.336,
+      "f": -17.45,
+      "pivot": "main-boom vang, starboard",
+      "states": "stowed,launching,setting,encircling,pursing,hauling,brailing,retrieving",
+      "span_from": "PT_boomVang",
+      "span_to": "PT_vangDeckStbd",
+      "span_axis": "Blender +Y = glTF -Z, unit length, scaled along it"
+    }
+  },
+  "gear": {
+    "PT_brailHead": {
+      "x": -7,
+      "h": 24.7,
+      "f": -11,
+      "carriedBy": "BRAIL_BOOM"
+    },
+    "GEAR_rampFoot": {
+      "x": 0,
+      "h": 6.6,
+      "f": -31
+    },
+    "GEAR_rampHead": {
+      "x": 0,
+      "h": 7.637,
+      "f": -22.241
+    },
+    "PT_powerBlock": {
+      "x": 0,
+      "h": 26.636,
+      "f": -17.95,
+      "carriedBy": "POWER_BLOCK"
+    },
+    "PT_boomHead": {
+      "x": 0,
+      "h": 28.736,
+      "f": -17.45,
+      "carriedBy": "MAIN_BOOM"
+    },
+    "PT_boomVang": {
+      "x": 0,
+      "h": 28.336,
+      "f": -17.45,
+      "carriedBy": "MAIN_BOOM"
+    },
+    "PT_netOverSide": {
+      "x": 7.5,
+      "h": 5.9,
+      "f": -14
+    },
+    "PT_netPileTop": {
+      "x": 0,
+      "h": 9.1,
+      "f": -13
+    },
+    "PT_sternWinch": {
+      "x": 0,
+      "h": 12.495,
+      "f": -29.3
+    },
+    "PT_tlBrailTop": {
+      "x": -1,
+      "h": 26.95,
+      "f": -6.1
+    },
+    "PT_tlMainTop": {
+      "x": 0,
+      "h": 26.9,
+      "f": -6.3
+    },
+    "PT_towBitt": {
+      "x": -5.9,
+      "h": 8.6,
+      "f": -12
+    },
+    "PT_vangDeckPort": {
+      "x": -5.4,
+      "h": 8.866,
+      "f": -24
+    },
+    "PT_vangDeckStbd": {
+      "x": 5.4,
+      "h": 8.866,
+      "f": -24
+    },
+    "PT_winchLead": {
+      "x": 1.95,
+      "h": 9.4,
+      "f": 0.9
+    },
+    "PT_purseBlock": {
+      "x": 6.2,
+      "h": 10.4,
+      "f": 0.5,
+      "carriedBy": "PURSE_DAVIT"
+    },
+    "PT_purseBlockIn": {
+      "x": 5.3,
+      "h": 10.9,
+      "f": 0.5,
+      "carriedBy": "PURSE_DAVIT"
+    },
+    "PT_skiffBitt": {
+      "x": 0,
+      "h": 10.919,
+      "f": -30.151,
+      "carriedBy": "SKIFF"
+    },
+    "PT_skiffBow": {
+      "x": 0,
+      "h": 9.739,
+      "f": -22.258,
+      "carriedBy": "SKIFF"
+    }
+  }
+}

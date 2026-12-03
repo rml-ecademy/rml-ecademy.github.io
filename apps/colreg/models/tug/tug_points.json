@@ -1,0 +1,248 @@
+{
+  "source": "tug_lod0.mq.glb",
+  "frame": "x stbd, h above keel, f forward of midships (m)",
+  "lanterns": {
+    "mastheadLower": {
+      "x": 0,
+      "h": 13.598,
+      "f": 3.95,
+      "type": "masthead",
+      "rule": "24(a)(i): third light, tow > 200 m"
+    },
+    "mastheadMiddle": {
+      "x": 0,
+      "h": 15.598,
+      "f": 3.95,
+      "type": "masthead",
+      "rule": "24(a)(i), (c): towing / pushing"
+    },
+    "mastheadUpper": {
+      "x": 0,
+      "h": 17.598,
+      "f": 3.95,
+      "type": "masthead",
+      "rule": "23(a)(i) / 24(a)(i), (c)",
+      "annex": "2(a)(i): upper light at the masthead-light height"
+    },
+    "ramRedBot": {
+      "x": 4.8,
+      "h": 12.598,
+      "f": 3.6,
+      "type": "allRoundRed",
+      "rule": "27(b)(i)"
+    },
+    "ramRedTop": {
+      "x": 4.8,
+      "h": 16.598,
+      "f": 3.6,
+      "type": "allRoundRed",
+      "rule": "27(b)(i)"
+    },
+    "ramWhiteMid": {
+      "x": 4.8,
+      "h": 14.598,
+      "f": 3.6,
+      "type": "allRound",
+      "rule": "27(b)(i)"
+    },
+    "sidelightPort": {
+      "x": -3.75,
+      "h": 9.5,
+      "f": 4.9,
+      "type": "sidelight"
+    },
+    "sidelightStbd": {
+      "x": 3.75,
+      "h": 9.5,
+      "f": 4.9,
+      "type": "sidelight"
+    },
+    "sternlight": {
+      "x": 0,
+      "h": 8.75,
+      "f": -4.4,
+      "type": "sternlight"
+    },
+    "towingLight": {
+      "x": 0,
+      "h": 9.75,
+      "f": -4.4,
+      "type": "towingLight",
+      "rule": "24(a)(iv): yellow, vertically above the sternlight"
+    },
+    "anchor": {
+      "x": 0,
+      "h": 19.148,
+      "f": 3.6,
+      "type": "allRound",
+      "rule": "30(b): vessel < 50 m, one all-round white light (topmast stowed)",
+      "carriedBy": "TOPMAST"
+    },
+    "mastheadComposite": {
+      "x": 0,
+      "h": 19.698,
+      "f": 3.6,
+      "type": "masthead",
+      "rule": "24(b) composite unit: after masthead light (Rule 23(a)(ii)); topmast deployed",
+      "onlyDeployed": true,
+      "carriedBy": "TOPMAST"
+    }
+  },
+  "mounts": {
+    "mastheadLower": {
+      "x": 0,
+      "h": 13.378,
+      "f": 3.95
+    },
+    "mastheadMiddle": {
+      "x": 0,
+      "h": 15.378,
+      "f": 3.95
+    },
+    "mastheadUpper": {
+      "x": 0,
+      "h": 17.378,
+      "f": 3.95
+    },
+    "ramRedBot": {
+      "x": 4.8,
+      "h": 12.378,
+      "f": 3.6
+    },
+    "ramRedTop": {
+      "x": 4.8,
+      "h": 16.378,
+      "f": 3.6
+    },
+    "ramWhiteMid": {
+      "x": 4.8,
+      "h": 14.378,
+      "f": 3.6
+    },
+    "sidelightPort": {
+      "x": -3.75,
+      "h": 9.28,
+      "f": 4.9
+    },
+    "sidelightStbd": {
+      "x": 3.75,
+      "h": 9.28,
+      "f": 4.9
+    },
+    "sternlight": {
+      "x": 0,
+      "h": 8.53,
+      "f": -4.4
+    },
+    "towingLight": {
+      "x": 0,
+      "h": 9.53,
+      "f": -4.4
+    }
+  },
+  "hoists": {
+    "mastAft": {
+      "x": -1.5,
+      "h": 18.238,
+      "f": 2.6,
+      "signal": "diamond (24(a)(v)) / ball-diamond-ball (27(c), 27(b)(ii)) - main signal halyard"
+    },
+    "signal": {
+      "x": -4.8,
+      "h": 12.018,
+      "f": 3.6,
+      "signal": "diamond (24(a)(v)) / ball-diamond-ball (27(b)(ii))"
+    },
+    "topmastDiamond": {
+      "x": 0.33,
+      "h": 18.268,
+      "f": 2.6,
+      "signal": "diamond (24(a)(v)) - high halyard, with ball-diamond-ball on the main halyard (27(c))",
+      "onlyDeployed": true,
+      "carriedBy": "TOPMAST"
+    }
+  },
+  "tow": {
+    "PUSH_bow": {
+      "x": 0,
+      "h": 6.65,
+      "f": 16.95,
+      "use": "bow fender contact point (pushing)"
+    },
+    "TOW_aftHook": {
+      "x": 0,
+      "h": 6.52,
+      "f": -10,
+      "use": "aft towing hook throat"
+    },
+    "TOW_fwdStaple": {
+      "x": 0,
+      "h": 8.626,
+      "f": 14.7,
+      "use": "towline lead over the bow (escort / push-pull)"
+    },
+    "TOW_winchDrum": {
+      "x": 0,
+      "h": 7.773,
+      "f": 10.6,
+      "use": "escort winch drum centre"
+    }
+  },
+  "contact": {
+    "sidePort": {
+      "x": -6.4,
+      "h": 5.05,
+      "f": 0,
+      "use": "side fender belt contact (midships)"
+    },
+    "sideStbd": {
+      "x": 6.4,
+      "h": 5.05,
+      "f": 0,
+      "use": "side fender belt contact (midships)"
+    },
+    "stern": {
+      "x": 0,
+      "h": 5.2,
+      "f": -16.8,
+      "use": "stern fender contact point"
+    }
+  },
+  "pivots": {
+    "PROP_port": {
+      "x": -2.95,
+      "h": 0.43,
+      "f": -12.275,
+      "pivot": "propeller: rotate about the local fore-aft axis (glTF Z)"
+    },
+    "AZ_port": {
+      "x": -2.95,
+      "h": 2.303,
+      "f": -11.4,
+      "pivot": "azimuth: rotate about the local vertical axis (glTF +Y)",
+      "nozzle_diameter_m": 2.7
+    },
+    "PROP_stbd": {
+      "x": 2.95,
+      "h": 0.43,
+      "f": -12.275,
+      "pivot": "propeller: rotate about the local fore-aft axis (glTF Z)"
+    },
+    "AZ_stbd": {
+      "x": 2.95,
+      "h": 2.303,
+      "f": -11.4,
+      "pivot": "azimuth: rotate about the local vertical axis (glTF +Y)",
+      "nozzle_diameter_m": 2.7
+    },
+    "TOPMAST": {
+      "x": 0.33,
+      "h": 18.948,
+      "f": 3.6,
+      "telescopic": true,
+      "stroke_m": 4.6,
+      "axis": "local +Y (glTF up)",
+      "note": "exported STOWED; raise by stroke_m for composite-unit duty / high signal halyard"
+    }
+  }
+}

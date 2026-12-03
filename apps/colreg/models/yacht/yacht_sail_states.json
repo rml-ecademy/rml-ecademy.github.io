@@ -1,0 +1,218 @@
+{
+ "frame": "ship points: x to starboard, h above the baseline (WL h = 2.40), f forward of midships",
+ "tack": "PORT tack = wind from port = mainsail / boom to STARBOARD (Rule 12(a)(iii)); on a run the tack is named from the mainsail side",
+ "boom": "BOOM rotation about glTF Y = +boomDeg (+ = to starboard)",
+ "mainsail": "MAIN_FULL / MAIN_REEF1 / MAIN_REEF2 children of BOOM; one visible; scale glTF X = +1 if boomDeg >= 0 else -1; morph weights camber / twist / luff",
+ "genoa": "GENOA_TRIM (child of GENOA_AXIS, axis = forestay): glTF rotation about local Z = -sheetDeg (+ sheetDeg = clew to STARBOARD; verified in the V8 simulator), scale local X = +1 if sheetDeg >= 0 else -1; GENOA_FULL / GENOA_PARTIAL one visible; GENOA_FURLED (roll) visible unless GENOA_FULL",
+ "heel": "+ = heeled to starboard; heel to LEEWARD (port tack -> starboard); glTF: rotation about the fore-and-aft axis Z = -heel",
+ "heelModel": "heel = heel15 x (TWS / 15)^2, limited to 25 deg (reef 1 above 20 kn, reef 2 above 27 kn TWS); no heel under bare poles",
+ "apparentWind": "AWS / AWA from the wind triangle: true wind vector + (vessel speed through the water, from ahead); AWA + = from starboard",
+ "polarTws15": [
+  [
+   40,
+   6.4
+  ],
+  [
+   45,
+   7.0
+  ],
+  [
+   60,
+   7.9
+  ],
+  [
+   90,
+   8.5
+  ],
+  [
+   120,
+   8.3
+  ],
+  [
+   150,
+   7.3
+  ],
+  [
+   180,
+   6.4
+  ]
+ ],
+ "configs": {
+  "full": {
+   "main": "MAIN_FULL",
+   "genoa": "GENOA_FULL"
+  },
+  "reef1": {
+   "main": "MAIN_REEF1",
+   "genoa": "GENOA_PARTIAL"
+  },
+  "reef2": {
+   "main": "MAIN_REEF2",
+   "genoa": "GENOA_PARTIAL"
+  },
+  "mainOnly": {
+   "main": "MAIN_FULL",
+   "genoa": null
+  },
+  "genoaOnly": {
+   "main": null,
+   "genoa": "GENOA_FULL"
+  },
+  "bare": {
+   "main": null,
+   "genoa": null
+  }
+ },
+ "pointsOfSail": {
+  "noGo": {
+   "twa": [
+    0,
+    40
+   ],
+   "ref": 30,
+   "boom": 0,
+   "sheet": 6,
+   "main": {
+    "camber": 0.0,
+    "twist": 0.2,
+    "luff": 1.0
+   },
+   "genoa": {
+    "camber": 0.0,
+    "twist": 0.2,
+    "luff": 1.0
+   },
+   "heel15": 0,
+   "note": "NO-GO ZONE: sails luffing / flogging, no drive - warning only, the engine is NEVER started automatically",
+   "stwKnAt15": 0.0,
+   "awsKnAt15": 15.0,
+   "awaDegAt15": 30.0
+  },
+  "closeHauled": {
+   "twa": [
+    40,
+    55
+   ],
+   "ref": 45,
+   "boom": 4,
+   "sheet": 9,
+   "main": {
+    "camber": 0.45,
+    "twist": 0.25,
+    "luff": 0.0
+   },
+   "genoa": {
+    "camber": 0.55,
+    "twist": 0.3,
+    "luff": 0.0
+   },
+   "heel15": 20,
+   "note": "sheeted hard in, traveller slightly to windward",
+   "stwKnAt15": 7.0,
+   "awsKnAt15": 20.55,
+   "awaDegAt15": 31.1
+  },
+  "closeReach": {
+   "twa": [
+    55,
+    75
+   ],
+   "ref": 60,
+   "boom": 15,
+   "sheet": 17,
+   "main": {
+    "camber": 0.6,
+    "twist": 0.35,
+    "luff": 0.0
+   },
+   "genoa": {
+    "camber": 0.65,
+    "twist": 0.4,
+    "luff": 0.0
+   },
+   "heel15": 16,
+   "note": "sheets eased",
+   "stwKnAt15": 7.9,
+   "awsKnAt15": 20.15,
+   "awaDegAt15": 40.1
+  },
+  "beamReach": {
+   "twa": [
+    75,
+    110
+   ],
+   "ref": 90,
+   "boom": 30,
+   "sheet": 32,
+   "main": {
+    "camber": 0.75,
+    "twist": 0.45,
+    "luff": 0.0
+   },
+   "genoa": {
+    "camber": 0.8,
+    "twist": 0.5,
+    "luff": 0.0
+   },
+   "heel15": 12,
+   "note": "sheets well eased, genoa clew outboard",
+   "stwKnAt15": 8.5,
+   "awsKnAt15": 17.24,
+   "awaDegAt15": 60.5
+  },
+  "broadReach": {
+   "twa": [
+    110,
+    155
+   ],
+   "ref": 135,
+   "boom": 55,
+   "sheet": 62,
+   "main": {
+    "camber": 0.9,
+    "twist": 0.55,
+    "luff": 0.0
+   },
+   "genoa": {
+    "camber": 0.9,
+    "twist": 0.55,
+    "luff": 0.0
+   },
+   "heel15": 6,
+   "note": "boom well out, preventer rigged",
+   "stwKnAt15": 7.8,
+   "awsKnAt15": 10.97,
+   "awaDegAt15": 104.8
+  },
+  "run": {
+   "twa": [
+    155,
+    180
+   ],
+   "ref": 170,
+   "boom": 80,
+   "sheet": 85,
+   "gooseWing": true,
+   "main": {
+    "camber": 1.0,
+    "twist": 0.6,
+    "luff": 0.0
+   },
+   "genoa": {
+    "camber": 1.0,
+    "twist": 0.4,
+    "luff": 0.0
+   },
+   "heel15": 2,
+   "note": "goose-winged: mainsail one side with a preventer, genoa poled out on the OTHER side; the tack is named from the mainsail side (Rule 12(b))",
+   "stwKnAt15": 6.7,
+   "awsKnAt15": 8.48,
+   "awaDegAt15": 162.1
+  }
+ },
+ "noGo": "within 40 deg of the true wind: sails luff (warning to the instructor); the engine state is NEVER changed automatically",
+ "reefWindKn": {
+  "reef1": 20,
+  "reef2": 27
+ }
+}

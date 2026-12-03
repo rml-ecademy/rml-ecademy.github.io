@@ -1,0 +1,420 @@
+{
+ "frame": "ship points: x to starboard, h above the baseline (design waterline h = 5.60), f forward of midships, metres; skiff headingDeg + = to starboard of the seiner's head",
+ "gearFile": "seiner_S3_gear.glb (roots SEINE_SETTING, SEINE_ENCIRCLED, SEINE_PURSED, SEINE_HAULING, SEINE_SACK; *_CURTAIN is underwater: hide in the bridge view / assessment)",
+ "rotations": {
+  "mainBoom / brailBoom": "node rotation: luff about glTF X, then slew about glTF Y (+ = head toward starboard)",
+  "davitDeg": "about glTF Y",
+  "POWER_BLOCK, BRAILER": "kept plumb: local rotation = inverse of the parent boom rotation"
+ },
+ "fill": {
+  "NET_PILE": "scale glTF Y = 0.12 + 0.88 x netPileFill",
+  "PURSE_WIRE": "scale glTF Y,Z = 0.55 + 0.45 x purseFill"
+ },
+ "spans": {
+  "TOPLIFT_MAIN": {
+   "from": "PT_tlMainTop",
+   "to": "PT_boomHead"
+  },
+  "TOPLIFT_BRAIL": {
+   "from": "PT_tlBrailTop",
+   "to": "PT_brailHead"
+  },
+  "VANG_PORT": {
+   "from": "PT_boomVang",
+   "to": "PT_vangDeckPort"
+  },
+  "VANG_STBD": {
+   "from": "PT_boomVang",
+   "to": "PT_vangDeckStbd"
+  },
+  "PURSE_LEAD": {
+   "from": "PT_winchLead",
+   "to": "PT_purseBlockIn"
+  },
+  "PURSE_LINE": {
+   "from": "PT_purseBlock",
+   "to": "state:purseTo"
+  },
+  "NET_TO_BLOCK": {
+   "from": "PT_netOverSide",
+   "to": "PT_powerBlock",
+   "sheet": "roll so the local X (width) axis lies fore-and-aft (glTF -Z projected normal to the span)"
+  },
+  "NET_TO_PILE": {
+   "from": "PT_powerBlock",
+   "to": "PT_netPileTop",
+   "sheet": "roll so the local X (width) axis lies fore-and-aft (glTF -Z projected normal to the span)"
+  },
+  "SKIFF_TOWLINE": {
+   "from": "PT_towBitt",
+   "to": "PT_skiffBitt"
+  },
+  "BRAIL_LINE": {
+   "from": "PT_brailHead",
+   "to": "state:brailTo"
+  },
+  "SKIFF_HAUL_LINE": {
+   "from": "PT_sternWinch",
+   "to": "PT_skiffBow"
+  }
+ },
+ "alwaysVisible": [
+  "TOPLIFT_MAIN",
+  "TOPLIFT_BRAIL",
+  "VANG_PORT",
+  "VANG_STBD"
+ ],
+ "stateNodes": [
+  "BRAILER",
+  "BRAIL_LINE",
+  "NET_TO_BLOCK",
+  "NET_TO_PILE",
+  "PURSE_LEAD",
+  "PURSE_LINE",
+  "SEINE_ENCIRCLED",
+  "SEINE_HAULING",
+  "SEINE_PURSED",
+  "SEINE_SACK",
+  "SEINE_SETTING",
+  "SKIFF_HAUL_LINE",
+  "SKIFF_TOWLINE"
+ ],
+ "rule26": "outlyingGearSignal = gearExtentM > 150 (measured from the hull outline to the farthest point of the gear, incl. the skiff holding the net end); Annex II 3 yellow flashing pair only if hamperedByGear AND fishing in close proximity to other fishing vessels (Rule 26(d))",
+ "states": {
+  "stowed": {
+   "mainBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "brailBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "davitDeg": 90,
+   "netPileFill": 1.0,
+   "purseFill": 1.0,
+   "skiff": {
+    "x": 0.0,
+    "h": 7.32,
+    "f": -26.1,
+    "headingDeg": 0.0,
+    "pitchDeg": 6.755,
+    "where": "on the ramp"
+   },
+   "show": [],
+   "seine": null,
+   "hamperedByGear": false,
+   "engagedInFishing": false,
+   "makingWayTypical": true,
+   "purseTo": null,
+   "brailTo": null,
+   "note": "gear secured, skiff on the ramp",
+   "gearExtentM": 0.0,
+   "gearExtentAt": null,
+   "gearSide": null,
+   "outlyingGearSignal": false,
+   "annexII3Eligible": false
+  },
+  "launching": {
+   "mainBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "brailBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "davitDeg": 90,
+   "netPileFill": 1.0,
+   "purseFill": 1.0,
+   "skiff": {
+    "x": 0.0,
+    "h": 5.25,
+    "f": -33.6,
+    "headingDeg": 0.0,
+    "pitchDeg": 9.0,
+    "where": "sliding off / hauled up the ramp"
+   },
+   "show": [
+    "SKIFF_HAUL_LINE"
+   ],
+   "seine": null,
+   "hamperedByGear": false,
+   "engagedInFishing": true,
+   "makingWayTypical": true,
+   "purseTo": null,
+   "brailTo": null,
+   "note": "pelican hook released: skiff slides off the ramp with the net end",
+   "gearExtentM": 0.0,
+   "gearExtentAt": null,
+   "gearSide": null,
+   "outlyingGearSignal": false,
+   "annexII3Eligible": false
+  },
+  "setting": {
+   "mainBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "brailBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "davitDeg": 0,
+   "netPileFill": 0.3,
+   "purseFill": 0.35,
+   "skiff": {
+    "x": 246.3,
+    "h": 5.05,
+    "f": 240.0,
+    "headingDeg": -90.0,
+    "pitchDeg": 0.0,
+    "where": "holding the net end"
+   },
+   "show": [
+    "PURSE_LEAD",
+    "PURSE_LINE",
+    "SEINE_SETTING"
+   ],
+   "seine": "SEINE_SETTING",
+   "hamperedByGear": false,
+   "engagedInFishing": true,
+   "makingWayTypical": true,
+   "purseTo": {
+    "x": 21.3,
+    "h": -34.4,
+    "f": -1.8
+   },
+   "brailTo": null,
+   "note": "circling to starboard at speed, net paying out over the stern",
+   "gearExtentM": 480.0,
+   "gearExtentAt": {
+    "x": 486.3,
+    "h": 5.6,
+    "f": -0.0
+   },
+   "gearSide": "starboard",
+   "outlyingGearSignal": true,
+   "annexII3Eligible": false
+  },
+  "encircling": {
+   "mainBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "brailBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "davitDeg": 0,
+   "netPileFill": 0.0,
+   "purseFill": 0.3,
+   "skiff": {
+    "x": 15.3,
+    "h": 5.05,
+    "f": 14.0,
+    "headingDeg": 180.0,
+    "pitchDeg": 0.0,
+    "where": "passing the net end to the seiner"
+   },
+   "show": [
+    "PURSE_LEAD",
+    "PURSE_LINE",
+    "SEINE_ENCIRCLED"
+   ],
+   "seine": "SEINE_ENCIRCLED",
+   "hamperedByGear": true,
+   "engagedInFishing": true,
+   "makingWayTypical": true,
+   "purseTo": {
+    "x": 66.3,
+    "h": -114.4,
+    "f": -1.8
+   },
+   "brailTo": null,
+   "note": "circle closed: the skiff passes the net end; bottom still open",
+   "gearExtentM": 480.0,
+   "gearExtentAt": {
+    "x": 486.3,
+    "h": 5.6,
+    "f": 0.0
+   },
+   "gearSide": "starboard",
+   "outlyingGearSignal": true,
+   "annexII3Eligible": true
+  },
+  "pursing": {
+   "mainBoom": {
+    "slewDeg": 20,
+    "luffDeg": 0
+   },
+   "brailBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "davitDeg": 0,
+   "netPileFill": 0.0,
+   "purseFill": 0.8,
+   "skiff": {
+    "x": -38.0,
+    "h": 5.05,
+    "f": -10.0,
+    "headingDeg": -90.0,
+    "pitchDeg": 0.0,
+    "where": "towing the seiner off the net (port side)"
+   },
+   "show": [
+    "PURSE_LEAD",
+    "PURSE_LINE",
+    "SKIFF_TOWLINE",
+    "SEINE_PURSED"
+   ],
+   "seine": "SEINE_PURSED",
+   "hamperedByGear": true,
+   "engagedInFishing": true,
+   "makingWayTypical": false,
+   "purseTo": {
+    "x": 36.3,
+    "h": -54.4,
+    "f": -1.8
+   },
+   "brailTo": null,
+   "note": "purse line hauled in: bottom closed; stopped, the skiff tows her off the net",
+   "gearExtentM": 480.0,
+   "gearExtentAt": {
+    "x": 486.3,
+    "h": 5.6,
+    "f": 0.0
+   },
+   "gearSide": "starboard",
+   "outlyingGearSignal": true,
+   "annexII3Eligible": true
+  },
+  "hauling": {
+   "mainBoom": {
+    "slewDeg": 50,
+    "luffDeg": 0
+   },
+   "brailBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "davitDeg": 90,
+   "netPileFill": 0.55,
+   "purseFill": 1.0,
+   "skiff": {
+    "x": -38.0,
+    "h": 5.05,
+    "f": -10.0,
+    "headingDeg": -90.0,
+    "pitchDeg": 0.0,
+    "where": "towing the seiner off the net (port side)"
+   },
+   "show": [
+    "NET_TO_BLOCK",
+    "NET_TO_PILE",
+    "SKIFF_TOWLINE",
+    "SEINE_HAULING"
+   ],
+   "seine": "SEINE_HAULING",
+   "hamperedByGear": true,
+   "engagedInFishing": true,
+   "makingWayTypical": false,
+   "purseTo": null,
+   "brailTo": null,
+   "note": "net hauled through the power block onto the net pile",
+   "gearExtentM": 110.0,
+   "gearExtentAt": {
+    "x": 116.3,
+    "h": 5.6,
+    "f": -6.0
+   },
+   "gearSide": "starboard",
+   "outlyingGearSignal": false,
+   "annexII3Eligible": true
+  },
+  "brailing": {
+   "mainBoom": {
+    "slewDeg": -25,
+    "luffDeg": 0
+   },
+   "brailBoom": {
+    "slewDeg": 141,
+    "luffDeg": 0
+   },
+   "davitDeg": 90,
+   "netPileFill": 0.92,
+   "purseFill": 1.0,
+   "skiff": {
+    "x": -38.0,
+    "h": 5.05,
+    "f": -10.0,
+    "headingDeg": -90.0,
+    "pitchDeg": 0.0,
+    "where": "towing the seiner off the net (port side)"
+   },
+   "show": [
+    "SKIFF_TOWLINE",
+    "BRAILER",
+    "BRAIL_LINE",
+    "SEINE_SACK"
+   ],
+   "seine": "SEINE_SACK",
+   "hamperedByGear": true,
+   "engagedInFishing": true,
+   "makingWayTypical": false,
+   "purseTo": null,
+   "brailTo": {
+    "x": 17.3,
+    "h": 5.8,
+    "f": -10.0
+   },
+   "note": "catch brailed from the sack alongside",
+   "gearExtentM": 21.0,
+   "gearExtentAt": {
+    "x": 27.3,
+    "h": 5.6,
+    "f": -10.0
+   },
+   "gearSide": "starboard",
+   "outlyingGearSignal": false,
+   "annexII3Eligible": true
+  },
+  "retrieving": {
+   "mainBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "brailBoom": {
+    "slewDeg": 0,
+    "luffDeg": 0
+   },
+   "davitDeg": 90,
+   "netPileFill": 1.0,
+   "purseFill": 1.0,
+   "skiff": {
+    "x": 0.0,
+    "h": 5.25,
+    "f": -33.6,
+    "headingDeg": 0.0,
+    "pitchDeg": 9.0,
+    "where": "sliding off / hauled up the ramp"
+   },
+   "show": [
+    "SKIFF_HAUL_LINE"
+   ],
+   "seine": null,
+   "hamperedByGear": false,
+   "engagedInFishing": false,
+   "makingWayTypical": false,
+   "purseTo": null,
+   "brailTo": null,
+   "note": "net aboard; skiff hauled up the ramp",
+   "gearExtentM": 0.0,
+   "gearExtentAt": null,
+   "gearSide": null,
+   "outlyingGearSignal": false,
+   "annexII3Eligible": false
+  }
+ }
+}

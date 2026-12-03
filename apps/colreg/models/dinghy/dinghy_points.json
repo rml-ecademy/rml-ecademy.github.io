@@ -1,0 +1,109 @@
+{
+  "source": "dinghy_lod0.mq.glb",
+  "frame": "x stbd, h above keel, f forward of midships (m)",
+  "lanterns": {
+    "allRoundWhite": {
+      "x": 0.58,
+      "h": 2.152,
+      "f": -2.4,
+      "type": "allRound",
+      "rule": "Rule 23(d): all-round white (under outboard); Rule 30(b): anchor light - top of the stern pole, >= 1 m above the bicolour (Annex I 2(d))"
+    },
+    "sidelightPort": {
+      "x": 0,
+      "h": 0.892,
+      "f": 2.807,
+      "type": "sidelight",
+      "rule": "combined bicolour - red sector"
+    },
+    "sidelightStbd": {
+      "x": 0,
+      "h": 0.892,
+      "f": 2.807,
+      "type": "sidelight",
+      "rule": "Rule 25(a) / 23(d)(ii): combined bicolour lantern at the bow (Rule 21(b), < 20 m) - portable"
+    },
+    "sternlight": {
+      "x": 0.58,
+      "h": 1.272,
+      "f": -2.45,
+      "type": "sternlight",
+      "rule": "Rule 25(a)(ii): sternlight on the stern pole"
+    },
+    "torch": {
+      "x": 0.35,
+      "h": 1.347,
+      "f": -1.15,
+      "type": "allRound",
+      "rule": "Rule 25(d)(i): electric torch / lighted lantern showing a WHITE light, exhibited in sufficient time to prevent collision",
+      "torch": true
+    }
+  },
+  "mounts": {},
+  "hoists": {
+    "signal": {
+      "x": 0,
+      "h": 5.203,
+      "f": 1.3,
+      "signal": "30(a)(i) ball forward (Annex I 6(c): size commensurate, 0.3 m)"
+    }
+  },
+  "tow": {},
+  "contact": {
+    "stem": {
+      "x": 0,
+      "h": 0.972,
+      "f": 2.758
+    },
+    "transom": {
+      "x": 0,
+      "h": 0.4,
+      "f": -2.5
+    }
+  },
+  "pivots": {
+    "MAINSAIL": {
+      "x": 0,
+      "h": 0,
+      "f": 0,
+      "pivot": "mainsail on the boom; scale glTF X = sign(boom)"
+    },
+    "BOOM": {
+      "x": 0,
+      "h": 1.653,
+      "f": 0.9,
+      "pivot": "boom: + = boom end to starboard (port tack)"
+    },
+    "CENTREBOARD": {
+      "x": 0,
+      "h": 3.25,
+      "f": 0,
+      "pivot": "centreboard (down)"
+    },
+    "JIB": {
+      "x": 0,
+      "h": 0,
+      "f": 0,
+      "pivot": "jib carried by JIB_TRIM"
+    },
+    "JIB_TRIM": {
+      "x": 0,
+      "h": 0.972,
+      "f": 2.758,
+      "pivot": "jib: rotate about glTF Y at the tack (+ = clew to starboard); scale X = sign"
+    },
+    "OUTBOARD": {
+      "x": -0.42,
+      "h": 0.978,
+      "f": -2.56,
+      "pivot": "outboard (4 hp): steers about glTF Y; propeller turns when PROPELLING"
+    },
+    "RUDDER": {
+      "x": 0,
+      "h": 0.25,
+      "f": -2.56,
+      "pivot": "rudder + tiller: rotate about the stock (glTF Y); + = trailing edge to starboard"
+    }
+  },
+  "gear": {}
+}

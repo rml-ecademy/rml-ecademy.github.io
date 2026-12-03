@@ -1,0 +1,273 @@
+{
+  "source": "yacht_lod0.mq.glb",
+  "frame": "x stbd, h above keel, f forward of midships (m)",
+  "lanterns": {
+    "anchor": {
+      "x": 0,
+      "h": 26.22,
+      "f": 1.6,
+      "type": "allRound",
+      "rule": "Rule 30(b): all-round white where it can best be seen (masthead fixture with the tricolour)"
+    },
+    "masthead": {
+      "x": 0,
+      "h": 11.65,
+      "f": 1.84,
+      "type": "masthead",
+      "rule": "Rule 23(a)(i) via 3(b) / 25(e): masthead (steaming) light on the mast front - the TYPICAL yacht fit; shadowed dead ahead by the forestay / genoa (used for the non-compliant training scenario); Annex I 2(c): >= 2.5 m above the gunwale"
+    },
+    "mastheadTop": {
+      "x": 0,
+      "h": 26.44,
+      "f": 1.6,
+      "type": "masthead",
+      "rule": "Rule 23(a)(i) via 3(b) / 25(e): masthead light at the TOP of the masthead pole, above and clear of all other lights (Annex I 2(f)(i)), over the centreline (Rule 21(a)); unbroken over 225 deg in every sail state - the VALIDATED position"
+    },
+    "sailGreen": {
+      "x": 0,
+      "h": 24.7,
+      "f": 1.6,
+      "type": "allRoundGreen",
+      "rule": "Rule 25(c): all-round green, lower"
+    },
+    "sailRed": {
+      "x": 0,
+      "h": 25.7,
+      "f": 1.6,
+      "type": "allRoundRed",
+      "rule": "Rule 25(c): all-round red, upper, at or near the top of the mast (only with the ordinary sidelights and sternlight)"
+    },
+    "sidelightPort": {
+      "x": -0.881,
+      "h": 4.586,
+      "f": 7.357,
+      "type": "sidelight",
+      "rule": "Rule 25(a)(i), 23(a)(ii): sidelight on the bow-pulpit leg, inboard screen (Annex I 7)"
+    },
+    "sidelightStbd": {
+      "x": 0.881,
+      "h": 4.586,
+      "f": 7.357,
+      "type": "sidelight",
+      "rule": "Rule 25(a)(i), 23(a)(ii): sidelight on the bow-pulpit leg, inboard screen (Annex I 7)"
+    },
+    "sternlight": {
+      "x": 0.785,
+      "h": 4.07,
+      "f": -7.873,
+      "type": "sternlight",
+      "rule": "Rule 25(a)(ii), 23(a)(iv): sternlight at the stern on the aft starboard pushpit post beside the walk-through (clear of the swim platform when heeled)"
+    },
+    "tricolourPort": {
+      "x": 0,
+      "h": 26,
+      "f": 1.6,
+      "type": "sidelight",
+      "rule": "Rule 25(b): combined lantern - red sector"
+    },
+    "tricolourStbd": {
+      "x": 0,
+      "h": 26,
+      "f": 1.6,
+      "type": "sidelight",
+      "rule": "Rule 25(b): combined lantern at or near the top of the mast (less than 20 m) - green sector; never with 25(c) red over green; never under machinery"
+    },
+    "tricolourStern": {
+      "x": 0,
+      "h": 26,
+      "f": 1.6,
+      "type": "sternlight",
+      "rule": "Rule 25(b): combined lantern - white stern sector"
+    }
+  },
+  "mounts": {},
+  "hoists": {
+    "signal": {
+      "x": -0.4,
+      "h": 8,
+      "f": 4.4,
+      "signal": "25(e): cone apex downward, forward (0.4 m, instructor option 0.6 m, Annex I 6(c)); 30(a)(i): ball at anchor"
+    }
+  },
+  "tow": {},
+  "contact": {
+    "port": {
+      "x": -2.35,
+      "h": 3.794,
+      "f": -0.8
+    },
+    "stbd": {
+      "x": 2.35,
+      "h": 3.794,
+      "f": -0.8
+    },
+    "stem": {
+      "x": 0,
+      "h": 4.24,
+      "f": 8.25
+    },
+    "transom": {
+      "x": 0,
+      "h": 2.7,
+      "f": -8.25
+    }
+  },
+  "pivots": {
+    "MAIN_FULL": {
+      "x": 0.099,
+      "h": 0,
+      "f": 0.003,
+      "pivot": "mainsail full: carried by the boom; scale glTF X = +1 when the boom is to starboard or centred, -1 to port (belly always to leeward); morph targets camber / twist / luff",
+      "carriedBy": "BOOM",
+      "luffM": 18.33,
+      "footM": 5.85
+    },
+    "MAIN_REEF1": {
+      "x": 0.099,
+      "h": 0,
+      "f": 0.003,
+      "pivot": "mainsail reef 1: carried by the boom; scale glTF X = +1 when the boom is to starboard or centred, -1 to port (belly always to leeward); morph targets camber / twist / luff",
+      "carriedBy": "BOOM",
+      "luffM": 16.03,
+      "footM": 5.57
+    },
+    "MAIN_REEF2": {
+      "x": 0.099,
+      "h": 0,
+      "f": 0.003,
+      "pivot": "mainsail reef 2: carried by the boom; scale glTF X = +1 when the boom is to starboard or centred, -1 to port (belly always to leeward); morph targets camber / twist / luff",
+      "carriedBy": "BOOM",
+      "luffM": 13.73,
+      "footM": 5.29
+    },
+    "STACK_PACK": {
+      "x": 0,
+      "h": 5.62,
+      "f": 1.42,
+      "pivot": "stack pack with the flaked mainsail (stage Y-3: mainsail hoisted, reefs 1 / 2)",
+      "carriedBy": "BOOM",
+      "states": "mainsail stowed"
+    },
+    "BOOM": {
+      "x": 0,
+      "h": 5.62,
+      "f": 1.42,
+      "pivot": "boom: swings about the gooseneck (glTF Y); + = boom end to STARBOARD (mainsail on the starboard side = wind from port = PORT TACK, Rule 12(a)(iii))"
+    },
+    "GENOA_FULL": {
+      "x": 1.456,
+      "h": 0.036,
+      "f": 0.109,
+      "pivot": "genoa full (135 %): carried by GENOA_TRIM; morph targets camber / twist / luff",
+      "carriedBy": "GENOA_TRIM"
+    },
+    "GENOA_PARTIAL": {
+      "x": 1.456,
+      "h": 0.036,
+      "f": 0.109,
+      "pivot": "genoa partly furled: carried by GENOA_TRIM; morph targets camber / twist / luff",
+      "carriedBy": "GENOA_TRIM"
+    },
+    "GENOA_TRIM": {
+      "x": 0,
+      "h": 4.664,
+      "f": 8.262,
+      "pivot": "genoa sheet: rotation about the forestay (Blender local +Y = glTF local -Z) - + Blender angle = clew to STARBOARD; scale local X = sign of the sheet angle (belly to leeward)"
+    },
+    "GENOA_FURLED": {
+      "x": 0,
+      "h": 13.2,
+      "f": 0,
+      "pivot": "genoa furled on the forestay foil (stage Y-3: furl / unfurl, sheet to port or starboard)",
+      "states": "furled"
+    },
+    "MAINSHEET": {
+      "x": 0.408,
+      "h": 5.52,
+      "f": -4.416,
+      "pivot": "mainsheet (4:1 purchase drawn as one line): boom end to the traveller car",
+      "span_from": "PT_boomSheet",
+      "span_to": "TRAVELLER_CAR"
+    },
+    "PROP": {
+      "x": 0,
+      "h": 1.445,
+      "f": -2.65,
+      "pivot": "folding propeller: rotate about the shaft (glTF Z)"
+    },
+    "RUDDER": {
+      "x": 0,
+      "h": 2.153,
+      "f": -5.3,
+      "pivot": "spade rudder: rotate about the stock (glTF +Y); + = trailing edge to starboard = starboard rudder, bow turns to starboard; equals the rudder angle of the shared engine (manoeuvring.js, + = starboard), node rotation = +rudderDeg"
+    },
+    "TRAVELLER_CAR": {
+      "x": 0.408,
+      "h": 3.323,
+      "f": -4.35,
+      "pivot": "mainsheet traveller car: slides athwartships on the track (x = boom end x, clamped to +-1.20 m)"
+    },
+    "VANG": {
+      "x": 0.087,
+      "h": 5.52,
+      "f": 0.173,
+      "pivot": "rigid boom vang (kicker)",
+      "span_from": "PT_boomVang",
+      "span_to": "PT_vangBase"
+    },
+    "WHEEL_PORT": {
+      "x": -0.92,
+      "h": 4.071,
+      "f": -5.03,
+      "pivot": "steering wheel: rotate about glTF Z (follows the rudder)"
+    },
+    "WHEEL_STBD": {
+      "x": 0.92,
+      "h": 4.071,
+      "f": -5.03,
+      "pivot": "steering wheel: rotate about glTF Z (follows the rudder)"
+    }
+  },
+  "gear": {
+    "PT_boomClew": {
+      "x": 0.415,
+      "h": 5.67,
+      "f": -4.516
+    },
+    "PT_boomSheet": {
+      "x": 0.408,
+      "h": 5.52,
+      "f": -4.416
+    },
+    "PT_boomVang": {
+      "x": 0.087,
+      "h": 5.52,
+      "f": 0.173
+    },
+    "PT_mainTack": {
+      "x": -0.001,
+      "h": 5.68,
+      "f": 1.44
+    },
+    "GEAR_backstay": {
+      "x": 0,
+      "h": 3.67,
+      "f": -8
+    },
+    "GEAR_forestay": {
+      "x": 0,
+      "h": 4.29,
+      "f": 8.3
+    },
+    "GEAR_mastStep": {
+      "x": 0,
+      "h": 4.57,
+      "f": 1.6
+    },
+    "PT_vangBase": {
+      "x": 0,
+      "h": 4.67,
+      "f": 1.45
+    }
+  }
+}

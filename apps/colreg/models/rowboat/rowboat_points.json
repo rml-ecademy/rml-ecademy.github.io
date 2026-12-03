@@ -1,0 +1,79 @@
+{
+  "source": "rowboat_lod0.mq.glb",
+  "frame": "x stbd, h above keel, f forward of midships (m)",
+  "lanterns": {
+    "lantern": {
+      "x": -0.3,
+      "h": 1.432,
+      "f": -1.85,
+      "type": "allRound",
+      "rule": "Rule 25(d)(ii) / 30: lighted lantern showing a white light (on a short staff); anchor light"
+    },
+    "sidelightPort": {
+      "x": 0,
+      "h": 0.857,
+      "f": 2.04,
+      "type": "sidelight",
+      "rule": "portable bicolour - red sector"
+    },
+    "sidelightStbd": {
+      "x": 0,
+      "h": 0.857,
+      "f": 2.04,
+      "type": "sidelight",
+      "rule": "Rule 25(d)(ii): a vessel under oars MAY show the sailing-vessel lights - portable bicolour at the bow"
+    },
+    "sternlight": {
+      "x": 0,
+      "h": 0.722,
+      "f": -2.06,
+      "type": "sternlight",
+      "rule": "portable sternlight on the transom"
+    },
+    "torch": {
+      "x": 0.15,
+      "h": 1.094,
+      "f": -1.25,
+      "type": "allRound",
+      "rule": "Rule 25(d)(ii): electric torch showing a white light, exhibited in sufficient time to prevent collision",
+      "torch": true
+    }
+  },
+  "mounts": {},
+  "hoists": {
+    "signal": {
+      "x": 0,
+      "h": 1.712,
+      "f": 1.5,
+      "signal": "ball forward on a boathook (Annex I 6(c))"
+    }
+  },
+  "tow": {},
+  "contact": {
+    "stem": {
+      "x": 0,
+      "h": 0.756,
+      "f": 2.38
+    },
+    "transom": {
+      "x": 0,
+      "h": 0.38,
+      "f": -2
+    }
+  },
+  "pivots": {
+    "OAR_PORT": {
+      "x": -0.71,
+      "h": 0.685,
+      "f": -0.55,
+      "pivot": "oar in the rowlock: sweeps about glTF Y while rowing"
+    },
+    "OAR_STBD": {
+      "x": 0.71,
+      "h": 0.685,
+      "f": -0.55,
+      "pivot": "oar in the rowlock: sweeps about glTF Y while rowing"
+    }
+  },
+  "gear": {}
+}

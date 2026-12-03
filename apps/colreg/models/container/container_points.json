@@ -1,0 +1,123 @@
+{
+  "source": "container_lod0.glb",
+  "frame": "x stbd, h above keel, f forward of midships (m)",
+  "lanterns": {
+    "anchorAft": {
+      "x": 0,
+      "h": 26.25,
+      "f": -145.8,
+      "type": "allRound",
+      "rule": "30(a)(ii): after anchor light, >= 4.5 m lower (Annex I 2(k))"
+    },
+    "anchorFwd": {
+      "x": 0,
+      "h": 30.75,
+      "f": 129.45,
+      "type": "allRound",
+      "rule": "30(a)(i): forward anchor light (exempt from the 6 deg limit, Annex I 9(b)(i))"
+    },
+    "cbdRedBot": {
+      "x": -6.5,
+      "h": 50.05,
+      "f": -59.75,
+      "type": "allRoundRed",
+      "rule": "28: CBD red (bottom)"
+    },
+    "cbdRedMid": {
+      "x": -6.5,
+      "h": 52.05,
+      "f": -59.75,
+      "type": "allRoundRed",
+      "rule": "28: CBD red (middle)"
+    },
+    "cbdRedTop": {
+      "x": -6.5,
+      "h": 54.05,
+      "f": -59.75,
+      "type": "allRoundRed",
+      "rule": "28: CBD red (top) - port yard, may be exhibited"
+    },
+    "mastheadAft": {
+      "x": 0,
+      "h": 65.3,
+      "f": -60,
+      "type": "masthead",
+      "rule": "23(a)(ii): after masthead light, radar-mast top"
+    },
+    "mastheadFwd": {
+      "x": 0,
+      "h": 52.633,
+      "f": 128,
+      "type": "masthead",
+      "rule": "23(a)(i): forward masthead light, foremast"
+    },
+    "sidelightPort": {
+      "x": -16.77,
+      "h": 44.7,
+      "f": -55,
+      "type": "sidelight",
+      "rule": "23(a)(iii): port sidelight"
+    },
+    "sidelightStbd": {
+      "x": 16.77,
+      "h": 44.7,
+      "f": -55,
+      "type": "sidelight",
+      "rule": "23(a)(iii): starboard sidelight, bridge-wing end above the deck stacks"
+    },
+    "sigRedBot": {
+      "x": 6.5,
+      "h": 50.05,
+      "f": -59.75,
+      "type": "allRoundRed",
+      "rule": "27(a)/(b): lower red"
+    },
+    "sigRedTop": {
+      "x": 6.5,
+      "h": 54.05,
+      "f": -59.75,
+      "type": "allRoundRed",
+      "rule": "27(a)/(b): upper red - starboard yard, >= 2 m off the centreline (Annex I 3(c))"
+    },
+    "sigWhiteMid": {
+      "x": 6.5,
+      "h": 52.05,
+      "f": -59.75,
+      "type": "allRound",
+      "rule": "27(b): RAM white (middle)"
+    },
+    "sternlight": {
+      "x": 0,
+      "h": 25.1,
+      "f": -146.45,
+      "type": "sternlight",
+      "rule": "23(a)(iv): sternlight, aft light post"
+    }
+  },
+  "mounts": {},
+  "hoists": {
+    "forepart": {
+      "x": 0,
+      "h": 51.233,
+      "f": 134,
+      "signal": "30(a)(i): ball in the fore part (foremast arm)"
+    },
+    "signal": {
+      "x": 5.5,
+      "h": 54.65,
+      "f": -60.3,
+      "signal": "27 / 28 / 30(d) shapes (starboard yard, inboard of the light rod)"
+    }
+  },
+  "tow": {},
+  "contact": {},
+  "pivots": {},
+  "gear": {
+    "PT_eye_conning": {
+      "x": 0,
+      "h": 46,
+      "f": -55,
+      "note": "SOLAS V/22 conning position (standard eye height 1.8 m)"
+    }
+  }
+}

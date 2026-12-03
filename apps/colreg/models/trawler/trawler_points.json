@@ -1,0 +1,440 @@
+{
+  "source": "trawler_lod0.mq.glb",
+  "frame": "x stbd, h above keel, f forward of midships (m)",
+  "lanterns": {
+    "anchor": {
+      "x": 0,
+      "h": 24.89,
+      "f": -15.05,
+      "type": "allRound",
+      "rule": "30(b): < 50 m, one all-round white light where best seen (not while fishing, 26(a))"
+    },
+    "annexIILowerRed": {
+      "x": 0,
+      "h": 16.975,
+      "f": 6.2,
+      "type": "allRoundRed",
+      "annexII": true,
+      "rangeNM": 1,
+      "rule": "Annex II 2(a)(ii) hauling / 2(a)(iii) net fast: lower red"
+    },
+    "annexIILowerWhite": {
+      "x": 0,
+      "h": 17.225,
+      "f": 6.2,
+      "type": "allRound",
+      "annexII": true,
+      "rangeNM": 1,
+      "rule": "Annex II 2(a)(i) shooting: lower white"
+    },
+    "annexIIUpperRed": {
+      "x": 0,
+      "h": 18.175,
+      "f": 6.2,
+      "type": "allRoundRed",
+      "annexII": true,
+      "rangeNM": 1,
+      "rule": "Annex II 2(a)(iii) net fast: upper red"
+    },
+    "annexIIUpperWhite": {
+      "x": 0,
+      "h": 18.425,
+      "f": 6.2,
+      "type": "allRound",
+      "annexII": true,
+      "rangeNM": 1,
+      "rule": "Annex II 2(a)(i) shooting / 2(a)(ii) hauling: upper white"
+    },
+    "fishingGreen": {
+      "x": 0,
+      "h": 21.6,
+      "f": 6.2,
+      "type": "allRoundGreen",
+      "rule": "26(b)(i): trawling - all-round green, upper"
+    },
+    "fishingWhite": {
+      "x": 0,
+      "h": 19.6,
+      "f": 6.2,
+      "type": "allRound",
+      "rule": "26(b)(i): trawling - all-round white, lower"
+    },
+    "mastheadAft": {
+      "x": 0,
+      "h": 23.6,
+      "f": -14.6,
+      "type": "masthead",
+      "optionalUnder50": true,
+      "rule": "26(b)(ii) trawling masthead light, abaft of and higher than the green (optional < 50 m, instructor on/off); 23(a)(ii) after masthead light when not fishing"
+    },
+    "mastheadFwd": {
+      "x": 0,
+      "h": 19.05,
+      "f": 6.7,
+      "type": "masthead",
+      "rule": "23(a)(i) forward masthead light: ONLY when not engaged in fishing (26(e)); never while trawling"
+    },
+    "sidelightPort": {
+      "x": -4.555,
+      "h": 13.5,
+      "f": 9.6,
+      "type": "sidelight"
+    },
+    "sidelightStbd": {
+      "x": 4.555,
+      "h": 13.5,
+      "f": 9.6,
+      "type": "sidelight"
+    },
+    "sternlight": {
+      "x": 0,
+      "h": 16.6,
+      "f": -15.5,
+      "type": "sternlight"
+    }
+  },
+  "mounts": {},
+  "hoists": {
+    "trawlShapes": {
+      "x": -2.6,
+      "h": 21.14,
+      "f": -14.8,
+      "signal": "26(b)(i): two cones, apexes together (Annex I 6)"
+    }
+  },
+  "tow": {},
+  "contact": {
+    "bow": {
+      "x": 0,
+      "h": 8.2,
+      "f": 20.8
+    },
+    "sidePortAft": {
+      "x": -5.184,
+      "h": 5.5,
+      "f": -12
+    },
+    "sidePortFwd": {
+      "x": -4.712,
+      "h": 5.5,
+      "f": 6
+    },
+    "sideStbdAft": {
+      "x": 5.184,
+      "h": 5.5,
+      "f": -12
+    },
+    "sideStbdFwd": {
+      "x": 4.712,
+      "h": 5.5,
+      "f": 6
+    },
+    "stern": {
+      "x": 0,
+      "h": 6.85,
+      "f": -21.05
+    }
+  },
+  "pivots": {
+    "DOOR_PORT": {
+      "x": -3,
+      "h": 9.62,
+      "f": -19.63,
+      "pivot": "trawl door: origin = stowing lug (hangs from the trawl block on PENNANT); towing bracket = PT_doorBracket",
+      "states": "stowed,shooting,hauling"
+    },
+    "DOOR_STBD": {
+      "x": 3,
+      "h": 9.62,
+      "f": -19.63,
+      "pivot": "trawl door: origin = stowing lug (hangs from the trawl block on PENNANT); towing bracket = PT_doorBracket",
+      "states": "stowed,shooting,hauling"
+    },
+    "SHEAVE_PORT": {
+      "x": -3,
+      "h": 13.95,
+      "f": -19.3,
+      "pivot": "trawl-block sheave: rotate about glTF X",
+      "carriedBy": "GANTRY"
+    },
+    "SHEAVE_STBD": {
+      "x": 3,
+      "h": 13.95,
+      "f": -19.3,
+      "pivot": "trawl-block sheave: rotate about glTF X",
+      "carriedBy": "GANTRY"
+    },
+    "GANTRY": {
+      "x": 0,
+      "h": 7.32,
+      "f": -18.4,
+      "pivot": "stern gantry luffing: rotate about glTF X through the leg feet (+ = aft; working range 0..22 deg). Carries the trawl blocks; no navigation lights."
+    },
+    "LUFF_BARREL_PORT": {
+      "x": -3.95,
+      "h": 7.67,
+      "f": -14.9,
+      "pivot": "gantry luffing cylinder barrel: aims from the deck foot at the gantry lug",
+      "span_from": "PT_luffFootPort",
+      "span_to": "PT_luffAttachPort",
+      "span_scale": false,
+      "span_axis": "Blender +Y = glTF -Z"
+    },
+    "LUFF_BARREL_STBD": {
+      "x": 3.95,
+      "h": 7.67,
+      "f": -14.9,
+      "pivot": "gantry luffing cylinder barrel: aims from the deck foot at the gantry lug",
+      "span_from": "PT_luffFootStbd",
+      "span_to": "PT_luffAttachStbd",
+      "span_scale": false,
+      "span_axis": "Blender +Y = glTF -Z"
+    },
+    "LUFF_ROD_PORT": {
+      "x": -3.95,
+      "h": 12,
+      "f": -18.55,
+      "pivot": "gantry luffing cylinder rod: aims from the gantry lug at the deck foot",
+      "span_from": "PT_luffAttachPort",
+      "span_to": "PT_luffFootPort",
+      "span_scale": false,
+      "span_axis": "Blender +Y = glTF -Z"
+    },
+    "LUFF_ROD_STBD": {
+      "x": 3.95,
+      "h": 12,
+      "f": -18.55,
+      "pivot": "gantry luffing cylinder rod: aims from the gantry lug at the deck foot",
+      "span_from": "PT_luffAttachStbd",
+      "span_to": "PT_luffFootStbd",
+      "span_scale": false,
+      "span_axis": "Blender +Y = glTF -Z"
+    },
+    "NET_ON_DRUM": {
+      "x": 0,
+      "h": 9.1,
+      "f": -11.6,
+      "pivot": "net wound on the drum: scale glTF Y,Z by 0.42 + 0.58 x fill; turns with the drum",
+      "carriedBy": "NET_DRUM"
+    },
+    "NET_DRUM": {
+      "x": 0,
+      "h": 9.1,
+      "f": -11.6,
+      "pivot": "net drum: rotate about glTF X"
+    },
+    "NET_ON_RAMP": {
+      "x": 0,
+      "h": 7.241,
+      "f": -15.108,
+      "pivot": "net running from the drum down the stern ramp into the water (states: shooting, hauling)",
+      "states": "shooting,hauling"
+    },
+    "PENNANT_PORT": {
+      "x": -3,
+      "h": 13.95,
+      "f": -19.63,
+      "pivot": "warp end from the block to the door hanging at the gantry: span, scaled",
+      "span_from": "PT_sheaveAftPort",
+      "span_to": "DOOR_PORT",
+      "span_scale": true,
+      "span_axis": "Blender +Y = glTF -Z, unit length",
+      "states": "stowed,shooting,hauling"
+    },
+    "PENNANT_STBD": {
+      "x": 3,
+      "h": 13.95,
+      "f": -19.63,
+      "pivot": "warp end from the block to the door hanging at the gantry: span, scaled",
+      "span_from": "PT_sheaveAftStbd",
+      "span_to": "DOOR_STBD",
+      "span_scale": true,
+      "span_axis": "Blender +Y = glTF -Z, unit length",
+      "states": "stowed,shooting,hauling"
+    },
+    "PROP": {
+      "x": 0,
+      "h": 1.7,
+      "f": -17,
+      "pivot": "propeller: rotate about the shaft (glTF Z)"
+    },
+    "RADAR_S": {
+      "x": 1.7,
+      "h": 15.64,
+      "f": 8.4,
+      "pivot": "S-band scanner: rotate about glTF Y (24 rpm)"
+    },
+    "RADAR_X": {
+      "x": -1.6,
+      "h": 15.64,
+      "f": 9.9,
+      "pivot": "X-band scanner: rotate about glTF Y (24 rpm)"
+    },
+    "RUDDER": {
+      "x": 0,
+      "h": 1.95,
+      "f": -18.75,
+      "pivot": "rudder: rotate about the stock (glTF +Y)"
+    },
+    "SEARCHLIGHT_PORT": {
+      "x": -3.3,
+      "h": 16.26,
+      "f": 10.81,
+      "pivot": "pair-trawl searchlight (Annex II 2(b)(i)): train about glTF Y"
+    },
+    "SEARCHLIGHT_STBD": {
+      "x": 3.3,
+      "h": 16.26,
+      "f": 10.81,
+      "pivot": "pair-trawl searchlight (Annex II 2(b)(i)): train about glTF Y"
+    },
+    "WARP_PORT": {
+      "x": -3,
+      "h": 13.95,
+      "f": -19.63,
+      "pivot": "trawl warp from the block to the door (target point per gear state): span, scaled",
+      "span_from": "PT_sheaveAftPort",
+      "span_to": "state:warpTo",
+      "span_scale": true,
+      "span_axis": "Blender +Y = glTF -Z, unit length",
+      "states": "towing,netFast"
+    },
+    "WARP_STBD": {
+      "x": 3,
+      "h": 13.95,
+      "f": -19.63,
+      "pivot": "trawl warp from the block to the door (target point per gear state): span, scaled",
+      "span_from": "PT_sheaveAftStbd",
+      "span_to": "state:warpTo",
+      "span_scale": true,
+      "span_axis": "Blender +Y = glTF -Z, unit length",
+      "states": "towing,netFast"
+    },
+    "WINCH_WIRE_PORT": {
+      "x": -1.5,
+      "h": 8.2,
+      "f": -2.6,
+      "pivot": "warp on the drum: scale glTF Y,Z by the fill (0.65 empty .. 1.0 full); turns with the winch",
+      "carriedBy": "WINCH_PORT"
+    },
+    "WINCH_PORT": {
+      "x": -1.5,
+      "h": 8.2,
+      "f": -2.6,
+      "pivot": "trawl winch drum: rotate about glTF X"
+    },
+    "WINCH_WIRE_STBD": {
+      "x": 1.5,
+      "h": 8.2,
+      "f": -2.6,
+      "pivot": "warp on the drum: scale glTF Y,Z by the fill (0.65 empty .. 1.0 full); turns with the winch",
+      "carriedBy": "WINCH_STBD"
+    },
+    "WINCH_STBD": {
+      "x": 1.5,
+      "h": 8.2,
+      "f": -2.6,
+      "pivot": "trawl winch drum: rotate about glTF X"
+    },
+    "WIRE_RUN_PORT": {
+      "x": -1.5,
+      "h": 9,
+      "f": -2.95,
+      "pivot": "warp from the winch to the trawl block: span, scaled along its length",
+      "span_from": "PT_winchPort",
+      "span_to": "PT_sheaveTopPort",
+      "span_scale": true,
+      "span_axis": "Blender +Y = glTF -Z, unit length"
+    },
+    "WIRE_RUN_STBD": {
+      "x": 1.5,
+      "h": 9,
+      "f": -2.95,
+      "pivot": "warp from the winch to the trawl block: span, scaled along its length",
+      "span_from": "PT_winchStbd",
+      "span_to": "PT_sheaveTopStbd",
+      "span_scale": true,
+      "span_axis": "Blender +Y = glTF -Z, unit length"
+    }
+  },
+  "gear": {
+    "PT_doorBracketPort": {
+      "x": -2.28,
+      "h": 8.47,
+      "f": -19.41,
+      "carriedBy": "DOOR_PORT"
+    },
+    "PT_doorBracketStbd": {
+      "x": 2.28,
+      "h": 8.47,
+      "f": -19.41,
+      "carriedBy": "DOOR_STBD"
+    },
+    "PT_luffAttachPort": {
+      "x": -3.95,
+      "h": 12,
+      "f": -18.55,
+      "carriedBy": "GANTRY"
+    },
+    "PT_luffAttachStbd": {
+      "x": 3.95,
+      "h": 12,
+      "f": -18.55,
+      "carriedBy": "GANTRY"
+    },
+    "PT_sheaveAftPort": {
+      "x": -3,
+      "h": 13.95,
+      "f": -19.63,
+      "carriedBy": "GANTRY"
+    },
+    "PT_sheaveAftStbd": {
+      "x": 3,
+      "h": 13.95,
+      "f": -19.63,
+      "carriedBy": "GANTRY"
+    },
+    "PT_sheaveTopPort": {
+      "x": -3,
+      "h": 14.28,
+      "f": -19.2,
+      "carriedBy": "GANTRY"
+    },
+    "PT_sheaveTopStbd": {
+      "x": 3,
+      "h": 14.28,
+      "f": -19.2,
+      "carriedBy": "GANTRY"
+    },
+    "GEAR_rampFoot": {
+      "x": 0,
+      "h": 5.1,
+      "f": -21
+    },
+    "GEAR_rampHead": {
+      "x": 0,
+      "h": 7.241,
+      "f": -15.108
+    },
+    "PT_luffFootPort": {
+      "x": -3.95,
+      "h": 7.67,
+      "f": -14.9
+    },
+    "PT_luffFootStbd": {
+      "x": 3.95,
+      "h": 7.67,
+      "f": -14.9
+    },
+    "PT_winchPort": {
+      "x": -1.5,
+      "h": 9,
+      "f": -2.95
+    },
+    "PT_winchStbd": {
+      "x": 1.5,
+      "h": 9,
+      "f": -2.95
+    }
+  }
+}

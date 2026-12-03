@@ -1,0 +1,201 @@
+{
+ "frame": "ship points: x to starboard, h above the baseline (design waterline h = 4.20), f forward of midships, metres",
+ "gearFile": "trawler_F3_gear.glb (roots TRAWL_UNDERWATER, TRAWL_SURFACE; same frame as the vessel)",
+ "doorHangLength": 4.33,
+ "doorsAtGantry": "DOOR_* hangs plumb doorHangLength below PT_sheaveAft*",
+ "fill": {
+  "NET_ON_DRUM": "scale Y,Z = 0.42 + 0.58 x netDrumFill",
+  "WINCH_WIRE_*": "scale Y,Z = 0.65 + 0.35 x winchFill"
+ },
+ "spans": {
+  "WIRE_RUN_PORT": {
+   "from": "PT_winchPort",
+   "to": "PT_sheaveTopPort",
+   "scale": true
+  },
+  "PENNANT_PORT": {
+   "from": "PT_sheaveAftPort",
+   "to": "DOOR_PORT",
+   "scale": true
+  },
+  "WARP_PORT": {
+   "from": "PT_sheaveAftPort",
+   "to": "state:warpTo",
+   "scale": true
+  },
+  "LUFF_BARREL_PORT": {
+   "from": "PT_luffFootPort",
+   "to": "PT_luffAttachPort",
+   "scale": false
+  },
+  "LUFF_ROD_PORT": {
+   "from": "PT_luffAttachPort",
+   "to": "PT_luffFootPort",
+   "scale": false
+  },
+  "WIRE_RUN_STBD": {
+   "from": "PT_winchStbd",
+   "to": "PT_sheaveTopStbd",
+   "scale": true
+  },
+  "PENNANT_STBD": {
+   "from": "PT_sheaveAftStbd",
+   "to": "DOOR_STBD",
+   "scale": true
+  },
+  "WARP_STBD": {
+   "from": "PT_sheaveAftStbd",
+   "to": "state:warpTo",
+   "scale": true
+  },
+  "LUFF_BARREL_STBD": {
+   "from": "PT_luffFootStbd",
+   "to": "PT_luffAttachStbd",
+   "scale": false
+  },
+  "LUFF_ROD_STBD": {
+   "from": "PT_luffAttachStbd",
+   "to": "PT_luffFootStbd",
+   "scale": false
+  }
+ },
+ "stateNodes": [
+  "DOOR_PORT",
+  "DOOR_STBD",
+  "PENNANT_PORT",
+  "PENNANT_STBD",
+  "WARP_PORT",
+  "WARP_STBD",
+  "NET_ON_RAMP",
+  "TRAWL_UNDERWATER",
+  "TRAWL_SURFACE"
+ ],
+ "alwaysVisible": [
+  "WIRE_RUN_PORT",
+  "WIRE_RUN_STBD",
+  "LUFF_BARREL_PORT",
+  "LUFF_BARREL_STBD",
+  "LUFF_ROD_PORT",
+  "LUFF_ROD_STBD",
+  "NET_ON_DRUM",
+  "WINCH_WIRE_PORT",
+  "WINCH_WIRE_STBD",
+  "SHEAVE_PORT",
+  "SHEAVE_STBD"
+ ],
+ "states": {
+  "stowed": {
+   "gantryLuffDeg": 0.0,
+   "show": [
+    "DOOR_PORT",
+    "DOOR_STBD",
+    "PENNANT_PORT",
+    "PENNANT_STBD"
+   ],
+   "netDrumFill": 1.0,
+   "winchFill": 1.0,
+   "annexII": null,
+   "engagedInFishing": false,
+   "note": "gear secured: doors hung at the gantry, net on the drum",
+   "warpTo": null,
+   "annexIILights": []
+  },
+  "shooting": {
+   "gantryLuffDeg": 22.0,
+   "show": [
+    "DOOR_PORT",
+    "DOOR_STBD",
+    "PENNANT_PORT",
+    "PENNANT_STBD",
+    "NET_ON_RAMP",
+    "TRAWL_SURFACE"
+   ],
+   "netDrumFill": 0.45,
+   "winchFill": 1.0,
+   "annexII": "shooting",
+   "engagedInFishing": true,
+   "note": "net paying out over the ramp, codend and floats astern, doors swung out over the stern ready to go",
+   "warpTo": null,
+   "annexIILights": [
+    "annexIIUpperWhite",
+    "annexIILowerWhite"
+   ]
+  },
+  "towing": {
+   "gantryLuffDeg": 22.0,
+   "show": [
+    "WARP_PORT",
+    "WARP_STBD",
+    "TRAWL_UNDERWATER"
+   ],
+   "netDrumFill": 0.12,
+   "winchFill": 0.35,
+   "annexII": null,
+   "engagedInFishing": true,
+   "note": "doors on the seabed at 50 m, warps streamed",
+   "warpTo": {
+    "PORT": {
+     "x": -23.506,
+     "h": -44.49,
+     "f": -179.432
+    },
+    "STBD": {
+     "x": 23.506,
+     "h": -44.49,
+     "f": -179.432
+    }
+   },
+   "annexIILights": []
+  },
+  "hauling": {
+   "gantryLuffDeg": 22.0,
+   "show": [
+    "DOOR_PORT",
+    "DOOR_STBD",
+    "PENNANT_PORT",
+    "PENNANT_STBD",
+    "NET_ON_RAMP",
+    "TRAWL_SURFACE"
+   ],
+   "netDrumFill": 0.6,
+   "winchFill": 1.0,
+   "annexII": "hauling",
+   "engagedInFishing": true,
+   "note": "doors up at the gantry, net coming up the ramp onto the drum, codend on the surface",
+   "warpTo": null,
+   "annexIILights": [
+    "annexIIUpperWhite",
+    "annexIILowerRed"
+   ]
+  },
+  "netFast": {
+   "gantryLuffDeg": 22.0,
+   "show": [
+    "WARP_PORT",
+    "WARP_STBD"
+   ],
+   "netDrumFill": 0.12,
+   "winchFill": 0.7,
+   "annexII": "netFast",
+   "engagedInFishing": true,
+   "makingWay": false,
+   "note": "net fast upon an obstruction: vessel stopped and hauled back over the gear, warps taut, steep and converging",
+   "warpTo": {
+    "PORT": {
+     "x": -5.0,
+     "h": -44.8,
+     "f": -72.0
+    },
+    "STBD": {
+     "x": 5.0,
+     "h": -44.8,
+     "f": -72.0
+    }
+   },
+   "annexIILights": [
+    "annexIIUpperRed",
+    "annexIILowerRed"
+   ]
+  }
+ }
+}

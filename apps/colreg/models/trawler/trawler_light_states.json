@@ -1,0 +1,82 @@
+{
+ "states": {
+  "notFishing_underway": {
+   "rule": "26(e) -> 23(a)",
+   "lit": [
+    "mastheadFwd",
+    "sidelightPort",
+    "sidelightStbd",
+    "sternlight"
+   ],
+   "optional": [
+    "mastheadAft"
+   ]
+  },
+  "notFishing_atAnchor": {
+   "rule": "26(e) -> 30(b)",
+   "lit": [
+    "anchor"
+   ],
+   "optional": []
+  },
+  "trawling_makingWay": {
+   "rule": "26(b)(i)-(iii)",
+   "lit": [
+    "fishingGreen",
+    "fishingWhite",
+    "sidelightPort",
+    "sidelightStbd",
+    "sternlight"
+   ],
+   "optional": [
+    "mastheadAft"
+   ],
+   "shape": "two cones apexes together"
+  },
+  "trawling_notMakingWay": {
+   "rule": "26(b)(i)-(ii); also at anchor (26(a))",
+   "lit": [
+    "fishingGreen",
+    "fishingWhite"
+   ],
+   "optional": [
+    "mastheadAft"
+   ],
+   "shape": "two cones apexes together"
+  },
+  "annexII_shooting": {
+   "rule": "Annex II 2(a), added to a trawling state when fishing in close proximity",
+   "lit": [
+    "annexIIUpperWhite",
+    "annexIILowerWhite"
+   ],
+   "optional": []
+  },
+  "annexII_hauling": {
+   "rule": "Annex II 2(a), added to a trawling state when fishing in close proximity",
+   "lit": [
+    "annexIIUpperWhite",
+    "annexIILowerRed"
+   ],
+   "optional": []
+  },
+  "annexII_netFast": {
+   "rule": "Annex II 2(a), added to a trawling state when fishing in close proximity",
+   "lit": [
+    "annexIIUpperRed",
+    "annexIILowerRed"
+   ],
+   "optional": []
+  }
+ },
+ "checks": [
+  "PASS  forward (Rule 23) masthead light is never shown while trawling",
+  "PASS  no anchor light while engaged in fishing (26(a))",
+  "PASS  trawling masthead light is abaft of (20.8 m) and higher than (2.00 m) the all-round green (26(b)(ii))",
+  "PASS  sidelights and sternlight only when making way through the water (26(b)(iii))",
+  "PASS  Annex II shooting: white over white, vertical line, 1.20 m apart (>= 0.9), top 1.18 m below the fishing white",
+  "PASS  Annex II hauling: white over red, vertical line, 1.45 m apart (>= 0.9), top 1.18 m below the fishing white",
+  "PASS  Annex II netFast: red over red, vertical line, 1.20 m apart (>= 0.9), top 1.43 m below the fishing white"
+ ],
+ "note": "mastheadAft is the optional trawling masthead light (instructor on/off); annexII_* overlays are added to a trawling state"
+}
