@@ -2350,7 +2350,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       })();
       document.getElementById('ahAll').addEventListener('click', e => { const all = [...body.querySelectorAll('details')]; const o = !all.every(d => d.open); all.forEach(d => d.open = o); e.target.textContent = o ? 'Collapse all' : 'Expand all'; });
       document.addEventListener('keydown', e => { if(e.key === 'Escape' && !panel.hidden){ e.stopImmediatePropagation(); close(); } }, true);
-      const KNOWN = ['radar','radardemo','ecdis','gps','ais','log','echo','navtex','pilot','bnwas','vdr','gvm','mag','gyroerr','sextant','plotting','wefax','vhf','mfhf','satc','epirb','sart'];
+      const KNOWN = ['radar','radardemo','ecdis','gps','ais','log','echo','navtex','pilot','bnwas','wind','vdr','gvm','mag','gyroerr','sextant','plotting','wefax','vhf','mfhf','satc','epirb','sart'];
       return { set(k){ key = k; close(); btn.hidden = !KNOWN.includes(k); if(!btn.hidden) load(); } };
     })();
 
