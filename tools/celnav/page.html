@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECADEMY · Celestial Navigation · Sun Sight to Line of Position</title>
+<style>
+:root{--navy:#14304f;--ink:#111820;--muted:#566473;--line:#d5dbe3;--bg:#f3f5f8;--accent:#1f5fb4;--ok:#11703c;--bad:#a6321f;--hl:#fff1b8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 16px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header b{letter-spacing:.14em;font-size:14px}
+header span{font-size:13px;opacity:.85}
+header .sp{flex:1}
+header small{font-size:11px;opacity:.75}
+header a{color:#fff;font-size:12px}
+#wrap{max-width:1180px;margin:0 auto;padding:14px 14px 60px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+#steps{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#steps button{flex:none;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:600 12.5px/1.2 inherit;white-space:nowrap;cursor:pointer}
+#steps button.done{color:var(--ok);border-color:#9fd0b4}
+#steps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#steps button:disabled{opacity:.45;cursor:default}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+h1{font-size:21px;margin:0 0 2px;color:var(--navy)}
+.kick{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:16px 0 4px}
+p{margin:6px 0}
+.rule{border-left:4px solid var(--navy);background:#eef2f7;padding:8px 12px;margin:10px 0;font-weight:600}
+.given{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:8px 0;font-size:15px}
+.given dt{color:var(--muted)}.given dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+table.t{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;background:#fff}
+table.t caption{caption-side:top;text-align:left;font-weight:700;font-size:12.5px;padding:2px 0 4px;color:var(--ink)}
+table.t th,table.t td{border:1px solid #b9c1cb;padding:3px 9px;text-align:right;white-space:nowrap}
+table.t th{background:#eceff3;font-weight:700;text-align:center}
+table.t tr.hl td,table.t td.hl{background:var(--hl);font-weight:700;outline:2px solid #caa21a;outline-offset:-2px}
+.tabs{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0;align-items:flex-start}
+.scroll{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+.note{font-size:12px;color:var(--muted)}
+.ws{margin-top:8px;border-top:2px solid var(--ink);padding-top:6px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:7px 0;border-bottom:1px solid #e6eaef}
+.f label{font-weight:600}
+.f .in{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.f input,.f select{font:inherit;font-weight:700;padding:6px 6px;border:1.5px solid #9aa6b3;border-radius:6px;background:#fff;color:var(--ink);text-align:right}
+.f input{width:72px}.f input.w2{width:56px}.f select{text-align:left}
+.f.ok input,.f.ok select{border-color:#2fa463;background:#effaf3}
+.f.bad input,.f.bad select{border-color:#c9553f;background:#fdf1ee}
+.f .msg{grid-column:1/-1;font-size:13.5px;color:var(--bad);display:none}
+.f.bad .msg{display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.b{font:600 14.5px/1.2 inherit;padding:10px 16px;border-radius:8px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button.b.p{background:var(--navy);color:#fff}
+button.b:disabled{opacity:.4;cursor:default}
+a.b{display:inline-block;font:600 14.5px/1.2 inherit;padding:10px 16px;border-radius:8px;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none}
+#status{margin-top:10px;font-weight:700;min-height:1.5em}
+#status.ok{color:var(--ok)}#status.bad{color:var(--bad)}#status.do{color:var(--accent)}
+#worked{display:none;margin:10px 0;border:1.5px solid var(--navy);border-radius:8px;padding:10px 12px;background:#f8fafc}
+#worked .wt{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--navy)}
+#worked div.l{padding:3px 0;font-variant-numeric:tabular-nums;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+#worked div.l.in{opacity:1;transform:none}
+#form h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;color:var(--navy)}
+#form{position:sticky;top:58px}
+#form .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dotted #c6ced8;font-size:14px;font-variant-numeric:tabular-nums}
+#form .r span:first-child{color:var(--muted)}
+#form .r b.e{color:#b3bcc7;font-weight:400}
+#form .sec{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-top:9px}
+#sightSel{display:flex;gap:6px;margin-bottom:10px}
+#sightSel button{flex:1;font:600 12.5px/1.2 inherit;padding:7px 6px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+#sightSel button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+canvas.plot{width:100%;max-width:640px;aspect-ratio:1;display:block;border:1px solid #9aa6b3;background:#fff;touch-action:none;border-radius:4px}
+.pc{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;max-width:640px;margin-top:10px}
+.pc .k{font-weight:700}.pc .row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.pc button{font:700 14px/1 inherit;padding:9px 10px;border:1.5px solid #9aa6b3;background:#fff;border-radius:6px;cursor:pointer;min-width:44px}
+.pc output{font-weight:700;min-width:118px;text-align:center;font-variant-numeric:tabular-nums}
+svg text{font-family:inherit}
+@media (max-width:860px){#wrap{grid-template-columns:minmax(0,1fr)}#form{position:static}header span{display:none}.card{padding:14px 13px}table.t th,table.t td{padding:3px 6px}}
+</style>
+</head>
+<body>
+<header><b>ECADEMY</b><span>Celestial Navigation &middot; Sun Sight to Line of Position</span><div class="sp"></div><small>FOR TRAINING AND EDUCATIONAL PURPOSES ONLY</small><a href="sextant3d.html">3D Sextant</a><a href="index.html">Back to ECADEMY</a></header>
+<div id="wrap">
+  <div id="steps"></div>
+  <main class="card" id="main"></main>
+  <aside class="card" id="form"></aside>
+</div>
+<script>/*__CORE__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

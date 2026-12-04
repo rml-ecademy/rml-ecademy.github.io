@@ -8,7 +8,7 @@ const head = `<meta name="robots" content="noindex">
 </head>`;
 must('</head>'); h = h.replace('</head>', () => head);
 must('<title>ECADEMY Sextant Trainer — SX-1</title>'); h = h.replace('<title>ECADEMY Sextant Trainer — SX-1</title>', '<title>ECADEMY · 3D Sextant Trainer</title>');
-must('<small>Training model only</small>'); h = h.replace('<small>Training model only</small>', '<small>FOR TRAINING AND EDUCATIONAL PURPOSES ONLY</small><a href="index.html" style="color:#fff;font-size:12px;margin-left:14px">Back to ECADEMY</a>');
+must('<small>Training model only</small>'); h = h.replace('<small>Training model only</small>', '<small>FOR TRAINING AND EDUCATIONAL PURPOSES ONLY</small><a href="celnav.html" style="color:#fff;font-size:12px;margin-left:14px;font-weight:700">Next: work out the sight</a><a href="index.html" style="color:#fff;font-size:12px;margin-left:14px">Back to ECADEMY</a>');
 const gate = `<div id="gate"><div><h1>Loading the sextant…</h1></div></div>
 <script src="assets/supabase-2.117.2.js"></script>
 <script>
