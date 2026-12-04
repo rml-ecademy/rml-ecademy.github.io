@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ECADEMY · Deck Knowledge · KUP</title>
+<title>ECADEMY · Deck Lessons</title>
 <style>
 :root{--bg:#070d11;--panel:#101b21;--panel2:#0c161b;--line:#22343d;--line2:#2d4350;--tx:#e9f1f4;--mut:#93a9b3;
  --acc:#45d9a0;--hi:#f2c14e;--red:#ff5a6a;--blue:#56b8e6;--r:12px;--sh:0 10px 28px rgba(0,0,0,.42)}
@@ -208,7 +208,7 @@ figure.ani figcaption{padding:9px 14px;font-size:12.6px;color:#9fb3bd;background
 .printbar span{font-size:12.5px;color:var(--mut)}
 </style><script src="/maint.js" defer></script>
 </head><body>
-<header><b>ECADEMY</b><span class="sub">Deck Knowledge · Knowledge, Understanding and Proficiency</span><span class="sp"></span>
+<header><b>ECADEMY</b><span class="sub">Deck Lessons</span><span class="sp"></span>
 <button class="hdbtn" id="recall" title="Hide the bullets and the reference, then tap to reveal">RECALL MODE</button>
 <button class="hdbtn" id="reset" title="Clear your scores on this device">RESET</button>
 <span class="pill" id="cnt"></span></header>
@@ -814,15 +814,15 @@ function assessHTML(id, withKey){
     <table class="id"><tr><td>Name</td><td class="w"></td><td>Date</td><td class="d"></td></tr>
     <tr><td>Rank / ID</td><td class="w"></td><td>Score</td><td class="d">/ ${qs.length}</td></tr></table>`;
   const sheet = `<section class="pg">${head}
-    <h2>PART A · KNOWLEDGE CHECK <small>Tick one answer for each question. ${qs.length} question${qs.length === 1 ? "" : "s"}.</small></h2>
+    <h2>PART A · QUESTIONS <small>Tick one answer for each question. ${qs.length} question${qs.length === 1 ? "" : "s"}.</small></h2>
     ${mcq || "<p>No multiple-choice questions for this topic.</p>"}
     <h2>PART B · WRITTEN ANSWERS</h2>
-    <div class="q"><p><b>K · Knowledge.</b> ${plain(t.k)}</p>${lines(4)}</div>
-    <div class="q"><p><b>U · Understanding.</b> ${plain(t.u)}</p>${lines(5)}</div>
+    <div class="q"><p><b>What to know.</b> ${plain(t.k)}</p>${lines(4)}</div>
+    <div class="q"><p><b>Why it matters.</b> ${plain(t.u)}</p>${lines(5)}</div>
   </section>
   <section class="pg">
-    <h2>PART C · PROFICIENCY TASK <small>Carried out and observed. Assessor completes this part.</small></h2>
-    <div class="q"><p><b>P · Proficiency.</b> ${plain(t.p)}</p>
+    <h2>PART C · PRACTICAL TASK <small>Carried out and observed. Assessor completes this part.</small></h2>
+    <div class="q"><p><b>Task.</b> ${plain(t.p)}</p>
       <p class="lab">What was done, and the evidence seen (record, entry, photograph, reading):</p>${lines(6)}</div>
     <table class="sign">
       <tr><td colspan="2"><span class="bx"></span> <b>Competent</b> &nbsp;&nbsp;&nbsp;&nbsp; <span class="bx"></span> <b>Not yet competent</b> &nbsp;&nbsp;&nbsp;&nbsp; <span class="bx"></span> <b>Re-assess on</b> ______________</td></tr>
@@ -1101,11 +1101,11 @@ function open(id){
     <h3>WHAT IT COVERS</h3>
     <div class="${RECALL ? "veil" : ""}"><ul>${t.pts.map(p => `<li>${b(p)}</li>`).join("")}</ul></div>
     ${t.ref ? `<div class="${RECALL ? "veil" : ""}"><div class="ref">${b(t.ref)}</div></div>` : ""}
-    <h3>KNOWLEDGE · UNDERSTANDING · PROFICIENCY</h3>
+    <h3>WHAT TO KNOW · WHY IT MATTERS · HOW IT IS DONE</h3>
     <div class="kup">
-      <div class="kc"><h4>K · KNOWLEDGE</h4><p>${b(t.k)}</p></div>
-      <div class="kc u"><h4>U · UNDERSTANDING</h4><p>${b(t.u)}</p></div>
-      <div class="kc p"><h4>P · PROFICIENCY</h4><p>${b(t.p)}</p></div>
+      <div class="kc"><h4>WHAT TO KNOW</h4><p>${b(t.k)}</p></div>
+      <div class="kc u"><h4>WHY IT MATTERS</h4><p>${b(t.u)}</p></div>
+      <div class="kc p"><h4>HOW IT IS DONE ON BOARD</h4><p>${b(t.p)}</p></div>
     </div>
     ${t.err ? `<div class="watch">${b(t.err)}</div>` : ""}
     ${t.stcw ? `<h3>COMPETENCE</h3><p style="font-size:14.3px;color:#cfdde3;max-width:70ch">${b(t.stcw)}</p>` : ""}
