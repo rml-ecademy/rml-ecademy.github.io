@@ -2989,6 +2989,258 @@ COLREG.push({
     kup: ["State the references.", "Explain the purpose of air-visibility aids.", "Recognise them during a search (assessed later)."] });
 })();
 
+/* ANNEX I and ANNEX III · technical annexes.
+   Original text taken from the USCG Navigation Rules Handbook (corrected 08-08-2024), International, converted to IMO spelling
+   (metres, centreline, colour, manoeuvring). Learning activities are adapted to technical content: "application" describes how the
+   requirement is seen or checked on board, not a forced collision scenario. One lesson per section (large sections split). */
+(function () {
+  var R = function (rule, o) { o.rule = rule; o.verified = false; o.short = o.short || o.mark; o.example = o.example || ["A direct maritime example is used because this is a technical provision."]; COLREG.push(o); };
+  var A1 = "Annex I – Positioning and technical details of lights and shapes";
+  var A3 = "Annex III – Technical details of sound signal appliances";
+  var Q = function (q, a, b, c, why) { return { t: "k", q: q, o: [[a, why], [b, "Not the figure in the Annex."], [c, "Not the figure in the Annex."]] }; };
+
+  R("I", { id: "I1", mark: "1", short: "1 · Definition", lead: A1,
+    text: "1. Definition. The term “height above the hull” means height above the uppermost continuous deck. This height shall be measured from the position vertically beneath the location of the light.",
+    words: [["Height above the hull", "How high a light is above the main deck"], ["Uppermost continuous deck", "The highest deck that runs the whole length of the ship"], ["Vertically beneath", "Straight below"]],
+    simple: ["Many light heights in Annex I are given as “height above the hull”.", "This means height above the uppermost continuous deck, measured straight down from the light."],
+    app: ["When a light’s height is checked at survey, it is measured from the uppermost continuous deck directly below the light."],
+    know: ["Height above the hull = height above the uppermost continuous deck, measured vertically beneath the light."],
+    why: ["All the height rules that follow depend on this definition."], how: ["Know where your ship’s uppermost continuous deck is when reading the lights plan."],
+    test: [Q("“Height above the hull” is measured above:", "The uppermost continuous deck, vertically beneath the light.", "The waterline.", "The keel.", "Annex I, section 1.")],
+    rem: "Height above the hull: from the uppermost continuous deck, straight below the light.",
+    media: "Side-view drawing of the training vessel with the uppermost continuous deck marked.",
+    kup: ["State the definition.", "Explain its use.", "Read a lights plan (assessed later)."] });
+
+  R("I", { id: "I2a", mark: "2(a)–(d)", short: "2 · Vertical positioning (a)–(d)", lead: A1 + " · 2. Vertical positioning and spacing of lights",
+    text: "",
+    subs: ["(a) On a power-driven vessel of 20 metres or more in length the masthead lights shall be placed as follows: (i) the forward masthead light, or if only one masthead light is carried, then that light, at a height above the hull of not less than 6 metres, and, if the breadth of the vessel exceeds 6 metres, then at a height above the hull not less than such breadth, so however that the light need not be placed at a greater height above the hull than 12 metres; (ii) when two masthead lights are carried the after one shall be at least 4.5 metres vertically higher than the forward one.", "(b) The vertical separation of masthead lights of power-driven vessels shall be such that in all normal conditions of trim the after light will be seen over and separate from the forward light at a distance of 1000 metres from the stem when viewed from sea level.", "(c) The masthead light of a power-driven vessel of 12 metres but less than 20 metres in length shall be placed at a height above the gunwale of not less than 2.5 metres.", "(d) A power-driven vessel of less than 12 metres in length may carry the uppermost light at a height of less than 2.5 metres above the gunwale. When, however, a masthead light is carried in addition to sidelights and a sternlight or the all-round light prescribed in Rule 23(d)(i) is carried in addition to sidelights, then such masthead light or all-round light shall be carried at least 1 metre higher than the sidelights."],
+    words: [["Vertical separation", "Height difference"], ["Normal conditions of trim", "Normal fore-and-aft balance of the ship"], ["Seen over and separate from", "Seen above and clearly apart from"], ["Stem", "The very front of the bow"], ["Gunwale", "The upper edge of a small boat’s side"]],
+    simple: ["(a) Power-driven 20 m+: the forward masthead light at least 6 m above the hull, or at least the ship’s breadth if wider than 6 m, but it need not be higher than 12 m. The after masthead light at least 4.5 m higher than the forward one.", "(b) The after light must be seen above and separate from the forward light from 1000 m ahead at sea level.", "(c) Power-driven 12 m to under 20 m: masthead light at least 2.5 m above the gunwale.", "(d) Under 12 m: may be lower than 2.5 m, but the masthead or all-round white light must be at least 1 m above the sidelights."],
+    app: ["On a 32 m wide bulk carrier, the forward masthead light must be at least 12 m above the hull (breadth exceeds 12 m, so 12 m is enough). The after light must be at least 4.5 m higher. This height difference is what lets you read her heading from her masthead lights."],
+    know: ["Forward masthead light: ≥ 6 m, or ≥ breadth if breadth > 6 m, need not exceed 12 m.", "After masthead light ≥ 4.5 m above forward one; seen separate at 1000 m.", "12–<20 m: ≥ 2.5 m above gunwale. <12 m: white light ≥ 1 m above sidelights."],
+    why: ["The spacing makes masthead lights readable as a heading pointer."], how: ["Check the lights plan and survey records."],
+    test: [Q("On a power-driven vessel of 20 m or more, the after masthead light must be at least how much higher than the forward one?", "4.5 metres.", "2 metres.", "1 metre.", "Annex I, 2(a)(ii).")],
+    rem: "Forward masthead ≥ 6 m (up to breadth, max needed 12 m); after one ≥ 4.5 m higher.",
+    media: "Side elevation of the training ship with masthead light heights.",
+    kup: ["State the height rules.", "Explain why the spacing matters.", "Read light heights from a plan (assessed later)."] });
+
+  R("I", { id: "I2e", mark: "2(e)–(k)", short: "2 · Vertical positioning (e)–(k)", lead: A1 + " · 2. Vertical positioning and spacing of lights",
+    text: "",
+    subs: ["(e) One of the two or three masthead lights prescribed for a power-driven vessel when engaged in towing or pushing another vessel shall be placed in the same position as either the forward masthead light or the after masthead light; provided that, if carried on the aftermast, the lowest after masthead light shall be at least 4.5 metres vertically higher than the forward masthead light.", "(f) (i) The masthead light or lights prescribed in Rule 23(a) shall be so placed as to be above and clear of all other lights and obstructions except as described in subparagraph (ii). (ii) When it is impracticable to carry the all-round lights prescribed by Rule 27(b)(i) or Rule 28 below the masthead lights, they may be carried above the after masthead light(s) or vertically in between the forward masthead light(s) and after masthead light(s), provided that in the latter case the requirement of Section 3(c) of this Annex shall be complied with.", "(g) The sidelights of a power-driven vessel shall be placed at a height above the hull not greater than three quarters of that of the forward masthead light. They shall not be so low as to be interfered with by deck lights.", "(h) The sidelights, if in a combined lantern and carried on a power-driven vessel of less than 20 metres in length, shall be placed not less than 1 metre below the masthead light.", "(i) When the Rules prescribe two or three lights to be carried in a vertical line, they shall be spaced as follows: (i) on a vessel of 20 metres in length or more such lights shall be spaced not less than 2 metres apart, and the lowest of these lights shall, except where a towing light is required, be placed at a height of not less than 4 metres above the hull; (ii) on a vessel of less than 20 metres in length such lights shall be spaced not less than 1 metre apart and the lowest of these lights shall, except where a towing light is required, be placed at a height of not less than 2 metres above the gunwale; (iii) when three lights are carried they shall be equally spaced.", "(j) The lower of the two all-round lights prescribed for a vessel when engaged in fishing shall be at a height above the sidelights not less than twice the distance between the two vertical lights.", "(k) The forward anchor light prescribed in Rule 30(a)(i), when two are carried, shall not be less than 4.5 metres above the after one. On a vessel of 50 metres or more in length this forward anchor light shall be placed at a height of not less than 6 metres above the hull."],
+    words: [["Aftermast", "The rear mast"], ["Above and clear of", "Higher than and not blocked by"], ["Three quarters", "75%"], ["Equally spaced", "The same distance apart"]],
+    simple: ["(e) A towing vessel’s vertical masthead lights go in the forward or after masthead position. If aft, the lowest must be at least 4.5 m above the forward masthead light.", "(f) Masthead lights must be above and clear of other lights, except that RAM or CBD all-round lights may go above or between masthead lights when they cannot go below.", "(g) Sidelights no higher than three quarters of the forward masthead light height, and not hidden by deck lights.", "(h) Under 20 m, a combined sidelight lantern at least 1 m below the masthead light.", "(i) Vertical groups of lights: 20 m+: at least 2 m apart, lowest at least 4 m above hull (except where a towing light is required). Under 20 m: at least 1 m apart, lowest at least 2 m above gunwale. Three lights: equally spaced.", "(j) Fishing all-round lights: the lower one above the sidelights by at least twice the gap between the two lights.", "(k) Anchor lights: forward one at least 4.5 m above the after one; on 50 m+, forward one at least 6 m above the hull."],
+    app: ["When reading a vertical group of three red lights at night, the equal spacing helps you recognise it as one signal (CBD) and not unrelated lights."],
+    know: ["Vertical groups: 2 m apart on 20 m+, 1 m under 20 m; three lights equally spaced.", "Sidelights ≤ ¾ of forward masthead height.", "Forward anchor light ≥ 4.5 m above after one; ≥ 6 m above hull on 50 m+."],
+    why: ["Spacing rules make signals recognisable at a distance."], how: ["Check light positions against the plan at survey and after repairs."],
+    test: [Q("On a vessel of 20 m or more, lights in a vertical line must be spaced not less than:", "2 metres apart.", "1 metre apart.", "4.5 metres apart.", "Annex I, 2(i)(i).")],
+    rem: "Vertical groups: 2 m apart (20 m+), 1 m (smaller), three lights equally spaced.",
+    media: "Diagrams of vertical light groups and anchor light heights.",
+    kup: ["State the spacing rules.", "Explain why they matter for recognition.", "Check light positions (assessed later)."] });
+
+  R("I", { id: "I3", mark: "3", short: "3 · Horizontal positioning", lead: A1,
+    text: "3. Horizontal positioning and spacing of lights",
+    subs: ["(a) When two masthead lights are prescribed for a power-driven vessel, the horizontal distance between them shall not be less than one half of the length of the vessel but need not be more than 100 metres. The forward light shall be placed not more than one quarter of the length of the vessel from the stem.", "(b) On a power-driven vessel of 20 metres or more in length the sidelights shall not be placed in front of the forward masthead lights. They shall be placed at or near the side of the vessel.", "(c) When the lights prescribed in Rule 27(b)(i) or Rule 28 are placed vertically between the forward masthead light(s) and the after masthead light(s) these all-round lights shall be placed at a horizontal distance of not less than 2 metres from the fore and aft centreline of the vessel in the athwartship direction.", "(d) When only one masthead light is prescribed for a power-driven vessel, this light shall be exhibited forward of amidships; except that a vessel of less than 20 metres in length need not exhibit this light forward of amidships but shall exhibit it as far forward as is practicable."],
+    words: [["Horizontal distance", "Distance measured along the ship"], ["One half of the length", "50% of her length"], ["One quarter of the length", "25% of her length"], ["Athwartship direction", "Across the ship, side to side"], ["Amidships", "The middle of the ship"]],
+    simple: ["(a) Two masthead lights: at least half the ship’s length apart (but need not be more than 100 m). The forward one within the first quarter of the length from the stem.", "(b) 20 m+: sidelights not ahead of the forward masthead light, and at or near the ship’s side.", "(c) RAM or CBD all-round lights placed between the masthead lights must be at least 2 m off the centreline.", "(d) Single masthead light: forward of amidships (under 20 m: as far forward as practicable)."],
+    app: ["Because masthead lights are far apart (half the length), their relative position changes clearly when the ship turns. This is why you can see another ship altering course at night."],
+    know: ["Masthead lights ≥ ½ length apart (need not exceed 100 m); forward one within ¼ length from the stem.", "Sidelights not ahead of forward masthead light (20 m+)."],
+    why: ["The wide spacing is what makes masthead lights sensitive to heading changes."], how: ["Watch the masthead lights close up or open out to detect course changes."],
+    test: [Q("Two masthead lights must be at least how far apart horizontally (need not exceed 100 m)?", "One half of the length of the vessel.", "One quarter of the length.", "10 metres.", "Annex I, 3(a).")],
+    rem: "Masthead lights at least half the ship’s length apart.",
+    media: "Top and side view of light positions; animation of masthead lights opening as a ship turns.",
+    kup: ["State the horizontal rules.", "Explain how spacing shows heading change.", "Detect a course change from masthead lights (assessed in the lights simulator)."] });
+
+  R("I", { id: "I4", mark: "4", short: "4 · Direction-indicating lights", lead: A1,
+    text: "4. Details of location of direction-indicating lights for fishing vessels, dredgers and vessels engaged in underwater operations",
+    subs: ["(a) The light indicating the direction of the outlying gear from a vessel engaged in fishing as prescribed in Rule 26(c)(ii) shall be placed at a horizontal distance of not less than 2 metres and not more than 6 metres away from the two all-round red and white lights. This light shall be placed not higher than the all-round white light prescribed in Rule 26(c)(i) and not lower than the sidelights.", "(b) The lights and shapes on a vessel engaged in dredging or underwater operations to indicate the obstructed side and/or the side on which it is safe to pass, as prescribed in Rule 27(d)(i) and (ii), shall be placed at the maximum practical horizontal distance, but in no case less than 2 metres, from the lights or shapes prescribed in Rule 27(b)(i) and (ii). In no case shall the upper of these lights or shapes be at a greater height than the lower of the three lights or shapes prescribed in Rule 27(b)(i) and (ii)."],
+    words: [["Outlying gear", "Fishing gear stretched out from the vessel"], ["Maximum practical horizontal distance", "As far to the side as can be done"]],
+    simple: ["(a) A fishing vessel’s gear-direction light is 2 to 6 m sideways from her red-over-white lights, not higher than the white one and not lower than the sidelights.", "(b) A dredger’s side lights or shapes (two red/balls, two green/diamonds) are as far to the side as practical, at least 2 m from the red-white-red, and no higher than the lowest of the red-white-red."],
+    app: ["Because the dredger’s side signals are placed well to each side and low, you can tell at night which side is obstructed and which is clear."],
+    know: ["Gear light: 2–6 m from the red/white lights, between sidelight height and the white light.", "Dredger side signals: ≥ 2 m sideways, not above the lowest RAM light or shape."],
+    why: ["Placement makes direction signals readable."], how: ["Read side signals relative to the central group."],
+    test: [Q("The fishing gear-direction light must be placed horizontally from the red and white lights at:", "Not less than 2 m and not more than 6 m.", "Exactly 10 m.", "Less than 1 m.", "Annex I, 4(a).")],
+    rem: "Direction lights sit to the side, low, so the side is clear to see.",
+    media: "Diagrams of fishing and dredger light arrangements.",
+    kup: ["State the positions.", "Explain how they show direction.", "Read direction signals (assessed in the lights simulator)."] });
+
+  R("I", { id: "I5", mark: "5", short: "5 · Screens for sidelights", lead: A1,
+    text: "5. Screens for sidelights. The sidelights of vessels of 20 metres or more in length shall be fitted with inboard screens painted matt black, and meeting the requirements of Section 9 of this Annex. On vessels of less than 20 metres in length the sidelights, if necessary to meet the requirements of Section 9 of this Annex, shall be fitted with inboard matt black screens. With a combined lantern, using a single vertical filament and a very narrow division between the green and red sections, external screens need not be fitted.",
+    words: [["Inboard screens", "Shields on the inner side of the light"], ["Matt black", "Dull black, not shiny"], ["Single vertical filament", "One upright glowing wire in the lamp"]],
+    simple: ["Sidelights on 20 m+ vessels have black screens on the inboard side so that each colour shows only over its correct arc and does not shine across the bow.", "Smaller vessels fit them if needed to meet the arc limits.", "A combined lantern of the type described need not have external screens."],
+    app: ["If a screen is damaged, the red light could show on the starboard side across the bow, giving other vessels a false aspect. Check screens during light inspections."],
+    know: ["20 m+: inboard matt black screens; under 20 m: if needed; certain combined lanterns: not needed."],
+    why: ["Screens keep the sidelight arcs correct."], how: ["Inspect sidelight screens regularly."],
+    test: [Q("What colour are sidelight screens?", "Matt black.", "White.", "Grey.", "Annex I, section 5.")],
+    rem: "Sidelight screens: inboard, matt black, to keep the arcs correct.",
+    media: "Photo of a sidelight with inboard screen; diagram of the arc.",
+    kup: ["State the screen requirement.", "Explain its purpose.", "Inspect sidelights (assessed later)."] });
+
+  R("I", { id: "I6", mark: "6", short: "6 · Shapes", lead: A1,
+    text: "6. Shapes",
+    subs: ["(a) Shapes shall be black and of the following sizes: (i) a ball shall have a diameter of not less than 0.6 metre; (ii) a cone shall have a base diameter of not less than 0.6 metre and a height equal to its diameter; (iii) a cylinder shall have a diameter of at least 0.6 metre and a height of twice its diameter; (iv) a diamond shape shall consist of two cones as defined in (ii) above having a common base.", "(b) The vertical distance between shapes shall be at least 1.5 metre.", "(c) In a vessel of less than 20 metres in length shapes of lesser dimensions but commensurate with the size of the vessel may be used and the distance apart may be correspondingly reduced."],
+    words: [["Diameter", "Width across"], ["Common base", "Joined at their wide ends"], ["Commensurate with", "In proportion to"]],
+    simple: ["All shapes are black.", ["Ball: at least 0.6 m across.", "Cone: base at least 0.6 m, height equal to its diameter.", "Cylinder: at least 0.6 m across and twice as tall.", "Diamond: two cones joined base to base."], "Shapes in a vertical line: at least 1.5 m apart.", "Vessels under 20 m may use smaller shapes, in proportion, closer together."],
+    app: ["When hoisting the anchor ball, use the proper 0.6 m ball, not a small fender. Shapes that are too small or too close together may not be recognised."],
+    know: ["Black; ball ≥ 0.6 m; cone base ≥ 0.6 m, height = diameter; cylinder ≥ 0.6 m, height 2×; diamond = two cones; ≥ 1.5 m apart."],
+    why: ["Standard shapes are recognisable at distance."], how: ["Check the shape locker before sailing."],
+    test: [Q("What is the minimum vertical distance between shapes?", "1.5 metres.", "0.6 metre.", "3 metres.", "Annex I, 6(b).")],
+    rem: "Black shapes, 0.6 m size, 1.5 m apart.",
+    media: "Drawings of the four shapes with dimensions.",
+    kup: ["State shape sizes and spacing.", "Explain why standards matter.", "Select correct shapes (assessed later)."] });
+
+  R("I", { id: "I7", mark: "7", short: "7 · Colour specification", lead: A1,
+    text: "7. Colour specification of lights. The chromaticity of all navigation lights shall conform to the following standards, which lie within the boundaries of the area of the diagram specified for each colour by the International Commission on Illumination (CIE). The boundaries of the area for each colour are given by indicating the corner coordinates, which are as follows:",
+    subs: ["(i) White: x 0.525 0.525 0.452 0.310 0.310 0.443; y 0.382 0.440 0.440 0.348 0.283 0.382", "(ii) Green: x 0.028 0.009 0.300 0.203; y 0.385 0.723 0.511 0.356", "(iii) Red: x 0.680 0.660 0.735 0.721; y 0.320 0.320 0.265 0.259", "(iv) Yellow: x 0.612 0.618 0.575 0.575; y 0.382 0.382 0.425 0.406"],
+    words: [["Chromaticity", "The exact colour of light"], ["CIE", "International Commission on Illumination, which defines colour standards"], ["Corner coordinates", "Points marking the edges of each colour area on the CIE chart"]],
+    simple: ["Each navigation light colour (white, green, red, yellow) must be within a defined area of the international colour chart.", "This makes sure, for example, that a red light is clearly red and not orange, and a yellow light is clearly yellow.", "The numbers are for manufacturers and surveyors. An officer needs to know that colours are standardised and that replacement lights must be approved."],
+    app: ["Never replace a navigation light with an unapproved or coloured lamp. A wrong-colour light can make your ship look like a different type of vessel."],
+    know: ["Colours are defined by CIE coordinates for white, green, red and yellow."],
+    why: ["Colour is how signals are recognised."], how: ["Use only approved lanterns and lamps."],
+    test: [Q("Navigation light colours are defined by the standards of which body?", "The International Commission on Illumination (CIE).", "The IMO Maritime Safety Committee only.", "The classification society.", "Annex I, section 7.")],
+    rem: "Light colours are fixed by international (CIE) standards.",
+    media: "CIE chromaticity diagram with the four colour areas.",
+    kup: ["State that colours are standardised.", "Explain why.", "Use approved lights (assessed later)."] });
+
+  R("I", { id: "I8", mark: "8", short: "8 · Intensity of lights", lead: A1,
+    text: "8. Intensity of lights",
+    subs: ["(a) The minimum luminous intensity of lights shall be calculated by using the formula: I = 3.43 × 10⁶ × T × D² × K⁻ᴰ where: I is luminous intensity in candelas under service conditions, T is threshold factor 2 × 10⁻⁷ lux, D is range of visibility (luminous range) of the light in nautical miles, K is atmospheric transmissivity. For prescribed lights the value of K shall be 0.8, corresponding to a meteorological visibility of approximately 13 nautical miles.", "(b) A selection of figures derived from the formula is given in the following table: Range of visibility (luminous range) of light in nautical miles D – Luminous intensity of light in candelas for K = 0.8, I: 1 – 0.9; 2 – 4.3; 3 – 12; 4 – 27; 5 – 52; 6 – 94.", "NOTE: The maximum luminous intensity of navigation lights should be limited to avoid undue glare. This shall not be achieved by a variable control of the luminous intensity."],
+    words: [["Luminous intensity", "Brightness of a light, in candelas"], ["Threshold factor", "The faintest light the eye can detect"], ["Atmospheric transmissivity", "How clear the air is"], ["Undue glare", "Too much dazzle"]],
+    simple: ["This section sets how bright each light must be for its required range (Rule 22).", "Table: 1 mile needs 0.9 cd; 2 miles 4.3; 3 miles 12; 4 miles 27; 5 miles 52; 6 miles 94.", "Notice how fast brightness must increase with range: a 6-mile light needs about 100 times the brightness of a 1-mile light.", "Lights must not be so bright that they dazzle, and brightness must not be controlled by a dimmer."],
+    app: ["A 6-mile masthead light needs about 94 candelas. If a lamp of the wrong type is fitted, the light may meet the colour but not the range."],
+    know: ["I = 3.43 × 10⁶ × T × D² × K⁻ᴰ, T = 2 × 10⁻⁷ lux, K = 0.8.", "1 nm 0.9 cd, 2 nm 4.3, 3 nm 12, 4 nm 27, 5 nm 52, 6 nm 94.", "No variable dimmer for limiting glare."],
+    why: ["It links Rule 22 ranges to real lamp brightness."], how: ["Fit only the approved lamp type and wattage."],
+    test: [Q("What luminous intensity is needed for a light with a 6-mile range (K = 0.8)?", "94 candelas.", "12 candelas.", "4.3 candelas.", "Annex I, 8(b).")],
+    rem: "6 miles needs 94 candelas; 3 miles needs 12. Approved lamps only.",
+    media: "Graph of intensity against range from the table.",
+    kup: ["State the formula and table values.", "Explain the link to Rule 22.", "Use correct lamps (assessed later)."] });
+
+  R("I", { id: "I9", mark: "9", short: "9 · Horizontal sectors", lead: A1,
+    text: "9. Horizontal sectors",
+    subs: ["(a) (i) In the forward direction, sidelights as fitted on the vessel shall show the minimum required intensities. The intensities shall decrease to reach practical cut-off between 1 degree and 3 degrees outside the prescribed sectors. (ii) For sternlights and masthead lights and at 22.5 degrees abaft the beam for sidelights, the minimum required intensities shall be maintained over the arc of the horizon up to 5 degrees within the limits of the sectors prescribed in Rule 21. From 5 degrees within the prescribed sectors the intensity may decrease by 50% up to the prescribed limits; it shall decrease steadily to reach practical cut-off at not more than 5 degrees outside the prescribed sectors.", "(b) (i) All-round lights shall be so located as not to be obscured by masts, topmasts or structures within angular sectors of more than 6 degrees, except anchor lights prescribed in Rule 30, which need not be placed at an impracticable height above the hull. (ii) If it is impracticable to comply with paragraph (b)(i) of this section by exhibiting only one all-round light, two all-round lights shall be used suitably positioned or screened so that they appear, as far as practicable, as one light at a distance of one mile."],
+    words: [["Practical cut-off", "The point where the light is no longer seen"], ["Prescribed sectors", "The arcs given in Rule 21"], ["Obscured", "Blocked"], ["Angular sectors of more than 6 degrees", "Blind areas wider than 6°"]],
+    simple: ["(a)(i) Ahead, sidelights must cut off sharply, between 1° and 3° beyond the centre line. This is why seeing both sidelights means she is almost exactly bow-on.", "(a)(ii) At the other ends of the arcs, lights keep full strength to 5° inside the limit, may fade to 50% at the limit, and cut off within 5° outside.", "(b) All-round lights must not be blocked by masts or structures over more than 6°. If one light cannot do this, two lights are used that look like one at 1 mile."],
+    app: ["Near 22.5° abaft the beam, sidelights and the sternlight overlap or fade a little. This is why Rule 13(c) tells you to assume you are overtaking if in doubt."],
+    know: ["Sidelights cut off 1°–3° outside ahead; other limits: full to 5° inside, may halve at limit, cut off within 5° outside.", "All-round lights: no blind sector > 6° (anchor lights excepted); else two lights appearing as one at 1 mile."],
+    why: ["It explains why light arcs near their limits can be uncertain."], how: ["Allow for uncertainty near arc boundaries."],
+    test: [Q("All-round lights must not be obscured within angular sectors of more than:", "6 degrees.", "22.5 degrees.", "1 degree.", "Annex I, 9(b)(i).")],
+    rem: "Sidelights cut off sharply ahead; near other arc limits lights fade, so expect doubt there.",
+    media: "Polar diagram of intensity across arc limits.",
+    kup: ["State the sector rules.", "Explain their effect on aspect judgement.", "Allow for arc uncertainty (assessed in the lights simulator)."] });
+
+  R("I", { id: "I10", mark: "10", short: "10 · Vertical sectors", lead: A1,
+    text: "10. Vertical sectors",
+    subs: ["(a) The vertical sectors of electric lights as fitted, with the exception of lights on sailing vessels underway, shall ensure that: (i) at least the required minimum intensity is maintained at all angles from 5 degrees above to 5 degrees below the horizontal; (ii) at least 60% of the required minimum intensity is maintained from 7.5 degrees above to 7.5 degrees below the horizontal.", "(b) In the case of sailing vessels underway the vertical sectors of electric lights as fitted shall ensure that: (i) at least the required minimum intensity is maintained at all angles from 5 degrees above to 5 degrees below the horizontal; (ii) at least 50% of the required minimum intensity is maintained from 25 degrees above to 25 degrees below the horizontal.", "(c) In the case of lights other than electric these specifications shall be met as closely as possible."],
+    words: [["Vertical sectors", "How the light spreads up and down"], ["Horizontal", "Level"]],
+    simple: ["Lights must still be seen when the ship rolls or pitches.", "Most vessels: full strength 5° up and down; at least 60% to 7.5° up and down.", "Sailing vessels (which heel a lot): full strength 5° up and down; at least 50% to 25° up and down.", "Non-electric lights: as close as possible."],
+    app: ["A heeling yacht’s lights must still be visible; this is why sailing vessel lights spread much further vertically."],
+    know: ["Others: 100% ±5°, 60% ±7.5°. Sailing vessels: 100% ±5°, 50% ±25°."],
+    why: ["Ships roll and heel; lights must stay visible."], how: ["Use approved lanterns for the vessel type."],
+    test: [Q("For sailing vessels underway, at least 50% of the minimum intensity must be kept from:", "25° above to 25° below the horizontal.", "7.5° above to 7.5° below.", "1° above to 1° below.", "Annex I, 10(b)(ii).")],
+    rem: "Lights must survive rolling: ±7.5° for ships, ±25° for sailing vessels.",
+    media: "Diagram of vertical light spread on a rolling ship and a heeling yacht.",
+    kup: ["State the vertical sector rules.", "Explain why sailing vessels differ.", "Not assessed by simulator."] });
+
+  R("I", { id: "I11", mark: "11", short: "11 · Non-electric lights", lead: A1,
+    text: "11. Intensity of non-electric lights. Non-electric lights shall so far as practicable comply with the minimum intensities, as specified in the Table given in Section 8 of this Annex.",
+    words: [["Non-electric lights", "Oil or other lamps"]],
+    simple: ["Oil or other non-electric lights should meet the brightness table of section 8 as far as practicable.", "They are mostly used as emergency or small-craft lights."],
+    app: ["Emergency oil navigation lamps, if carried, should be checked that they burn properly and are bright enough."],
+    know: ["Non-electric lights: section 8 intensities so far as practicable."],
+    why: ["Backup lights must still be visible."], how: ["Keep emergency lamps ready."],
+    test: [Q("Non-electric lights must, so far as practicable, comply with:", "The minimum intensities in the Table of Section 8.", "Section 7 only.", "No standard.", "Annex I, section 11.")],
+    rem: "Non-electric lights: meet the section 8 table as far as practicable.",
+    media: "Image of an emergency oil navigation lamp.",
+    kup: ["State the requirement.", "Explain its use.", "Not assessed by simulator."] });
+
+  R("I", { id: "I12", mark: "12", short: "12 · Manoeuvring light", lead: A1,
+    text: "12. Manoeuvring light. Notwithstanding the provisions of paragraph 2(f) of this Annex, the manoeuvring light described in Rule 34(b) shall be placed in the same fore and aft vertical plane as the masthead light or lights and, where practicable, at a minimum height of 2 metres vertically above the forward masthead light, provided that it shall be carried not less than 2 metres vertically above or below the after masthead light. On a vessel where only one masthead light is carried, the manoeuvring light, if fitted, shall be carried where it can best be seen, not less than 2 metres vertically apart from the masthead light.",
+    words: [["Manoeuvring light", "The white light that flashes with whistle signals (Rule 34(b))"], ["Same fore and aft vertical plane", "In line with the masthead lights along the centreline"]],
+    simple: ["The manoeuvring light is in line with the masthead lights, where practicable at least 2 m above the forward masthead light, and at least 2 m above or below the after masthead light.", "With one masthead light: where best seen, at least 2 m from it."],
+    app: ["Flashes from a light high on the centreline, in time with whistle blasts, are the manoeuvring light, not another vessel."],
+    know: ["In line with masthead lights; ≥ 2 m above forward masthead light where practicable; ≥ 2 m above or below after masthead light."],
+    why: ["Its position makes it easy to associate with the vessel’s masthead lights."], how: ["Know where your own manoeuvring light is and test it."],
+    test: [Q("The manoeuvring light must be not less than how far vertically above or below the after masthead light?", "2 metres.", "4.5 metres.", "1 metre.", "Annex I, section 12.")],
+    rem: "Manoeuvring light: on the centreline, 2 m clear of the masthead lights.",
+    media: "Side elevation showing manoeuvring light position.",
+    kup: ["State its position.", "Explain why.", "Test the light (assessed later)."] });
+
+  R("I", { id: "I13", mark: "13", short: "13 · High-speed craft", lead: A1,
+    text: "13. High-speed craft*",
+    subs: ["(a) The masthead light of high-speed craft may be placed at a height related to the breadth of the craft lower than that prescribed in paragraph 2(a)(i) of this Annex, provided that the base angle of the isosceles triangles formed by the sidelights and masthead light, when seen in end elevation, is not less than 27 degrees.", "(b) On high-speed craft of 50 metres or more in length, the vertical separation between foremast and mainmast light of 4.5 metres required by paragraph 2(a)(ii) of this Annex may be modified provided that such distance shall not be less than the value determined by the following formula: y = (a + 17Ψ)C / 1000 + 2, where: y is the height of the mainmast light above the foremast light in metres; a is the height of the foremast light above the water surface in service condition in metres; Ψ is the trim in service conditions in degrees; C is the horizontal separation of masthead lights in metres.", "* Refer to the International Code of Safety for High-Speed Craft, 1994 and the International Code of Safety for High-Speed Craft, 2000."],
+    words: [["High-speed craft", "Fast ferries and similar craft under the HSC Code"], ["Isosceles triangle", "A triangle with two equal sides"], ["End elevation", "View from directly ahead or astern"], ["Trim", "Fore-and-aft tilt"]],
+    simple: ["Fast craft are often wide and low. Their masthead lights may be lower than usual, as long as, seen from ahead, the masthead light and the two sidelights form a triangle with base angles of at least 27°.", "On fast craft 50 m+, the 4.5 m masthead light separation may be reduced, but not below the value from the formula."],
+    app: ["At night a fast ferry’s masthead lights may look low and close together. Do not judge her size or speed from that; check radar and AIS."],
+    know: ["Masthead light may be lower if the triangle base angle ≥ 27°.", "50 m+: separation by formula y = (a + 17Ψ)C/1000 + 2."],
+    why: ["Fast craft can look smaller and slower than they are."], how: ["Cross-check fast craft by radar and AIS."],
+    test: [Q("For high-speed craft, the base angle of the triangle formed by sidelights and masthead light must be not less than:", "27 degrees.", "45 degrees.", "10 degrees.", "Annex I, 13(a).")],
+    rem: "Fast craft may have lower masthead lights; judge them by radar and AIS, not by light height.",
+    media: "End-view diagram of a fast ferry showing the 27° triangle.",
+    kup: ["State the HSC allowances.", "Explain the risk of misjudging fast craft.", "Cross-check fast craft (assessed in the radar simulator)."] });
+
+  R("I", { id: "I14", mark: "14", short: "14 · Approval", lead: A1,
+    text: "14. Approval. The construction of lights and shapes and the installation of lights on board the vessel shall be to the satisfaction of the appropriate authority of the State whose flag the vessel is entitled to fly.",
+    words: [["To the satisfaction of", "Approved by"], ["The State whose flag the vessel is entitled to fly", "The flag State"]],
+    simple: ["Lights and shapes, and how lights are installed, must be approved by the flag State’s authority (often through a classification society acting for it)."],
+    app: ["Navigation lights carry type approval marks. Replacement lanterns must be of an approved type."],
+    know: ["Construction and installation: to the satisfaction of the flag State authority."],
+    why: ["It makes the flag State responsible for checking compliance."], how: ["Keep approval certificates and use approved spares."],
+    test: [Q("Who must be satisfied with the construction and installation of lights?", "The appropriate authority of the flag State.", "The port State only.", "The master.", "Annex I, section 14.")],
+    rem: "Lights and shapes: approved by the flag State.",
+    media: "Photo of a type-approval mark on a navigation light.",
+    kup: ["State the approval rule.", "Explain flag State responsibility.", "Not assessed by simulator."] });
+
+  R("III", { id: "III1a", mark: "1(a)–(c)", short: "1 · Whistles (a)–(c)", lead: A3 + " · 1. Whistles",
+    text: "",
+    subs: ["(a) Frequencies and range of audibility. The fundamental frequency of the signal shall lie within the range 70-700 Hz. The range of audibility of the signal from a whistle shall be determined by those frequencies, which may include the fundamental and/or one or more higher frequencies, which lie within the range 180-700 Hz (±1%) for a vessel of 20 metres or more in length, or 180-2100 Hz (±1%) for a vessel of less than 20 metres in length and which provide the sound pressure levels specified in paragraph 1(c) below.", "(b) Limits of fundamental frequencies. To ensure a wide variety of whistle characteristics, the fundamental frequency of a whistle shall be between the following limits: (i) 70-200 Hz, for a vessel 200 metres or more in length; (ii) 130-350 Hz, for a vessel 75 metres but less than 200 metres in length; (iii) 250-700 Hz, for a vessel less than 75 metres in length.", "(c) Sound signal intensity and range of audibility. A whistle fitted in a vessel shall provide, in the direction of maximum intensity of the whistle and at a distance of 1 metre from it, a sound pressure level in at least one 1/3-octave band within the range of frequencies 180-700 Hz (±1%) for a vessel of 20 metres or more in length, or 180-2100 Hz (±1%) for a vessel of less than 20 metres in length, of not less than the appropriate figure given in the table below. Length of vessel in metres – 1/3-octave band level at 1 metre in dB referred to 2 × 10⁻⁵ N/m² – Audibility range in nautical miles: 200 or more – 143 – 2; 75 but less than 200 – 138 – 1.5; 20 but less than 75 – 130 – 1; Less than 20 – 120* / 115† / 111‡ – 0.5. (* When the measured frequencies lie within the range 180-450 Hz; † when the measured frequencies lie within the range 450-800 Hz; ‡ when the measured frequencies lie within the range 800-2100 Hz.) The range of audibility in the table above is for information and is approximately the range at which a whistle may be heard on its forward axis with 90 percent probability in conditions of still air on board a vessel having average background noise level at the listening posts (taken to be 68 dB in the octave band centred on 250 Hz and 63 dB in the octave band centred on 500 Hz). In practice the range at which a whistle may be heard is extremely variable and depends critically on weather conditions; the values given can be regarded as typical but under conditions of strong wind or high ambient noise level at the listening post the range may be much reduced."],
+    words: [["Fundamental frequency", "The main pitch of the whistle"], ["Hz", "Vibrations per second: low Hz = deep sound"], ["Sound pressure level (dB)", "How loud"], ["1/3-octave band", "A narrow band of frequencies used for measurement"], ["Range of audibility", "How far away it can be heard"]],
+    simple: ["Big ships have deep whistles; small ships have higher ones. 200 m+: 70–200 Hz. 75 to under 200 m: 130–350 Hz. Under 75 m: 250–700 Hz.", "So a deep whistle tells you it is probably a large ship.", "Loudness and typical hearing range: 200 m+: 143 dB, about 2 miles. 75–200 m: 138 dB, 1.5 miles. 20–75 m: 130 dB, 1 mile. Under 20 m: 0.5 mile.", "These ranges are only typical, in still air. Wind and noise can reduce them a lot."],
+    app: ["In fog you hear a very deep, long blast: probably a large ship. A high-pitched horn: probably a small vessel. But do not rely on sound range to judge distance: wind and noise change it greatly."],
+    know: ["Fundamental frequency 70–700 Hz; by length: 70–200 (200 m+), 130–350 (75–<200 m), 250–700 (<75 m).", "Audibility: 2 nm (200 m+), 1.5 (75–<200), 1 (20–<75), 0.5 (<20). Typical only."],
+    why: ["Pitch gives a clue to size; ranges show why fog signals are heard late."], how: ["Do not judge distance by loudness in fog."],
+    test: [Q("What is the typical audibility range of the whistle of a vessel 200 m or more in length?", "2 nautical miles.", "0.5 nautical mile.", "5 nautical miles.", "Annex III, 1(c) table.")],
+    rem: "Deep whistle: big ship. Even a big ship’s whistle is heard only about 2 miles in still air.",
+    media: "Audio of high and low pitched whistles; table graphic.",
+    kup: ["State frequencies and ranges.", "Explain what pitch and range tell an observer.", "Interpret fog signals with caution (assessed by sound exercise)."] });
+
+  R("III", { id: "III1d", mark: "1(d)–(g)", short: "1 · Whistles (d)–(g)", lead: A3 + " · 1. Whistles",
+    text: "",
+    subs: ["(d) Directional properties. The sound pressure level of a directional whistle shall be not more than 4 dB below the prescribed sound pressure level on the axis at any direction in the horizontal plane within ±45 degrees of the axis. The sound pressure level at any other direction in the horizontal plane shall be not more than 10 dB below the prescribed sound pressure level on the axis, so that the range in any direction will be at least half the range on the forward axis. The sound pressure level shall be measured in that one-third octave band which determines the audibility range.", "(e) Positioning of whistles. When a directional whistle is to be used as the only whistle on a vessel, it shall be installed with its maximum intensity directed straight ahead. A whistle shall be placed as high as practicable on a vessel, in order to reduce interception of the emitted sound by obstructions and also to minimize hearing damage risk to personnel. The sound pressure level of the vessel’s own signal at listening posts shall not exceed 110 dB(A) and so far as practicable should not exceed 100 dB(A).", "(f) Fitting of more than one whistle. If whistles are fitted at a distance apart of more than 100 metres, it shall be so arranged that they are not sounded simultaneously.", "(g) Combined whistle systems. If due to the presence of obstructions the sound field of a single whistle or of one of the whistles referred to in paragraph 1(f) above is likely to have a zone of greatly reduced signal level, it is recommended that a combined whistle system be fitted so as to overcome this reduction. For the purposes of the Rules a combined whistle system is to be regarded as a single whistle. The whistles of a combined system shall be located at a distance apart of not more than 100 metres and arranged to be sounded simultaneously. The frequency of any one whistle shall differ from those of the others by at least 10 Hz."],
+    words: [["Directional whistle", "A whistle louder in one direction"], ["Axis", "The direction it points"], ["Listening posts", "Places on board where people listen, such as the bridge wings"], ["dB(A)", "Loudness as the human ear hears it"], ["Combined whistle system", "Several whistles sounded together as one"]],
+    simple: ["(d) A directional whistle must not be much quieter to the sides: within ±45° no more than 4 dB less; elsewhere no more than 10 dB less, so it can be heard at least half as far in any direction.", "(e) A single directional whistle points ahead. Whistles go as high as practicable. On your own bridge the sound must not exceed 110 dB(A), and if practicable 100 dB(A).", "(f) Whistles more than 100 m apart must not sound together.", "(g) Where structures block the sound, a combined system may be fitted: whistles not more than 100 m apart, sounded together, each at least 10 Hz different. It counts as one whistle."],
+    app: ["On a large ship with whistles fore and aft more than 100 m apart, the selector must sound only one at a time (see also Rule 34(f))."],
+    know: ["Directional: ≤ 4 dB down within ±45°, ≤ 10 dB elsewhere.", "Single directional whistle points ahead; high as practicable; own signal at listening posts ≤ 110 dB(A) (≤ 100 if practicable).", "> 100 m apart: not sounded together. Combined system: ≤ 100 m apart, together, ≥ 10 Hz different, counts as one."],
+    why: ["It explains whistle layout on board and why sound may be weaker in some directions."], how: ["Know your ship’s whistle selector."],
+    test: [Q("The sound pressure level of a vessel’s own signal at listening posts shall not exceed:", "110 dB(A).", "143 dB.", "68 dB.", "Annex III, 1(e).")],
+    rem: "Whistles high, pointing ahead, not deafening on your own bridge; far-apart whistles never sound together.",
+    media: "Diagram of whistle positions and a combined system.",
+    kup: ["State the whistle installation rules.", "Explain their purpose.", "Operate the whistle selector correctly (assessed later)."] });
+
+  R("III", { id: "III2", mark: "2", short: "2 · Bell or gong", lead: A3,
+    text: "2. Bell or gong",
+    subs: ["(a) Intensity of signal. A bell or gong, or other device having similar sound characteristics shall produce a sound pressure level of not less than 110 dB at a distance of 1 metre from it.", "(b) Construction. Bells and gongs shall be made of corrosion-resistant material and designed to give a clear tone. The diameter of the mouth of the bell shall be not less than 300 mm for vessels of 20 metres or more in length. Where practicable, a power-driven bell striker is recommended to ensure constant force but manual operation shall be possible. The mass of the striker shall be not less than 3 percent of the mass of the bell."],
+    words: [["Corrosion-resistant", "Does not rust easily"], ["Mouth of the bell", "The open bottom of the bell"], ["Striker", "The part that hits the bell"]],
+    simple: ["Bell or gong: at least 110 dB at 1 m.", "Made of material that does not corrode, with a clear tone.", "20 m+: bell mouth at least 300 mm across.", "A powered striker is recommended, but it must be possible to ring by hand. Striker mass at least 3% of the bell’s mass."],
+    app: ["Before anchoring in fog, check that the forecastle bell can be rung by hand, even if an electric striker is fitted."],
+    know: ["≥ 110 dB at 1 m; corrosion-resistant, clear tone; bell mouth ≥ 300 mm (20 m+); manual operation possible; striker ≥ 3% of bell mass."],
+    why: ["The anchor and aground signals depend on a working bell and gong."], how: ["Test the bell and gong regularly."],
+    test: [Q("What is the minimum mouth diameter of the bell on a vessel of 20 m or more?", "300 mm.", "100 mm.", "600 mm.", "Annex III, 2(b).")],
+    rem: "Bell: 110 dB, 300 mm mouth, can always be rung by hand.",
+    media: "Photo of a ship’s bell with dimensions.",
+    kup: ["State the bell and gong requirements.", "Explain manual operation.", "Check bell readiness (assessed later)."] });
+
+  R("III", { id: "III3", mark: "3", short: "3 · Approval", lead: A3,
+    text: "3. Approval. The construction of sound signal appliances, their performance and their installation on board the vessel shall be to the satisfaction of the appropriate authority of the State whose flag the vessel is entitled to fly.",
+    words: [["Sound signal appliances", "Whistle, bell and gong"], ["To the satisfaction of", "Approved by"]],
+    simple: ["Whistles, bells and gongs, how they perform and how they are installed, must be approved by the flag State authority."],
+    app: ["Replacement whistles must be of an approved type and installed as approved."],
+    know: ["Construction, performance and installation: to the satisfaction of the flag State authority."],
+    why: ["It makes the flag State responsible for checking sound appliances."], how: ["Keep approval documents."],
+    test: [Q("Who must be satisfied with the construction, performance and installation of sound signal appliances?", "The appropriate authority of the flag State.", "The pilot.", "The charterer.", "Annex III, section 3.")],
+    rem: "Sound appliances: approved by the flag State.",
+    media: "Simple slide.",
+    kup: ["State the approval rule.", "Explain flag State responsibility.", "Not assessed by simulator."] });
+})();
+
 /* Verification record for the Original Text of each provision (owner-only display).
    Source: USCG Navigation Rules and Regulations Handbook, corrected 8 August 2024 (owner's PDF, received 5 Dec 2026), International Rules and Annexes.
    The handbook prints the International text in US spelling (maneuver, draft, meters, sea room, signaling, colored, nondisplacement, °);

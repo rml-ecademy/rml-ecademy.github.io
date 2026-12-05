@@ -50,11 +50,11 @@ Legend: C = educational content complete · T = original text entered · V = ori
 | F | 41 Verification of compliance | (a) to (d), one lesson | done | done | **pending** | done | pending | pending | pending |
 | Annex | II Fishing vessels in close proximity | 1, 2, 3 | done | done | partly pending | done | pending | pending | pending |
 | Annex | IV Distress signals | 1, 2, 3 | done | done | done | done | pending | pending | pending |
-| Annex | I Positioning and technical details of lights and shapes | | pending | | | | | | |
-| Annex | III Technical details of sound signal appliances | | pending | | | | | | |
+| Annex | I Positioning and technical details of lights and shapes | 1–14 (2 and Annex III 1 split in two lessons) | done | done | done | done | pending | pending | pending |
+| Annex | III Technical details of sound signal appliances | 1(a)–(g), 2, 3 | done | done | done | done | pending | pending | pending |
 
 Notes
-- Verification (5 Dec 2026): checked word for word by script against the USCG Navigation Rules Handbook (corrected 08-08-2024), International text, supplied by the owner. 158 of 166 provisions identical apart from US/IMO spelling. Still pending: 1(e), 19(e), 26(d), 34(b), Annex II 1 (one-word differences, IMO wording kept until confirmed), and Rules 39 to 41 (not in the handbook). Annex IV 1(d) and 1(o) corrected to the handbook wording.
+- Verification (5 Dec 2026): checked word for word by script against the USCG Navigation Rules Handbook (corrected 08-08-2024), International text, supplied by the owner. 158 of 166 provisions identical apart from US/IMO spelling. Still pending: 1(e), 19(e), 26(d), 34(b), Annex II 1 (one-word differences, IMO wording kept until confirmed), and Rules 39 to 41 (not in the handbook). Annex IV 1(d) and 1(o) corrected to the handbook wording. Annex I (sections 1–14) and Annex III (1–3) added from the handbook text in IMO spelling; all 19 lessons identical apart from spelling, with the Annex I intensity table, colour coordinates, the high-speed craft formula and the Annex III whistle table checked against the rendered handbook pages. Total now 185 lessons, 177 verified.
 - Part F lessons are adapted to their administrative purpose: no Officer of the Watch scenario is forced.
 - Verification (V): every provision carries `verified: false` and shows "PENDING VERIFICATION" to the owner only. Set `verified: "<edition>"` per provision once checked against the owner's authoritative copy.
 - Rule 3(g): sub-paragraphs (i) to (vi) are shown in the original text and explained one by one inside the single lesson for paragraph (g).
