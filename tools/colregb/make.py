@@ -19,7 +19,7 @@ rep('["ecdis", "vdr", "pilot", "mag", "gps", "ais", "echo", "log", "navtex", "we
 rep('addEventListener("keydown", ev => { const m = ev.key.match(/^F(\\d+)$/); if (m &&', 'addEventListener("keydown", ev => { const m = ev.key.match(/^F(\\d+)$/); if (false && m &&')
 rep('c.why + " Now do it on the bridge: use the autopilot or the wheel."', 'c.why')
 rep('": look out ahead for her lights, then check her on the radar."', '": look out ahead for her lights. Use the BINOCULARS to be sure."')
-rep('FULL BRIDGE · MANILA → CEBU', 'COLREG · NAVIGATION LIGHTS · BRIDGE VIEW')
+rep('FULL BRIDGE · MANILA → CEBU', 'COLREG · LIGHTS AND SHAPES · BRIDGE VIEW')
 rep('<title>ECADEMY Full Bridge Simulation</title>', '<title>ECADEMY COLREG · Bridge View</title>')
 rep('The equipment is still starting. Try again in a moment.', 'The bridge is still starting. Try again in a moment.', 2)
 rep('<div class="load" id="load">Starting equipment…</div>', '<div class="load" id="load">Starting the bridge…</div>')
