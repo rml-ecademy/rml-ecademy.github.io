@@ -1377,20 +1377,15 @@
               if (i === pts.length - 2) seg.push({ x: p2.x, y: p2.y, k: p2.k, lv: p2.lv, dist: p2.dist });
             }
             if (seg.length < 2) return;
-            // head width follows the echo's own size (beamwidth across, widening with range), tail tapers to a point
-            const headW = (bw + Math.min(1.2, seg[seg.length - 1].lv)) * 2.1 + seg[seg.length - 1].dist * 0.012;
-            for (let pass = 0; pass < 2; pass++) {           // pass 0: soft halo, pass 1: bright core
-              for (let i = 0; i < seg.length - 1; i++) {
-                const a = seg[i], b = seg[i + 1], k = (a.k + b.k) / 2, lv = (a.lv + b.lv) / 2;
-                const taper = Math.pow(k, 0.85);
-                const w = Math.max(0.6, headW * taper) * (pass ? 1 : 1.9);
-                const al = (pass ? 0.55 : 0.16) * Math.pow(k, 1.35) * (0.45 + 0.55 * lv);
-                if (al < 0.004) continue;
-                x.lineWidth = w;
-                const r = Math.round(70 + 180 * k * k), g = Math.round(150 + 100 * k), bl = 255;   // white at the head -> blue at the tail
-                x.strokeStyle = (pass ? "rgba(" + r + "," + g + "," + bl + "," : "rgba(60,140,255,") + al.toFixed(3) + ")";
-                x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
-              }
+            // thin white afterglow behind the yellow echo, a tadpole tail: full width at the echo, a fine point at the end
+            const headW = 2.8 + Math.min(1, seg[seg.length - 1].lv) * 0.8;
+            for (let i = 0; i < seg.length - 1; i++) {
+              const a = seg[i], b = seg[i + 1], k = (a.k + b.k) / 2, lv = (a.lv + b.lv) / 2;
+              const al = 0.75 * Math.pow(k, 1.1) * (0.55 + 0.45 * lv);
+              if (al < 0.01) continue;
+              x.lineWidth = Math.max(0.35, headW * Math.pow(k, 1.15));
+              x.strokeStyle = "rgba(255,255,255," + al.toFixed(3) + ")";
+              x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
             }
           });
           x.restore();
