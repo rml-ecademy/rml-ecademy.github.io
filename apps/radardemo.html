@@ -1332,13 +1332,13 @@
           const lv = echoLevel(t, gain, sea, rain), al = echoAlpha(lv); if (al <= 0) return;
           const p = map(t.x, t.y); const ang = Math.atan2(p.y - C, p.x - C); const dist = Math.hypot(p.x - C, p.y - C);
           // echo size: pulse length along range, beamwidth across (wider with range); strong echoes bloom when the gain is high, weak ones break up
-          const bloom = Math.max(0, lv - 1) * 1.6, along = pl + 1.2 + Math.min(4, lv * 2) + bloom * 0.5, across = bw + dist * 0.012 + Math.min(1.2, lv) + bloom;
-          x.save(); x.translate(p.x, p.y); x.rotate(ang); x.fillStyle = "#ffe14a"; x.shadowColor = "#ffcf2a"; x.shadowBlur = 2 + 6 * al;
+          const bloom = Math.max(0, lv - 1) * 1.6, along = (pl + 1.2 + Math.min(4, lv * 2) + bloom * 0.5) * 1.35, across = (bw + dist * 0.012 + Math.min(1.2, lv) + bloom) * 1.35;
+          x.save(); x.translate(p.x, p.y); x.rotate(ang); x.fillStyle = "#ffd000"; x.shadowColor = "#ffb800"; x.shadowBlur = 4 + 10 * al;
           x.globalAlpha = 0.22 + 0.78 * al;
           if (al < 0.35) { // weak echo: speckled, breaks up from scan to scan
             for (let i = 0; i < 4; i++) { if (Math.random() < 0.35) continue; x.beginPath(); x.ellipse((Math.random() - .5) * along, (Math.random() - .5) * across, along * 0.45, across * 0.5, 0, 0, 7); x.fill(); }
           } else {
-            x.beginPath(); x.ellipse(0, 0, along, across, 0, 0, 7); x.fill(); x.globalAlpha *= 0.45; x.fillRect(-along, -across * 0.3, along * 0.6, across * 0.6 * Math.random());
+            x.beginPath(); x.ellipse(0, 0, along, across, 0, 0, 7); x.fill(); x.shadowBlur = 0; x.fillStyle = "#ffe800"; x.beginPath(); x.ellipse(0, 0, along * 0.5, across * 0.45, 0, 0, 7); x.fill(); x.fillStyle = "#ffe14a"; x.globalAlpha *= 0.45; x.fillRect(-along, -across * 0.3, along * 0.6, across * 0.6 * Math.random());
           }
           x.restore(); x.globalAlpha = 1; x.shadowBlur = 0;
         });
@@ -1377,15 +1377,17 @@
               if (i === pts.length - 2) seg.push({ x: p2.x, y: p2.y, k: p2.k, lv: p2.lv, dist: p2.dist });
             }
             if (seg.length < 2) return;
-            // thin white afterglow behind the yellow echo, a tadpole tail: full width at the echo, a fine point at the end
-            const headW = 2.8 + Math.min(1, seg[seg.length - 1].lv) * 0.8;
-            for (let i = 0; i < seg.length - 1; i++) {
-              const a = seg[i], b = seg[i + 1], k = (a.k + b.k) / 2, lv = (a.lv + b.lv) / 2;
-              const al = 0.75 * Math.pow(k, 1.1) * (0.55 + 0.45 * lv);
-              if (al < 0.01) continue;
-              x.lineWidth = Math.max(0.35, headW * Math.pow(k, 1.15));
-              x.strokeStyle = "rgba(255,255,255," + al.toFixed(3) + ")";
-              x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+            // comet tail: as wide as the echo at the head, a soft white glow round a bright white core, tapering to a fine point
+            const hd = seg[seg.length - 1], headW = 4.6 + Math.min(1.2, hd.lv) * 1.4 + hd.dist * 0.01;
+            for (let pass = 0; pass < 2; pass++) {
+              for (let i = 0; i < seg.length - 1; i++) {
+                const a = seg[i], b = seg[i + 1], k = (a.k + b.k) / 2, lv = (a.lv + b.lv) / 2;
+                const al = (pass ? 0.85 : 0.2) * Math.pow(k, 1.1) * (0.6 + 0.4 * lv);
+                if (al < 0.01) continue;
+                x.lineWidth = Math.max(1.6, headW * (0.35 + 0.65 * Math.pow(k, 0.8))) * (pass ? 1 : 2.1);
+                x.strokeStyle = "rgba(255,255,255," + al.toFixed(3) + ")";
+                x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+              }
             }
           });
           x.restore();
