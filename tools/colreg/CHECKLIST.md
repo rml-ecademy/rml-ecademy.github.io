@@ -10,7 +10,12 @@ Legend: C = educational content complete · T = original text entered · V = ori
 | A | 1 Application | (a) (b) (c) (d) (e) | done | done | **pending** | done | pending | pending | pending |
 | A | 2 Responsibility | (a) (b) | done | done | **pending** | done | pending | pending | pending |
 | A | 3 General definitions | (a) to (m) | done | done | **pending** | done | pending | pending | pending |
-| B I | 4 to 10 | | pending | | | | | | |
+| B I | 4 Application | whole rule | done | done | **pending** | done | pending | pending | pending |
+| B I | 5 Look-out | whole rule | done | done | **pending** | done | pending | pending | pending |
+| B I | 6 Safe speed | main, (a), (b) | done | done | **pending** | done | pending | pending | pending |
+| B I | 7 Risk of collision | (a) (b) (c) (d) | done | done | **pending** | done | pending | pending | pending |
+| B I | 8 Action to avoid collision | (a) to (f) | done | done | **pending** | done | pending | pending | pending |
+| B I | 9 to 10 | | pending | | | | | | |
 | B II | 11 to 18 | | pending | | | | | | |
 | B III | 19 | | pending | | | | | | |
 | C | 20 to 31 | | pending | | | | | | |
