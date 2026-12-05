@@ -1,0 +1,27 @@
+# COLREG Interactive Learning Module · Phase 1 · development checklist
+
+Status of the website copy: **owner only** (`OWNER_ONLY = true` in `build.mjs`). Not open to students until approved.
+Source of the lessons: `data/*.js` (one entry per provision). Build: `node build.mjs ../../colreg.html`.
+
+Legend: C = educational content complete · T = original text entered · V = original text verified word for word against an authoritative consolidated edition · Q = knowledge checks complete · M = realistic visual material · S = simulation · A = instructor approval
+
+| Part | Rule | Provisions | C | T | V | Q | M | S | A |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 1 Application | (a) (b) (c) (d) (e) | done | done | **pending** | done | pending | pending | pending |
+| A | 2 Responsibility | (a) (b) | done | done | **pending** | done | pending | pending | pending |
+| A | 3 General definitions | (a) to (m) | done | done | **pending** | done | pending | pending | pending |
+| B I | 4 to 10 | | pending | | | | | | |
+| B II | 11 to 18 | | pending | | | | | | |
+| B III | 19 | | pending | | | | | | |
+| C | 20 to 31 | | pending | | | | | | |
+| D | 32 to 37 | | pending | | | | | | |
+| E | 38 | | pending | | | | | | |
+| F | 39 to 41 | | pending | | | | | | |
+| Annex | I to IV | | pending | | | | | | |
+
+Notes
+- Verification (V): every provision carries `verified: false` and shows "PENDING VERIFICATION" to the owner only. Set `verified: "<edition>"` per provision once checked against the owner's authoritative copy.
+- Rule 3(g): sub-paragraphs (i) to (vi) are shown in the original text and explained one by one inside the single lesson for paragraph (g).
+- Wording follows the International COLREGs (IMO spelling: harbours, manoeuvre, draught). No US Inland Rules text.
+- Internal only (never student headings): each provision has a competency map `kup: [K, U, P]` and each question a tag `t: "k" | "u"`, used for the assessment record. Proficiency is not credited from written questions.
+- Media containers and development notes are hidden from students; they show only to the owner.
