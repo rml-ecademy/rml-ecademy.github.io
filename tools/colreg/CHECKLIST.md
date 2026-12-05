@@ -26,7 +26,18 @@ Legend: C = educational content complete · T = original text entered · V = ori
 | B II | 17 Action by stand-on vessel | (a) to (d) | done | done | **pending** | done | pending | pending | pending |
 | B II | 18 Responsibilities between vessels | (a) to (f) | done | done | **pending** | done | pending | pending | pending |
 | B III | 19 Restricted visibility | (a) to (e) | done | done | **pending** | done | pending | pending | pending |
-| C | 20 to 31 | | pending | | | | | | |
+| C | 20 Application | (a) to (e) | done | done | **pending** | done | pending | pending | pending |
+| C | 21 Definitions | (a) to (f) | done | done | **pending** | done | pending | pending | pending |
+| C | 22 Visibility of lights | (a) to (d), one lesson | done | done | **pending** | done | pending | pending | pending |
+| C | 23 Power-driven vessels underway | (a) to (d) | done | done | **pending** | done | pending | pending | pending |
+| C | 24 Towing and pushing | (a) to (i) | done | done | **pending** | done | pending | pending | pending |
+| C | 25 Sailing vessels and vessels under oars | (a) to (e) | done | done | **pending** | done | pending | pending | pending |
+| C | 26 Fishing vessels | (a) to (e) | done | done | **pending** | done | pending | pending | pending |
+| C | 27 NUC and RAM | (a) to (h) | done | done | **pending** | done | pending | pending | pending |
+| C | 28 Constrained by draught | whole rule | done | done | **pending** | done | pending | pending | pending |
+| C | 29 Pilot vessels | (a), (b) | done | done | **pending** | done | pending | pending | pending |
+| C | 30 Anchored and aground | (a) to (f) | done | done | **pending** | done | pending | pending | pending |
+| C | 31 Seaplanes | whole rule | done | done | **pending** | done | pending | pending | pending |
 | D | 32 to 37 | | pending | | | | | | |
 | E | 38 | | pending | | | | | | |
 | F | 39 to 41 | | pending | | | | | | |
