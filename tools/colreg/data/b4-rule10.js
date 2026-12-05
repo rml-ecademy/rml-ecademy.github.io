@@ -1,0 +1,231 @@
+/* PART B · Section I · Rule 10 (Traffic separation schemes) */
+(function () {
+  var R = function (o) { o.rule = 10; o.verified = false; o.short = "Paragraph " + o.mark; COLREG.push(o); };
+
+  R({ id: "10a", mark: "(a)",
+    text: "This Rule applies to traffic separation schemes adopted by the Organization and does not relieve any vessel of her obligation under any other rule.",
+    words: [["Traffic separation schemes", "Routeing systems with separate lanes for opposite directions of traffic. Often shortened to TSS"], ["Adopted by the Organization", "Officially approved by the IMO"], ["Does not relieve any vessel of her obligation under any other rule", "Does not cancel any other duty in the COLREGs"]],
+    simple: ["Rule 10 is about traffic separation schemes that the IMO has adopted.", "It adds duties for vessels in and near those schemes.", "It takes nothing away. Every other Rule still applies inside a TSS: look-out, safe speed, risk of collision, overtaking, crossing and all the rest.", "Being in the correct lane does not give a vessel “right of way” over others. If risk of collision develops, the steering and sailing rules decide who does what."],
+    analogy: ["Driving in the correct lane of a highway does not let you ignore the car changing lanes beside you.", "Following the correct TSS lane does not let you ignore a vessel crossing the lane or overtaking you.", "The comparison is about lanes not replacing other rules."],
+    app: ["You are following the north-east bound lane of a TSS. A vessel crossing the lane is on your starboard bow on a steady bearing, risk of collision exists, and both are power-driven vessels in sight of one another.", "What should the officer observe? Her bearing and range, and the traffic around you in the lane.", "Which rule applies? Rule 10(a): the TSS rule does not relieve you of other rules. Rule 15 applies: she is on your starboard side, so you keep out of her way.", "What should the officer do? Take early and substantial action as Rule 16 requires, with care for vessels following and overtaking in the lane.", "Why? A vessel in a lane has no special right to stand on against a crossing vessel."],
+    know: ["Rule 10 applies to traffic separation schemes adopted by the Organization (IMO).", "It does not relieve any vessel of her obligation under any other rule."],
+    why: ["A common and dangerous belief is that a vessel following a lane has right of way over crossing vessels. Rule 10(a) says otherwise.", "Schemes not adopted by the IMO may have their own local rules (Rule 1(b))."],
+    how: ["Check that the scheme on your route is IMO-adopted (chart notes, Ships’ Routeing).", "Apply Rule 10 together with all the other rules, especially Rules 5 to 8 and 13 to 17.", "Check also any national or local reporting requirements for the scheme."],
+    test: [{ t: "k", q: "To which traffic separation schemes does Rule 10 apply?", o: [
+        ["Those adopted by the Organization (IMO).", "This is the wording of Rule 10(a)."],
+        ["Every lane marked on any chart.", "Rule 10 applies to schemes adopted by the Organization. Others may have local rules."],
+        ["Only schemes inside port limits.", "Most IMO schemes are in straits and off headlands."]] },
+      { t: "u", q: "A vessel following a TSS lane meets a power-driven vessel crossing the lane from her starboard side with risk of collision. Who keeps out of the way?", o: [
+        ["The vessel following the lane. Rule 10 does not relieve her of Rule 15.", "Rule 10(a) keeps every other rule in force. Under Rule 15 the vessel with the other on her starboard side keeps out of the way."],
+        ["The crossing vessel, because lane traffic always has priority.", "No such priority exists between power-driven vessels of 20 metres or more in a TSS."],
+        ["Neither, because both are following Rule 10.", "Rule 10 does not cancel the crossing rule."]] }],
+    rem: "A TSS adds rules. It never removes any. Inside the lane, the steering rules still apply.",
+    media: "Chart extract of an IMO TSS; top-view animation of a lane vessel and a crossing vessel with Rule 15 applied.",
+    kup: ["State the scope of Rule 10.", "Explain why a lane vessel has no general priority.", "Apply Rule 15 inside a TSS (assessed in the radar and bridge simulators)."] });
+
+  R({ id: "10b", mark: "(b)",
+    text: "A vessel using a traffic separation scheme shall:",
+    subs: ["(i) proceed in the appropriate traffic lane in the general direction of traffic flow for that lane;", "(ii) so far as practicable keep clear of a traffic separation line or separation zone;", "(iii) normally join or leave a traffic lane at the termination of the lane, but when joining or leaving from either side shall do so at as small an angle to the general direction of traffic flow as practicable."],
+    words: [["Using a traffic separation scheme", "Travelling along the scheme in a lane"], ["Appropriate traffic lane", "The lane meant for your direction"], ["General direction of traffic flow", "The direction shown by the arrows on the chart"], ["Traffic separation line", "A line on the chart dividing two lanes"], ["Separation zone", "An area on the chart between lanes, where vessels normally must not go"], ["Termination of the lane", "The end of the lane"], ["At as small an angle ... as practicable", "Merging in gently, almost parallel to the traffic"]],
+    simple: ["A vessel using a TSS has three duties.", ["(i) Use the right lane, and go in the direction of the arrows for that lane.", "(ii) Keep away from the separation line or zone, as far as practicable. Do not sail along its edge.", "(iii) Normally join or leave at the ends of the lane. If you join or leave from the side, do it at a small angle, like a car merging onto a highway."], "“General direction” allows some freedom. You do not have to follow the arrow exactly, but you must not go against it or across it at a wide angle while using the lane."],
+    analogy: ["A car joins a highway on the slip road and merges at a gentle angle. It keeps away from the central barrier.", "A ship joins a TSS lane at its end or merges from the side at a small angle, and keeps clear of the separation zone.", "The comparison is close, but at sea there are no physical barriers. The lines exist only on the chart."],
+    app: ["Your passage plan enters a TSS lane from the side, turning in at 70° to the traffic flow, close to the separation zone.", "What should the officer observe? The joining angle and the planned distance from the separation zone.", "Which rule applies? Rule 10(b)(ii) and (iii).", "What should the officer do? Re-plan: join at the end of the lane if possible, or merge at a small angle, with the track well inside the lane and clear of the separation zone.", "Why? A wide-angle entry looks like a crossing vessel to the traffic in the lane, and a track close to the zone meets opposing traffic’s errors."],
+    know: ["Proceed in the appropriate lane in the general direction of traffic flow.", "So far as practicable keep clear of a separation line or zone.", "Normally join or leave at the termination; from the side, at as small an angle as practicable."],
+    why: ["Schemes work only if all lane traffic moves in the same direction in a predictable way.", "Wrong-way vessels and wide-angle joiners are a well-known source of close-quarters situations. Many coastal States prosecute such breaches."],
+    how: ["Plan the track in the middle part of the correct lane, with the course in the general direction of flow.", "Plan entry and exit at the lane ends or at a small angle.", "Monitor cross-track distance on ECDIS and keep clear of the separation zone."],
+    test: [{ t: "k", q: "When joining a traffic lane from the side, a vessel shall do so:", o: [
+        ["At as small an angle to the general direction of traffic flow as practicable.", "Rule 10(b)(iii)."],
+        ["As nearly as practicable at right angles.", "Right angles apply to crossing a lane (Rule 10(c)), not to joining it."],
+        ["Only after calling every vessel in the lane on VHF.", "No such requirement exists in the Rule."]] },
+      { t: "u", q: "Why should a vessel using a lane keep clear of the separation zone, as far as practicable?", o: [
+        ["Because it keeps a margin from opposing traffic in the other lane and leaves the zone clear.", "Rule 10(b)(ii) keeps lane vessels away from the dividing area, where opposing traffic is nearest."],
+        ["Because the zone is always shallow.", "Separation zones are not necessarily shallow. They divide traffic."],
+        ["Because only fishing vessels may sail near the zone.", "Fishing within the zone is mentioned in Rule 10(e)(ii). That is not the reason for (b)(ii)."]] }],
+    rem: "Right lane, right direction, clear of the separation zone, and join or leave at the ends or at a small angle.",
+    media: "ECDIS view of a TSS with correct and wrong entry tracks; top-view animation of merging at a small angle.",
+    kup: ["State the three duties of a vessel using a TSS.", "Explain why small-angle joining and lane discipline matter.", "Plan and follow a correct track through a TSS (assessed in the ECDIS simulator)."] });
+
+  R({ id: "10c", mark: "(c)",
+    text: "A vessel shall, so far as practicable, avoid crossing traffic lanes but if obliged to do so shall cross on a heading as nearly as practicable at right angles to the general direction of traffic flow.",
+    words: [["So far as practicable", "As much as can reasonably be done"], ["Avoid crossing traffic lanes", "Not go across the lanes"], ["If obliged to do so", "If she has to"], ["On a heading", "With the ship’s head pointing"], ["As nearly as practicable at right angles", "As close to 90° as practicable"]],
+    simple: ["Try not to cross a TSS. If you must cross it, point the ship’s head as close as practicable to 90° across the traffic flow.", "The Rule speaks of the heading, not the track over the ground. With a current setting along the lane, the ship’s track will not be at 90°, but her heading should be.", "Why the heading? Because vessels in the lane see your aspect. A ship heading straight across shows her side clearly and is easy to recognise as a crossing vessel. It also crosses in the shortest time.", "Crossing at right angles does not give the crossing vessel any right of way. Rules 13 to 17 still apply."],
+    analogy: ["A pedestrian crossing a busy road crosses straight, not diagonally, to spend the least time in the traffic.", "A ship crossing a TSS heads straight across the flow to spend the least time in the lanes and to be easily recognised.", "A pedestrian has a crossing and lights. A ship has no signal; she must still apply the steering rules."],
+    app: ["Your vessel must cross a TSS to reach a port on the far side. A 2-knot tidal stream runs along the lanes.", "What should the officer observe? The general direction of traffic flow, the stream and gaps in the traffic.", "Which rule applies? Rule 10(c).", "What should the officer do? Set a heading at right angles to the traffic flow, accept that the stream will set you along the lane, and do not steer into the stream to make good a 90° track. Apply Rules 15 and 16 to each vessel in the lanes.", "Why? A heading at an angle into the stream would look, to lane traffic, as if you were joining the lane or going the wrong way."],
+    know: ["So far as practicable, avoid crossing traffic lanes.", "If obliged to cross, do so on a heading as nearly as practicable at right angles to the general direction of traffic flow.", "It is the heading, not the track, that is required to be at right angles."],
+    why: ["A clear crossing aspect helps lane vessels understand your intention.", "Crossing at a fine angle keeps you in the lanes longer and confuses others."],
+    how: ["Plan the crossing where traffic is lightest and away from lane terminations if possible.", "Steer a heading at right angles to the flow and allow for set in the plan.", "Watch every vessel in each lane and apply the steering rules. Reduce speed or wait if needed."],
+    test: [{ t: "k", q: "When obliged to cross a traffic lane, a vessel shall cross:", o: [
+        ["On a heading as nearly as practicable at right angles to the general direction of traffic flow.", "Rule 10(c)."],
+        ["On a track at 45° to the traffic flow.", "The Rule requires a heading as nearly as practicable at right angles."],
+        ["Only at night, when traffic is lighter.", "No such restriction exists."]] },
+      { t: "u", q: "A strong stream sets along the lane. Should the crossing vessel steer into the stream so that her track over the ground is at 90°?", o: [
+        ["No. The Rule requires the heading to be at right angles, so that her aspect clearly shows a crossing vessel.", "The Rule speaks of the heading. The track may be set by the stream."],
+        ["Yes. The track over the ground must always be at 90°.", "The Rule says heading, not track."],
+        ["Yes, but only in daylight.", "Day or night makes no difference to Rule 10(c)."]] }],
+    rem: "Avoid crossing a TSS. If you must, point the bow straight across the traffic, and still apply the steering rules.",
+    media: "Top-view animation: heading at 90° with set along the lane vs. steering into the stream; how each looks from a lane vessel.",
+    kup: ["State the crossing requirement.", "Explain why the heading, not the track, is specified.", "Plan and conduct a TSS crossing (assessed in the ECDIS and bridge simulators)."] });
+
+  R({ id: "10d", mark: "(d)",
+    text: "",
+    subs: ["(i) A vessel shall not use an inshore traffic zone when she can safely use the appropriate traffic lane within the adjacent traffic separation scheme. However, vessels of less than 20 metres in length, sailing vessels and vessels engaged in fishing may use the inshore traffic zone.", "(ii) Notwithstanding subparagraph (d)(i), a vessel may use an inshore traffic zone when en route to or from a port, offshore installation or structure, pilot station or any other place situated within the inshore traffic zone, or to avoid immediate danger."],
+    words: [["Inshore traffic zone", "The area between the landward side of a TSS and the coast"], ["When she can safely use the appropriate traffic lane", "When the lane is safe for her to use"], ["Adjacent traffic separation scheme", "The scheme next to that zone"], ["Notwithstanding", "Despite"], ["En route to or from", "On the way to or from"], ["Offshore installation or structure", "A platform, rig or similar fixed structure at sea"], ["To avoid immediate danger", "To escape a danger that is about to happen"]],
+    simple: ["Between a TSS and the coast there is often an inshore traffic zone.", "The general rule is: through traffic must use the lane, not the inshore zone, when the lane can be used safely.", "Three kinds of vessels may always use the inshore zone: vessels under 20 metres, sailing vessels and vessels engaged in fishing.", "Any other vessel may use it in two cases: when going to or from a place inside the zone, such as a port, a platform or a pilot station; or to avoid immediate danger.", "This keeps large through traffic in the lanes and away from the coast, where small craft, fishing and local traffic are concentrated."],
+    analogy: ["Heavy trucks passing through a town must use the bypass. Local delivery trucks may drive into town to reach an address there.", "Ships passing along the coast use the TSS lane. A ship going to a port inside the inshore zone may enter it.", "The comparison is about through traffic and local traffic."],
+    app: ["Your 180-metre ship is bound for a port further along the coast, beyond the end of the scheme. The master suggests using the inshore zone to save 10 miles.", "What should the officer observe? The ship can safely use the appropriate lane, and the destination is not inside the inshore zone.", "Which rule applies? Rule 10(d)(i).", "What should the officer do? Plan the passage through the lane.", "Second case: the ship is bound for a port located inside the inshore zone. Rule 10(d)(ii) allows her to use the zone to reach it."],
+    know: ["A vessel shall not use an inshore traffic zone when she can safely use the appropriate lane in the adjacent scheme.", "Vessels of less than 20 metres, sailing vessels and vessels engaged in fishing may use it.", "Any vessel may use it when en route to or from a port, offshore installation or structure, pilot station or other place within the zone, or to avoid immediate danger."],
+    why: ["Inshore zones are where small craft and fishing are concentrated. Large through traffic there increases risk for everyone.", "Coastal States monitor these zones and may take action against vessels misusing them."],
+    how: ["Check passage plans against the inshore zone boundaries on the chart.", "Use the zone only if one of the permitted cases applies, and record the reason.", "Expect small craft and fishing vessels when you are inside the zone, and keep speed safe."],
+    test: [{ t: "k", q: "Which vessels may use an inshore traffic zone under Rule 10(d)(i)?", o: [
+        ["Vessels of less than 20 metres in length, sailing vessels and vessels engaged in fishing.", "These three categories are named in Rule 10(d)(i)."],
+        ["Any vessel that wants to save time.", "Saving time is not a permitted reason."],
+        ["Only vessels constrained by their draught.", "They are not named. Deep-draught vessels normally need the lane."]] },
+      { t: "u", q: "A 150-metre power-driven vessel is bound for a pilot station located inside the inshore traffic zone. May she enter the zone?", o: [
+        ["Yes. Rule 10(d)(ii) allows a vessel en route to or from a pilot station within the zone.", "This is one of the permitted cases."],
+        ["No. Only vessels under 20 metres may enter.", "Rule 10(d)(ii) allows other vessels in the listed cases."],
+        ["Only after the TSS has ended.", "The permission in (d)(ii) applies wherever the destination is inside the zone."]] }],
+    rem: "Through traffic uses the lane. The inshore zone is for small craft, sailing and fishing vessels, and for vessels going to a place inside it or avoiding immediate danger.",
+    media: "Chart extract showing TSS, inshore traffic zone and a port inside it; correct and incorrect tracks.",
+    kup: ["State who may use an inshore traffic zone and when.", "Explain the purpose of the restriction.", "Plan a coastal passage in compliance with Rule 10(d) (assessed in passage-planning exercise)."] });
+
+  R({ id: "10e", mark: "(e)",
+    text: "A vessel other than a crossing vessel or a vessel joining or leaving a lane shall not normally enter a separation zone or cross a separation line except:",
+    subs: ["(i) in cases of emergency to avoid immediate danger;", "(ii) to engage in fishing within a separation zone."],
+    words: [["A vessel other than a crossing vessel or a vessel joining or leaving a lane", "Any vessel that is not crossing the scheme, and is not joining or leaving a lane"], ["Shall not normally", "Must not, as a general rule"], ["Enter a separation zone or cross a separation line", "Go into the dividing area or over the dividing line"], ["In cases of emergency to avoid immediate danger", "When it is needed at once to escape a danger"], ["To engage in fishing within a separation zone", "To fish inside the separation zone"]],
+    simple: ["The separation zone or line divides the lanes. Vessels must normally stay out of the zone and not cross the line.", "Vessels crossing the scheme, or joining or leaving a lane, obviously have to pass through. They are not affected by this paragraph.", "Other vessels may enter the zone or cross the line in only two cases: an emergency to avoid immediate danger, or to fish inside the separation zone.", "So you may meet fishing vessels inside a separation zone. They are allowed to be there. Rule 10(i) still says they must not impede vessels following a lane."],
+    analogy: ["Drivers do not drive on the central reservation of a highway, except in an emergency.", "Vessels do not enter the separation zone, except in an emergency or when fishing there.", "On a road the central strip is physical. At sea it is only marked on the chart."],
+    app: ["You are following a lane. A large vessel ahead in the opposing lane is drifting towards you after a steering failure.", "What should the officer observe? The other vessel’s movement and any NUC signals, and the space available.", "Which rule applies? Rule 10(e)(i) allows you to enter the separation zone in an emergency to avoid immediate danger.", "What should the officer do? If entering the zone is the best way to avoid immediate danger, do so, warn others by VHF if possible, and return to the lane when the danger has passed.", "Why? The rule is written to keep zones clear in normal conditions, not to trap a vessel in danger."],
+    know: ["Vessels other than crossing, joining or leaving vessels shall not normally enter a separation zone or cross a separation line.", "Exceptions: emergency to avoid immediate danger; fishing within a separation zone."],
+    why: ["The zone keeps opposite streams of traffic apart. Vessels idling in it would remove that buffer.", "Knowing that fishing is allowed there prevents surprise when you meet fishing vessels in the zone."],
+    how: ["Keep the track inside the lane, clear of the zone.", "Watch for fishing vessels in the zone and expect them to cross the separation line at times.", "If you must enter the zone in an emergency, warn others and record it in the log."],
+    test: [{ t: "k", q: "In which cases may a vessel that is not crossing, joining or leaving a lane enter a separation zone?", o: [
+        ["In cases of emergency to avoid immediate danger, or to engage in fishing within the zone.", "These are the two exceptions in Rule 10(e)."],
+        ["To wait for a pilot.", "Waiting for a pilot is not an exception."],
+        ["To overtake a slower vessel in the lane.", "Overtaking does not allow entry into the separation zone."]] }],
+    rem: "Stay out of the separation zone, except in an emergency or when fishing there.",
+    media: "ECDIS view of a separation zone with fishing vessels inside it; top-view animation of an emergency entry.",
+    kup: ["State the restriction and its two exceptions.", "Explain the purpose of the separation zone.", "Respond correctly to an emergency in a TSS (assessed in the bridge simulator)."] });
+
+  R({ id: "10f", mark: "(f)",
+    text: "A vessel navigating in areas near the terminations of traffic separation schemes shall do so with particular caution.",
+    words: [["Areas near the terminations", "Waters close to where the scheme begins or ends"], ["With particular caution", "With extra care"]],
+    simple: ["Where a TSS begins or ends, traffic comes together. Vessels join, leave, turn, cross and change speed there.", "So any vessel near the ends of a scheme must navigate with particular caution.", "In practice this means a sharper look-out, a careful choice of speed and early assessment of every vessel nearby."],
+    analogy: ["Where a highway ends and joins city streets, cars merge, change lanes and turn. Drivers take extra care there.", "Where a TSS ends, ships fan out towards different destinations and others arrive to join. Officers take extra care there.", "The comparison is about points where traffic patterns change."],
+    app: ["Your ship leaves a TSS at its termination and will alter course 40° towards her next waypoint. Several vessels are approaching to enter the scheme, and others leaving it are fanning out.", "What should the officer observe? Every vessel nearby, their likely next courses and any crossing tracks.", "Which rule applies? Rule 10(f).", "What should the officer do? Plan the course alteration after leaving the lane in a clear area, keep a full radar and visual picture, reduce speed if the traffic is heavy, and call the master if needed.", "Why? Vessels near terminations change course often. Assumptions about their movements are unreliable there."],
+    know: ["A vessel navigating in areas near the terminations of traffic separation schemes shall do so with particular caution."],
+    why: ["Scheme ends are where lane discipline stops and many tracks cross.", "Casualties are frequent there."],
+    how: ["Mark the terminations on the passage plan as areas of special attention.", "Consider extra look-outs and calling the master before reaching them.", "Avoid large alterations of course right at the termination when traffic is heavy."],
+    test: [{ t: "k", q: "What does Rule 10(f) require near the terminations of a TSS?", o: [
+        ["Navigation with particular caution.", "This is the wording of Rule 10(f)."],
+        ["Increase of speed to clear the area quickly.", "The Rule requires particular caution, not more speed."],
+        ["Anchoring until traffic clears.", "Rule 10(g) asks vessels to avoid anchoring near terminations."]] }],
+    rem: "At the ends of a TSS, traffic changes direction. Take extra care.",
+    media: "Radar/ARPA view of traffic fanning out at a TSS termination; top-view animation.",
+    kup: ["State the requirement for scheme terminations.", "Explain why terminations are high-risk.", "Navigate safely through a termination area (assessed in the radar simulator)."] });
+
+  R({ id: "10g", mark: "(g)",
+    text: "A vessel shall so far as practicable avoid anchoring in a traffic separation scheme or in areas near its terminations.",
+    words: [["So far as practicable", "As much as can reasonably be done"], ["Avoid anchoring", "Not anchor"], ["In a traffic separation scheme", "In the lanes, the separation zones or the scheme area"], ["Areas near its terminations", "Waters close to the ends of the scheme"]],
+    simple: ["Do not anchor in a TSS, or near its ends, if you can avoid it.", "An anchored ship there is a fixed obstruction in the path of moving traffic.", "The words “so far as practicable” allow for emergencies, such as a breakdown where anchoring is the only safe action."],
+    analogy: ["You do not stop your car on a highway, or on the ramps at its ends.", "A ship does not anchor in a TSS or close to its terminations, except in an emergency.", "The comparison is about not stopping in moving traffic."],
+    app: ["Your ship suffers a main engine failure in a TSS lane, in moderate depth, with the stream setting her towards the separation zone.", "What should the officer observe? Depth, drift rate, traffic and distance to dangers.", "Which rule applies? Rule 10(g): avoid anchoring there so far as practicable. Rules 3(f), 27(a) and 2(b) are also relevant.", "What should the officer do? Show NUC signals and warn traffic. Anchor if that is the safest option, show the anchor signals, inform the coastal State or VTS, and clear the scheme as soon as possible.", "Why? In an emergency the safety of the ship and of others decides. Without an emergency, anchoring in a scheme is avoided."],
+    know: ["A vessel shall so far as practicable avoid anchoring in a TSS or in areas near its terminations."],
+    why: ["Anchored ships in traffic lanes are struck by passing ships, especially at night and in poor visibility."],
+    how: ["Choose waiting and anchoring positions well away from schemes and their ends.", "If forced to anchor in a scheme, give warning by all available means and leave as soon as possible."],
+    test: [{ t: "k", q: "According to Rule 10(g), where should a vessel avoid anchoring, so far as practicable?", o: [
+        ["In a traffic separation scheme or in areas near its terminations.", "This is the wording of Rule 10(g)."],
+        ["Only in the separation zone.", "The Rule covers the whole scheme and the areas near its terminations."],
+        ["Within 12 miles of any coast.", "The Rule has no such distance."]] }],
+    rem: "Do not anchor in a TSS or near its ends, unless an emergency leaves no safer choice.",
+    media: "Chart extract with anchorages placed clear of a TSS and its terminations.",
+    kup: ["State the restriction on anchoring.", "Explain the danger of anchoring in a scheme.", "Select a waiting position clear of a TSS (assessed in passage-planning exercise)."] });
+
+  R({ id: "10h", mark: "(h)",
+    text: "A vessel not using a traffic separation scheme shall avoid it by as wide a margin as is practicable.",
+    words: [["Not using a traffic separation scheme", "Not travelling along its lanes"], ["Avoid it by as wide a margin as is practicable", "Keep as far away from it as you reasonably can"]],
+    simple: ["If your vessel is not using the scheme, keep well away from it.", "Do not sail just outside the edge of the lane. Keep a wide margin, as wide as is practicable.", "This does not apply to a vessel that is crossing the scheme. She is covered by Rule 10(c)."],
+    analogy: ["If you are not using the highway, you do not drive on its hard shoulder.", "If you are not using the TSS, you do not sail along its edge.", "The comparison is about keeping clear of a traffic route you are not using."],
+    app: ["Your passage plan runs parallel to a TSS, 0.5 mile outside the lane boundary, going the opposite way to the traffic in that lane.", "What should the officer observe? Vessels in the lane will be meeting you nearly head-on, with only a small margin.", "Which rule applies? Rule 10(h).", "What should the officer do? Move the track further away from the scheme, as far as practicable, or use the correct lane instead.", "Why? A vessel close to the edge of a lane looks like a wrong-way vessel to the traffic in it."],
+    know: ["A vessel not using a TSS shall avoid it by as wide a margin as is practicable.", "No distance is prescribed."],
+    why: ["It keeps non-scheme traffic from being mistaken for, or meeting, lane traffic at close range."],
+    how: ["In passage planning, keep tracks that do not use the scheme well clear of its boundaries.", "Monitor the margin on ECDIS."],
+    test: [{ t: "k", q: "What must a vessel not using a TSS do under Rule 10(h)?", o: [
+        ["Avoid it by as wide a margin as is practicable.", "This is the wording of Rule 10(h)."],
+        ["Keep exactly 1 mile from it.", "No distance is prescribed."],
+        ["Report to the nearest coast station every hour.", "Reporting is a matter for local rules, not Rule 10(h)."]] }],
+    rem: "Not using the TSS? Stay well away from it.",
+    media: "ECDIS view of a track hugging a lane boundary vs. a track with a wide margin.",
+    kup: ["State the duty of a vessel not using a TSS.", "Explain why a wide margin is needed.", "Plan a track clear of a TSS (assessed in the ECDIS simulator)."] });
+
+  R({ id: "10i", mark: "(i)",
+    text: "A vessel engaged in fishing shall not impede the passage of any vessel following a traffic lane.",
+    words: [["A vessel engaged in fishing", "A vessel fishing with gear that restricts her manoeuvrability (Rule 3(d))"], ["Shall not impede the passage", "Must not get in the way of"], ["Any vessel following a traffic lane", "Every vessel travelling along a lane, whatever her size"]],
+    simple: ["A vessel that is fishing must not get in the way of any vessel following a traffic lane.", "This is one of the cases where Rule 18 is changed. Outside a TSS, a power-driven vessel keeps out of the way of a vessel engaged in fishing. Inside a lane, the fishing vessel must not impede the lane traffic.", "“Not impede” means acting early (Rule 8(f)). If risk of collision still develops, both vessels must apply the steering rules."],
+    analogy: ["A road maintenance vehicle working beside a highway must not block the traffic lanes.", "A fishing vessel working in or near a TSS must not block vessels following the lanes.", "The comparison is about not blocking a through route."],
+    app: ["You are following a lane at night. Ahead in the lane is a vessel showing green over white all-round lights: a trawler.", "What should the officer observe? Her movement, whether she is clearing the lane and her gear direction.", "Which rule applies? Rule 10(i): she shall not impede your passage. Rule 8(f)(iii): you remain bound by the steering rules if risk of collision develops.", "What should the officer do? Monitor early, use the light signal or sound signals if in doubt, and take action in good time if she does not clear.", "Why? You cannot assume that she knows this Rule or will act in time."],
+    know: ["A vessel engaged in fishing shall not impede the passage of any vessel following a traffic lane."],
+    why: ["Fishing grounds and shipping lanes often overlap. Both sides must know their duties."],
+    how: ["Expect fishing vessels in and near schemes. Give them room where you can, but do not rely on them to clear.", "Use the steering rules if risk of collision develops."],
+    test: [{ t: "k", q: "Under Rule 10(i), a vessel engaged in fishing shall not impede:", o: [
+        ["The passage of any vessel following a traffic lane.", "This is the wording of Rule 10(i)."],
+        ["Only sailing vessels in the lane.", "The Rule protects any vessel following a lane."],
+        ["Vessels in the inshore traffic zone.", "The Rule concerns vessels following a traffic lane."]] }],
+    rem: "In a TSS, a fishing vessel must not get in the way of vessels following the lane.",
+    media: "Night radar and visual view of a trawler in a TSS lane; top-view animation.",
+    kup: ["State the duty of a fishing vessel in a TSS.", "Explain how Rule 10(i) modifies Rule 18.", "Handle a fishing vessel in a traffic lane (assessed in the bridge simulator)."] });
+
+  R({ id: "10j", mark: "(j)",
+    text: "A vessel of less than 20 metres in length or a sailing vessel shall not impede the safe passage of a power-driven vessel following a traffic lane.",
+    words: [["A vessel of less than 20 metres in length", "A small vessel, under 20 metres length overall"], ["A sailing vessel", "A vessel under sail, engine not in use"], ["Shall not impede the safe passage", "Must not get in the way of"], ["A power-driven vessel following a traffic lane", "A vessel under engine power travelling along a lane"]],
+    simple: ["Small vessels under 20 metres and sailing vessels of any size must not get in the way of a power-driven vessel following a traffic lane.", "Notice the difference from paragraph (i): here the protected vessel is a power-driven vessel following a lane.", "Outside the TSS, a power-driven vessel would normally keep out of the way of a sailing vessel under Rule 18. In the lane this is changed.", "Again, if risk of collision develops, both vessels must apply the steering rules (Rule 8(f))."],
+    analogy: ["Cyclists keep out of the path of trucks on a main road, because the trucks cannot easily stop or swerve.", "Yachts keep out of the path of ships following a TSS lane.", "The comparison explains the reason. The legal duties are those stated in Rules 10(j) and 8(f)."],
+    app: ["You are on a power-driven ship following a lane by day. A sailing yacht is crossing the lane ahead and will pass close across your bow.", "What should the officer observe? Her bearing, her course and whether she is clearing early.", "Which rule applies? Rule 10(j): she shall not impede your safe passage. Rule 8(f)(iii): if risk of collision develops, you remain bound by the Rules.", "What should the officer do? Watch early, sound five short blasts if in doubt and be ready to alter or reduce speed.", "Why? Many small-craft sailors do not know Rule 10(j)."],
+    know: ["Vessels of less than 20 metres and sailing vessels shall not impede the safe passage of a power-driven vessel following a traffic lane."],
+    why: ["It changes the normal power-sail relationship in a TSS lane. Both sides must know it."],
+    how: ["On a ship: watch small and sailing craft early, signal doubt early, and act if needed.", "On a small or sailing vessel: cross lanes at right angles, quickly and well clear of approaching ships."],
+    test: [{ t: "k", q: "Under Rule 10(j), whose safe passage must a sailing vessel not impede?", o: [
+        ["A power-driven vessel following a traffic lane.", "This is the wording of Rule 10(j)."],
+        ["Any vessel anywhere in the scheme.", "Rule 10(j) protects a power-driven vessel following a lane."],
+        ["Only vessels constrained by their draught.", "The Rule is not limited to them."]] },
+      { t: "u", q: "Outside a TSS, a power-driven vessel keeps out of the way of a sailing vessel. Why is it different in a TSS lane?", o: [
+        ["Because Rule 10(j) requires the sailing vessel not to impede a power-driven vessel following the lane, and Rule 18 applies except where Rule 10 otherwise requires.", "Rule 18 begins “Except where Rules 9, 10 and 13 otherwise require”."],
+        ["Because Rule 18 does not apply at sea.", "Rule 18 applies, subject to Rules 9, 10 and 13."],
+        ["Because power-driven vessels always have priority.", "There is no general priority."]] }],
+    rem: "In a TSS lane, small craft under 20 metres and sailing vessels must not get in the way of power-driven vessels following the lane.",
+    media: "Bridge view of a yacht crossing a lane ahead; top-view animation.",
+    kup: ["State the duty in Rule 10(j).", "Explain how it modifies Rule 18.", "Handle small or sailing craft in a lane (assessed in the bridge simulator)."] });
+
+  R({ id: "10k", mark: "(k)",
+    text: "A vessel restricted in her ability to manoeuvre when engaged in an operation for the maintenance of safety of navigation in a traffic separation scheme is exempted from complying with this Rule to the extent necessary to carry out the operation.",
+    words: [["A vessel restricted in her ability to manoeuvre", "A vessel whose work limits her manoeuvring (Rule 3(g))"], ["An operation for the maintenance of safety of navigation", "Work that keeps navigation safe, for example servicing buoys or surveying"], ["Exempted from complying with this Rule", "Does not have to follow Rule 10"], ["To the extent necessary to carry out the operation", "Only as far as the work requires"]],
+    simple: ["Some vessels work inside a TSS to keep it safe. For example, a buoy tender replacing a lane buoy, or a survey vessel checking depths.", "Such a vessel may need to stop in a lane, go against the traffic or work in the separation zone.", "If she is restricted in her ability to manoeuvre because of that work, she is exempt from Rule 10, but only as far as is necessary for the work.", "She is not exempt from the other Rules. She shows RAM signals, and other vessels keep out of her way under Rule 18."],
+    analogy: ["Road-repair crews may stop in a highway lane to fix it. They put out signs and lights, and only block what they need.", "A buoy tender may stop in a TSS lane to service a buoy. She shows RAM signals and is exempt from Rule 10 only for what the job requires.", "The comparison is about a limited exemption for necessary work."],
+    app: ["In a lane you see, ahead, a vessel stopped next to a buoy, showing ball, diamond, ball.", "What should the officer observe? Her RAM signals and that she is working on a navigation mark.", "Which rule applies? Rule 10(k): she is exempt from Rule 10 to the extent necessary. Rule 18: as a power-driven vessel you keep out of her way.", "What should the officer do? Alter course early and pass at a safe distance and speed.", "Why? She is there for everyone’s safety and cannot move."],
+    know: ["A RAM vessel engaged in an operation for the maintenance of safety of navigation in a TSS is exempted from Rule 10 to the extent necessary to carry out the operation.", "The exemption is from Rule 10 only."],
+    why: ["Without this exemption, servicing aids in a TSS would itself breach the Rule."],
+    how: ["Expect such work vessels; they are often announced by navigational warnings.", "Keep clear of them and pass at reduced speed to limit wash."],
+    test: [{ t: "k", q: "From what is a RAM vessel servicing a buoy in a TSS exempted under Rule 10(k)?", o: [
+        ["From complying with Rule 10, to the extent necessary to carry out the operation.", "This is the wording of Rule 10(k)."],
+        ["From all the COLREGs.", "Only Rule 10 is mentioned, and only to the extent necessary."],
+        ["From showing any lights.", "She must still show the lights and shapes required, including RAM signals."]] }],
+    rem: "A vessel keeping the TSS safe may break Rule 10 as far as her work needs. Everyone else keeps clear of her.",
+    media: "Realistic image of a buoy tender working in a lane with RAM shapes; binocular zoom of signals.",
+    kup: ["State the exemption in Rule 10(k).", "Explain its limits.", "Recognise and keep clear of a working RAM vessel in a TSS (assessed in the lights simulator)."] });
+
+  R({ id: "10l", mark: "(l)",
+    text: "A vessel restricted in her ability to manoeuvre when engaged in an operation for the laying, servicing or picking up of a submarine cable, within a traffic separation scheme, is exempted from complying with this Rule to the extent necessary to carry out the operation.",
+    words: [["Laying, servicing or picking up of a submarine cable", "Putting down, repairing or lifting a cable on the sea bed"], ["Within a traffic separation scheme", "Inside the scheme"], ["Exempted ... to the extent necessary", "Freed from Rule 10, but only as far as the work requires"]],
+    simple: ["This paragraph gives the same limited exemption as paragraph (k), but for cable ships.", "A cable ship laying, repairing or lifting a submarine cable inside a TSS often has to follow the cable route, which may cross lanes or run against the traffic.", "If she is restricted in her ability to manoeuvre by this work, she is exempt from Rule 10, as far as the work requires.", "All the other Rules still apply. Other vessels keep out of her way under Rule 18."],
+    analogy: ["A utility crew laying a cable under a road follows the cable route and closes only the part of the road it needs.", "A cable ship in a TSS follows the cable route and is exempt from Rule 10 only for what the work needs.", "The comparison is about a limited exemption for necessary work."],
+    app: ["A navigational warning reports cable repair work in a TSS lane ahead. At night you see a vessel showing red, white, red all-round lights, crossing the lane slowly.", "What should the officer observe? Her RAM lights and her slow movement across the lane.", "Which rule applies? Rule 10(l) explains why she is crossing the lane in this way. Rule 18 requires you to keep out of her way.", "What should the officer do? Plan early to pass well clear, reduce speed if needed and keep monitoring.", "Why? A cable ship cannot leave the cable route without risk to the cable and her gear."],
+    know: ["A RAM vessel laying, servicing or picking up a submarine cable within a TSS is exempted from Rule 10 to the extent necessary."],
+    why: ["Cable routes often cross shipping lanes, so this work happens inside schemes."],
+    how: ["Read navigational warnings for cable operations on the route.", "Recognise RAM signals and keep well clear."],
+    test: [{ t: "k", q: "Rule 10(l) gives an exemption to a RAM vessel engaged in which operation?", o: [
+        ["Laying, servicing or picking up a submarine cable within a TSS.", "This is the operation named in Rule 10(l)."],
+        ["Fishing within a separation zone.", "Fishing in the separation zone is dealt with in Rule 10(e)(ii)."],
+        ["Embarking a pilot.", "Pilot boarding is not covered by Rule 10(l)."]] }],
+    rem: "A cable ship working in a TSS may break Rule 10 as far as her work needs. Keep clear of her.",
+    media: "Night view of a cable ship with RAM lights in a lane; chart overlay of a cable route crossing a TSS.",
+    kup: ["State the exemption in Rule 10(l).", "Explain why cable work needs it.", "Recognise and keep clear of a cable ship in a TSS (assessed in the lights simulator)."] });
+})();

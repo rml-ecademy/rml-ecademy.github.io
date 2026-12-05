@@ -16,9 +16,16 @@ Legend: C = educational content complete · T = original text entered · V = ori
 | B I | 7 Risk of collision | (a) (b) (c) (d) | done | done | **pending** | done | pending | pending | pending |
 | B I | 8 Action to avoid collision | (a) to (f) | done | done | **pending** | done | pending | pending | pending |
 | B I | 9 Narrow channels | (a) to (g) | done | done | **pending** | done | pending | pending | pending |
-| B I | 10 Traffic separation schemes | | pending | | | | | | |
-| B II | 11 to 18 | | pending | | | | | | |
-| B III | 19 | | pending | | | | | | |
+| B I | 10 Traffic separation schemes | (a) to (l) | done | done | **pending** | done | pending | pending | pending |
+| B II | 11 Application | whole rule | done | done | **pending** | done | pending | pending | pending |
+| B II | 12 Sailing vessels | (a), (b) | done | done | **pending** | done | pending | pending | pending |
+| B II | 13 Overtaking | (a) to (d) | done | done | **pending** | done | pending | pending | pending |
+| B II | 14 Head-on situation | (a) to (c) | done | done | **pending** | done | pending | pending | pending |
+| B II | 15 Crossing situation | whole rule | done | done | **pending** | done | pending | pending | pending |
+| B II | 16 Action by give-way vessel | whole rule | done | done | **pending** | done | pending | pending | pending |
+| B II | 17 Action by stand-on vessel | (a) to (d) | done | done | **pending** | done | pending | pending | pending |
+| B II | 18 Responsibilities between vessels | (a) to (f) | done | done | **pending** | done | pending | pending | pending |
+| B III | 19 Restricted visibility | (a) to (e) | done | done | **pending** | done | pending | pending | pending |
 | C | 20 to 31 | | pending | | | | | | |
 | D | 32 to 37 | | pending | | | | | | |
 | E | 38 | | pending | | | | | | |

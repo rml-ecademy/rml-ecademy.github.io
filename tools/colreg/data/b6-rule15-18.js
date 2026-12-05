@@ -1,0 +1,231 @@
+/* PART B · Section II · Rules 15 to 18 */
+(function () {
+  var R = function (rule, o) { o.rule = rule; o.verified = false; o.short = o.short || ("Paragraph " + o.mark); COLREG.push(o); };
+
+  R(15, { id: "15", mark: "", short: "The whole Rule",
+    text: "When two power-driven vessels are crossing so as to involve risk of collision, the vessel which has the other on her own starboard side shall keep out of the way and shall, if the circumstances of the case admit, avoid crossing ahead of the other vessel.",
+    words: [["Two power-driven vessels", "Two vessels driven by engines"], ["Crossing", "Their courses cross, and it is not head-on or overtaking"], ["So as to involve risk of collision", "In a way that may lead to collision"], ["Has the other on her own starboard side", "Sees the other vessel on her right-hand side"], ["Shall keep out of the way", "Must keep clear. She is the give-way vessel"], ["If the circumstances of the case admit", "If the situation allows"], ["Avoid crossing ahead of the other vessel", "Pass behind her, not in front of her"]],
+    simple: ["This is the crossing situation between two power-driven vessels, with risk of collision.", "The vessel that has the other on her own starboard side keeps out of the way. She is the give-way vessel. The other is the stand-on vessel (Rule 17).", "The give-way vessel should not cross ahead of the other, if the situation allows. Usually she alters to starboard and passes astern, or reduces speed.", "At night, the give-way vessel sees the other’s red sidelight: red means “keep clear”. The stand-on vessel sees the other’s green sidelight."],
+    analogy: ["At a junction with no signs, many countries give priority to the vehicle on your right. You wait for it.", "At sea, if a power-driven vessel is crossing from your starboard side with risk of collision, you keep out of her way, and pass behind her.", "Road priority rules differ between countries. The sea rule is the same everywhere."],
+    app: ["A power-driven vessel is on your starboard bow at 6 miles. Her bearing is steady and the range is closing. At night you see her red sidelight and her masthead lights open.", "What should the officer observe? Steady bearing, closing range: risk of collision (Rule 7). Red sidelight: you see her port side, so she is crossing from your starboard.", "Which rule applies? Rule 15: you have her on your starboard side and must keep out of the way, avoiding crossing ahead of her.", "What should the officer do? Take early and substantial action (Rule 16): typically a bold alteration to starboard to pass astern of her, with one short blast, or a large reduction of speed.", "Why? She expects to keep her course and speed. Crossing her bow is dangerous if she later acts to avoid you."],
+    know: ["Two power-driven vessels crossing with risk of collision: the vessel with the other on her own starboard side keeps out of the way.", "If the circumstances admit, she avoids crossing ahead of the other.", "The other vessel is the stand-on vessel under Rule 17."],
+    why: ["Crossing situations are the most common encounters at sea.", "Crossing ahead is risky: if the stand-on vessel takes action late under Rule 17, the two may turn into each other."],
+    how: ["Identify crossing situations early by bearings and radar.", "If she is on your starboard side, act early and substantially to pass astern of her.", "Alter to starboard where sea-room allows. Avoid an alteration to port for a vessel crossing from starboard.", "Check the effect until she is past and clear."],
+    test: [{ t: "k", q: "In a crossing situation between two power-driven vessels, which vessel keeps out of the way?", o: [
+        ["The vessel which has the other on her own starboard side.", "Rule 15."],
+        ["The vessel which has the other on her own port side.", "That vessel is the stand-on vessel."],
+        ["The smaller vessel.", "Size does not decide the crossing rule."]] },
+      { t: "u", q: "As the give-way vessel in a crossing situation, why should you avoid crossing ahead of the other vessel?", o: [
+        ["Because if the stand-on vessel later has to act, a vessel crossing her bow may be in the way of her action. Passing astern is safer.", "Rule 15 requires avoiding crossing ahead, if the circumstances admit."],
+        ["Because crossing ahead is forbidden in all cases.", "The Rule says “if the circumstances of the case admit”."],
+        ["Because it uses more fuel.", "Fuel is not the reason."]] }],
+    rem: "Power-driven vessel on your starboard side with risk of collision: you keep clear, and pass behind her.",
+    media: "Night view of a crossing vessel showing red sidelight from the give-way bridge; top-view animation of giving way by passing astern. Sound of one short blast.",
+    kup: ["State the crossing rule.", "Explain why the give-way vessel should avoid crossing ahead.", "Give way correctly in a crossing situation (assessed in the bridge and radar simulators)."] });
+
+  R(16, { id: "16", mark: "", short: "The whole Rule",
+    text: "Every vessel which is directed to keep out of the way of another vessel shall, so far as possible, take early and substantial action to keep well clear.",
+    words: [["Every vessel which is directed to keep out of the way", "Every give-way vessel under the Rules"], ["So far as possible", "As much as she can"], ["Early", "In good time"], ["Substantial", "Large and clear"], ["Keep well clear", "Stay far enough away to be safe"]],
+    simple: ["When a Rule says your vessel must keep out of the way, you are the give-way vessel.", "Rule 16 tells you how to do it: early, substantial action, so that you keep well clear.", "Early means while there is plenty of distance. Substantial means a large alteration of course or speed, clear to the other vessel. Well clear means a safe passing distance, not a near miss.", "It applies to every give-way vessel: under Rules 12, 13, 15 and 18, and in any other case where the Rules direct a vessel to keep out of the way."],
+    analogy: ["When you have to give way at a roundabout, you slow down early and clearly, so the other driver can see you are stopping.", "When a ship has to give way, she acts early and boldly so the stand-on vessel can see it at once.", "The comparison is about making a clear decision in good time."],
+    app: ["You are the give-way vessel in a crossing situation. The other vessel is at 5 miles on your starboard bow. You alter 10° to starboard and the CPA improves only from 0.2 to 0.6 mile.", "What should the officer observe? The CPA after your action and whether the other vessel can see your action.", "Which rule applies? Rule 16: early and substantial action to keep well clear. Rule 8(b): large enough to be readily apparent.", "What should the officer do? Make a further, larger alteration now, enough to achieve a safe passing distance and to show a clear change of aspect.", "Why? A small action leaves the stand-on vessel uncertain and may lead her to act herself under Rule 17."],
+    know: ["Every give-way vessel shall, so far as possible, take early and substantial action to keep well clear.", "No figures are given for “early”, “substantial” or “well clear”."],
+    why: ["The stand-on vessel is required to keep her course and speed (Rule 17). She needs to see quickly that you are acting.", "Late and small actions are among the most common factors in collisions."],
+    how: ["Act as soon as you are sure you are the give-way vessel.", "Make one large alteration or a large speed reduction.", "Aim for a passing distance that meets the master’s standing orders.", "Monitor until finally past and clear."],
+    test: [{ t: "k", q: "Under Rule 16, what action must a give-way vessel take, so far as possible?", o: [
+        ["Early and substantial action to keep well clear.", "Rule 16."],
+        ["Small alterations to keep near the planned track.", "The Rule requires substantial action."],
+        ["Action only when the other vessel is within 1 mile.", "The Rule requires early action and gives no distance."]] }],
+    rem: "If you must give way: act early, act big, and keep well clear.",
+    media: "Top-view and radar animation comparing a 10° alteration with a bold alteration; view from the stand-on bridge.",
+    kup: ["State the duty of the give-way vessel.", "Explain why early and substantial action is needed.", "Take effective give-way action (assessed in the bridge and radar simulators)."] });
+
+  R(17, { id: "17a", mark: "(a)",
+    text: "",
+    subs: ["(i) Where one of two vessels is to keep out of the way the other shall keep her course and speed.", "(ii) The latter vessel may however take action to avoid collision by her manoeuvre alone, as soon as it becomes apparent to her that the vessel required to keep out of the way is not taking appropriate action in compliance with these Rules."],
+    words: [["Where one of two vessels is to keep out of the way", "When there is a give-way vessel"], ["The other shall keep her course and speed", "The other vessel, the stand-on vessel, must not change her course or speed"], ["The latter vessel", "The stand-on vessel"], ["May however take action", "Is allowed to act"], ["By her manoeuvre alone", "By her own action"], ["As soon as it becomes apparent to her", "As soon as she can see"], ["Not taking appropriate action in compliance with these Rules", "Not doing what the Rules require"]],
+    simple: ["When one vessel is the give-way vessel, the other is the stand-on vessel.", "(i) The stand-on vessel must keep her course and speed. This makes her movement predictable, so the give-way vessel can plan its action.", "(ii) But if it becomes apparent that the give-way vessel is not taking proper action, the stand-on vessel may act by her own manoeuvre to avoid collision.", "Note the word “may”. At this stage the stand-on vessel is allowed to act, not yet required to. Paragraph (b) describes the later point where she must act.", "Before acting under (ii), she should warn the other vessel with at least five short and rapid blasts (Rule 34(d))."],
+    analogy: ["When you have priority at a junction, you keep driving steadily so the other driver can judge you. If the other driver clearly is not stopping, you may brake before it is too late.", "The stand-on ship keeps her course and speed. If the give-way ship clearly is not acting, she may take action herself.", "At sea the stages are set out in the Rule: first keep course and speed, then may act, then must act."],
+    app: ["A power-driven vessel is crossing from your port side with risk of collision. You are the stand-on vessel. At 6 miles you keep course and speed. At 4 miles her bearing is still steady and she has not altered.", "What should the officer observe? Bearings, CPA and her aspect: any sign of action?", "Which rule applies? Rule 17(a)(i) until now; Rule 17(a)(ii) as it becomes apparent she is not acting.", "What should the officer do? Sound five short and rapid blasts, try to attract her attention, and if she still does not act, take action yourself. In this crossing situation, do not alter to port (Rule 17(c)).", "Why? Waiting too long leaves only the duty of paragraph (b), when collision cannot be avoided by her action alone."],
+    know: ["The stand-on vessel shall keep her course and speed.", "She may take action by her manoeuvre alone as soon as it becomes apparent that the give-way vessel is not taking appropriate action."],
+    why: ["Predictability helps the give-way vessel. Unnecessary early action by the stand-on vessel can cancel out the give-way vessel’s action.", "The permission in (ii) avoids being forced to wait until the last moment."],
+    how: ["As stand-on vessel: hold course and speed, and monitor closely.", "If the other is not acting: sound five short and rapid blasts, then, if needed, take action under (ii).", "Follow the master’s standing orders on calling him early in such cases."],
+    test: [{ t: "k", q: "What must the stand-on vessel do under Rule 17(a)(i)?", o: [
+        ["Keep her course and speed.", "Rule 17(a)(i)."],
+        ["Alter course to starboard immediately.", "She must keep her course and speed unless later paragraphs apply."],
+        ["Stop her engines.", "Stopping would be a change of speed."]] },
+      { t: "u", q: "When may the stand-on vessel take action under Rule 17(a)(ii)?", o: [
+        ["As soon as it becomes apparent that the give-way vessel is not taking appropriate action.", "This is the condition in Rule 17(a)(ii)."],
+        ["At any time she prefers.", "She must keep course and speed until that condition is met."],
+        ["Only after a collision becomes certain.", "That is close to the stage in paragraph (b). Paragraph (a)(ii) allows action earlier."]] }],
+    rem: "Stand-on: keep course and speed. If the give-way vessel is clearly not acting, warn her, and you may act.",
+    media: "Top-view and bridge-view animation of the stages: stand on, warning signal, permitted action. Sound of five short blasts.",
+    kup: ["State the duties and permission in Rule 17(a).", "Explain why the stand-on vessel keeps course and speed.", "Recognise when the give-way vessel is not acting and respond (assessed in the bridge simulator and by instructor)."] });
+
+  R(17, { id: "17b", mark: "(b)",
+    text: "When, from any cause, the vessel required to keep her course and speed finds herself so close that collision cannot be avoided by the action of the give-way vessel alone, she shall take such action as will best aid to avoid collision.",
+    words: [["From any cause", "For whatever reason"], ["Finds herself so close that collision cannot be avoided by the action of the give-way vessel alone", "Is so near that the give-way vessel can no longer avoid the collision by herself"], ["Shall take such action as will best aid to avoid collision", "Must do whatever helps most to avoid the collision"]],
+    simple: ["This is the last stage for the stand-on vessel.", "If the vessels get so close that the give-way vessel alone can no longer avoid the collision, the stand-on vessel must act.", "Here the word is “shall”. It is a duty, not a choice.", "She must take the action that best helps to avoid the collision. That may be a hard turn, stopping or going astern, depending on the situation."],
+    analogy: ["Even if you have priority, if another car is about to hit you, you must brake or swerve. Being in the right does not stop the crash.", "Even as the stand-on vessel, if collision can no longer be avoided by the other vessel alone, you must act.", "The comparison is about the duty to avoid harm even when the other side is at fault."],
+    app: ["You are the stand-on vessel. The give-way vessel did not respond to your five short blasts. She is now at 0.5 mile, still on a steady bearing.", "What should the officer observe? That the give-way vessel can no longer avoid collision by her own action.", "Which rule applies? Rule 17(b).", "What should the officer do? Take the action that best aids to avoid collision: for example hard-over helm and full astern, as judged from the geometry and your ship’s handling. Sound the appropriate signals.", "Why? A stand-on vessel that does nothing at this stage shares the blame for the collision."],
+    know: ["When collision cannot be avoided by the action of the give-way vessel alone, the stand-on vessel shall take such action as will best aid to avoid collision."],
+    why: ["It ends the idea that a stand-on vessel may hold on regardless. Courts regularly find stand-on vessels partly to blame for failing to act at this stage."],
+    how: ["Know your ship’s turning circle and stopping distances to judge when this point is reached.", "Act decisively at this stage."],
+    test: [{ t: "k", q: "Under Rule 17(b), when must the stand-on vessel act?", o: [
+        ["When she is so close that collision cannot be avoided by the action of the give-way vessel alone.", "Rule 17(b)."],
+        ["Never. The stand-on vessel always keeps course and speed.", "Rule 17(b) imposes a duty to act."],
+        ["Only if ordered by a VTS.", "The duty arises from the situation."]] }],
+    rem: "If she can no longer avoid you on her own, you must act. Being stand-on does not mean standing by.",
+    media: "Top-view animation of the final stage with the stand-on vessel taking emergency action.",
+    kup: ["State the duty in Rule 17(b).", "Explain why the stand-on vessel must act at this stage.", "Take emergency action as stand-on vessel (assessed in the bridge simulator)."] });
+
+  R(17, { id: "17c", mark: "(c)",
+    text: "A power-driven vessel which takes action in a crossing situation in accordance with subparagraph (a)(ii) of this Rule to avoid collision with another power-driven vessel shall, if the circumstances of the case admit, not alter course to port for a vessel on her own port side.",
+    words: [["Takes action in a crossing situation in accordance with subparagraph (a)(ii)", "Acts as the stand-on vessel, using the permission in 17(a)(ii)"], ["If the circumstances of the case admit", "If the situation allows"], ["Not alter course to port for a vessel on her own port side", "Not turn left for a vessel that is on her left"]],
+    simple: ["This paragraph applies to a power-driven stand-on vessel in a crossing situation that decides to act under 17(a)(ii).", "The give-way vessel is on her port side. If the stand-on vessel turns to port, she turns towards the give-way vessel.", "Worse, the give-way vessel will probably turn to starboard as the Rules expect. The two turns together could cause the collision.", "So, if the situation allows, the stand-on vessel must not turn to port. She may turn to starboard, reduce speed or stop."],
+    analogy: ["If a car from your left is not stopping at a junction, you do not swerve to the left, into its path. You brake or move away from it.", "A stand-on ship with the give-way ship on her port side does not turn to port towards her.", "The comparison is about not turning towards the danger."],
+    app: ["You are the stand-on vessel. The give-way vessel on your port side has not acted, and you decide to act under 17(a)(ii).", "What should the officer observe? Her position on your port side and which way she might still turn.", "Which rule applies? Rule 17(c): do not alter course to port for a vessel on your own port side, if circumstances admit.", "What should the officer do? Alter boldly to starboard, possibly turning right round, or reduce speed or stop, sounding the correct signals.", "Why? A late turn to starboard by her and a turn to port by you would bring the vessels together."],
+    know: ["A power-driven stand-on vessel acting under 17(a)(ii) in a crossing situation shall, if circumstances admit, not alter course to port for a vessel on her own port side."],
+    why: ["This exact combination of turns has caused many collisions."],
+    how: ["When acting as stand-on vessel against a vessel on your port side, alter to starboard or use the engine. Never to port, unless there is no alternative."],
+    test: [{ t: "k", q: "A power-driven stand-on vessel acting under Rule 17(a)(ii) in a crossing situation must, if circumstances admit, not:", o: [
+        ["Alter course to port for a vessel on her own port side.", "Rule 17(c)."],
+        ["Reduce speed.", "Reducing speed is permitted."],
+        ["Sound five short blasts.", "Sounding the doubt signal is correct practice."]] }],
+    rem: "As stand-on, never turn to port towards a give-way vessel on your port side.",
+    media: "Top-view animation: stand-on turns to port while give-way turns to starboard (collision), vs. stand-on turns to starboard (clear).",
+    kup: ["State the restriction in Rule 17(c).", "Explain why a turn to port is dangerous.", "Select the correct stand-on action (assessed in the bridge simulator)."] });
+
+  R(17, { id: "17d", mark: "(d)",
+    text: "This Rule does not relieve the give-way vessel of her obligation to keep out of the way.",
+    words: [["This Rule", "Rule 17"], ["Does not relieve", "Does not free"], ["The give-way vessel", "The vessel that must keep out of the way"], ["Her obligation to keep out of the way", "Her duty to keep clear"]],
+    simple: ["Even when the stand-on vessel takes action under Rule 17, the give-way vessel still has her duty to keep out of the way.", "The give-way vessel cannot say “the stand-on vessel acted, so it is now her problem”.", "Both vessels keep acting to avoid the collision."],
+    analogy: ["If the driver with priority brakes to avoid you, you still have to stop. Their braking does not hand over your responsibility.", "If the stand-on ship acts, the give-way ship still must keep clear.", "The comparison is about two duties continuing at once."],
+    app: ["You are the give-way vessel. You were late to act. The stand-on vessel has now sounded five short blasts and is turning to starboard.", "What should the officer observe? Her action, her new heading and the closing range.", "Which rule applies? Rule 17(d): your obligation to keep out of the way continues.", "What should the officer do? Take immediate, effective action yourself, consistent with hers: usually a large alteration to starboard and/or full astern. Do not turn to port.", "Why? Your duty did not end when she acted."],
+    know: ["Rule 17 does not relieve the give-way vessel of her obligation to keep out of the way."],
+    why: ["It closes a gap where each vessel might think the other has taken over responsibility."],
+    how: ["As give-way vessel, keep acting until finally past and clear, whatever the other vessel does."],
+    test: [{ t: "k", q: "The stand-on vessel takes action under Rule 17. Is the give-way vessel still required to keep out of the way?", o: [
+        ["Yes. Rule 17(d) says the Rule does not relieve her of that obligation.", "Rule 17(d)."],
+        ["No. The duty passes to the stand-on vessel once she acts.", "The duty does not pass."],
+        ["Only if the stand-on vessel sounds one prolonged blast.", "No signal changes the obligation."]] }],
+    rem: "If you are the give-way vessel, you keep giving way, whatever the stand-on vessel does.",
+    media: "Top-view animation of both vessels acting late but in harmony.",
+    kup: ["State the effect of Rule 17(d).", "Explain why both duties continue.", "Continue give-way action when the stand-on vessel acts (assessed in the bridge simulator)."] });
+
+  var R18LEAD = "Except where Rules 9, 10 and 13 otherwise require:";
+  R(18, { id: "18a", mark: "(a)", lead: R18LEAD,
+    text: "A power-driven vessel underway shall keep out of the way of:",
+    subs: ["(i) a vessel not under command;", "(ii) a vessel restricted in her ability to manoeuvre;", "(iii) a vessel engaged in fishing;", "(iv) a sailing vessel."],
+    words: [["Except where Rules 9, 10 and 13 otherwise require", "Unless the narrow-channel, TSS or overtaking rules say something different"], ["A power-driven vessel underway", "A vessel driven by an engine, not anchored, made fast or aground"], ["Shall keep out of the way of", "Must keep clear of"]],
+    simple: ["Rule 18 sets out who keeps out of whose way between different types of vessel. It is sometimes called the “pecking order”.", "A power-driven vessel underway keeps out of the way of four types: (i) not under command, (ii) restricted in ability to manoeuvre, (iii) engaged in fishing, (iv) sailing.", "The opening words matter. Rule 18 gives way to Rules 9, 10 and 13. For example, in a narrow channel a sailing vessel must not impede a ship confined to the channel (Rule 9(b)), and an overtaking vessel always keeps clear (Rule 13).", "The reason is ability to manoeuvre: a power-driven vessel can usually turn and change speed more easily than the others."],
+    analogy: ["On a road, the healthy car gives way to the broken-down truck, the road-repair crew and the horse-drawn cart, because they cannot easily move.", "At sea, the power-driven vessel gives way to NUC, RAM, fishing and sailing vessels, because they are less able to manoeuvre.", "The comparison explains the reasoning. The actual duties are as stated in Rule 18 and its exceptions."],
+    app: ["Your power-driven ship is in open sea. A sailing yacht is on your port bow on a steady bearing, closing.", "What should the officer observe? She is under sail (no cone, no masthead light at night), and risk of collision exists. You are not overtaking her, and you are not in a channel or TSS.", "Which rule applies? Rule 18(a)(iv).", "What should the officer do? Keep out of her way with early and substantial action (Rule 16).", "Why? Rule 15 does not apply because she is not a power-driven vessel."],
+    know: ["A power-driven vessel underway keeps out of the way of: NUC, RAM, vessels engaged in fishing, sailing vessels.", "Except where Rules 9, 10 and 13 otherwise require."],
+    why: ["Most encounters with non-power-driven vessels are decided by Rule 18.", "The exceptions are where officers most often go wrong."],
+    how: ["Identify the other vessel’s type from her lights or shapes.", "Check whether Rule 9, 10 or 13 applies first.", "If not, apply Rule 18 and act early under Rule 16."],
+    test: [{ t: "k", q: "Under Rule 18(a), a power-driven vessel underway shall keep out of the way of:", o: [
+        ["A vessel not under command, a vessel restricted in her ability to manoeuvre, a vessel engaged in fishing and a sailing vessel.", "Rule 18(a)(i) to (iv)."],
+        ["Only vessels not under command.", "The Rule lists four types."],
+        ["Every vessel smaller than herself.", "Size is not the test."]] },
+      { t: "u", q: "Your power-driven vessel is being overtaken by a sailing yacht. Does Rule 18(a) make you keep out of her way?", o: [
+        ["No. Rule 18 applies except where Rule 13 otherwise requires. The overtaking yacht keeps out of your way.", "Rule 13 overrides Rule 18."],
+        ["Yes. Power always gives way to sail.", "Not when the sailing vessel is overtaking."],
+        ["Yes, but only at night.", "Day or night makes no difference."]] }],
+    rem: "Power gives way to NUC, RAM, fishing and sail, unless the channel, TSS or overtaking rules say otherwise.",
+    media: "Graphic ladder of responsibilities with realistic vessel images and their lights/shapes. Identification exercise.",
+    kup: ["List the vessels a power-driven vessel keeps out of the way of.", "Explain the exceptions for Rules 9, 10 and 13.", "Apply Rule 18(a) in mixed traffic (assessed in the lights and bridge simulators)."] });
+
+  R(18, { id: "18b", mark: "(b)", lead: R18LEAD,
+    text: "A sailing vessel underway shall keep out of the way of:",
+    subs: ["(i) a vessel not under command;", "(ii) a vessel restricted in her ability to manoeuvre;", "(iii) a vessel engaged in fishing."],
+    words: [["A sailing vessel underway", "A vessel under sail only, not anchored, made fast or aground"], ["Shall keep out of the way of", "Must keep clear of"]],
+    simple: ["A sailing vessel underway keeps out of the way of three types: (i) NUC, (ii) RAM, (iii) vessels engaged in fishing.", "A sailing vessel does not keep out of the way of a power-driven vessel under Rule 18. But remember the exceptions in Rules 9, 10 and 13.", "The same reasoning applies: these three are less able to manoeuvre than a sailing vessel."],
+    analogy: ["A cyclist still gives way to a broken-down vehicle and a road-repair crew.", "A yacht still gives way to a NUC vessel, a RAM vessel and a fishing vessel.", "The comparison explains the reasoning only."],
+    app: ["A sail training ship under sail sees, ahead, a trawler showing two cones apexes together by day, with risk of collision.", "What should the officer observe? The trawler is engaged in fishing.", "Which rule applies? Rule 18(b)(iii).", "What should the officer do? Keep out of the trawler’s way, allowing for her gear.", "Why? The trawler cannot easily manoeuvre with her gear out."],
+    know: ["A sailing vessel underway keeps out of the way of NUC, RAM and vessels engaged in fishing.", "Except where Rules 9, 10 and 13 otherwise require."],
+    why: ["It completes the order of responsibilities. A ship’s officer should know what sailing vessels are expected to do."],
+    how: ["Expect sailing vessels to keep clear of NUC, RAM and fishing vessels."],
+    test: [{ t: "k", q: "Under Rule 18(b), a sailing vessel underway shall keep out of the way of:", o: [
+        ["A vessel not under command, a vessel restricted in her ability to manoeuvre and a vessel engaged in fishing.", "Rule 18(b)(i) to (iii)."],
+        ["A power-driven vessel.", "Rule 18 does not require sail to keep out of the way of power, subject to Rules 9, 10 and 13."],
+        ["Only a vessel not under command.", "The Rule lists three types."]] }],
+    rem: "Sail gives way to NUC, RAM and fishing.",
+    media: "Ladder graphic highlighting the sailing vessel’s duties.",
+    kup: ["List the vessels a sailing vessel keeps out of the way of.", "Explain the reasoning.", "Predict sailing vessels’ actions in mixed traffic (assessed by scenario exercise)."] });
+
+  R(18, { id: "18c", mark: "(c)", lead: R18LEAD,
+    text: "A vessel engaged in fishing when underway shall, so far as possible, keep out of the way of:",
+    subs: ["(i) a vessel not under command;", "(ii) a vessel restricted in her ability to manoeuvre."],
+    words: [["A vessel engaged in fishing when underway", "A fishing vessel, with gear that restricts her, not anchored or made fast"], ["So far as possible", "As much as she can"]],
+    simple: ["A vessel engaged in fishing, when underway, keeps out of the way of NUC and RAM vessels, so far as possible.", "“So far as possible” recognises that her gear limits what she can do."],
+    analogy: ["A slow farm vehicle on a road still tries to keep clear of a broken-down truck, as far as it can.", "A trawler still tries to keep clear of a NUC or RAM vessel, as far as her gear allows.", "The comparison explains the reasoning only."],
+    app: ["A trawler with gear out sees a cable ship showing RAM signals ahead.", "What should the officer observe? The RAM signals and the cable route.", "Which rule applies? Rule 18(c)(ii).", "What should the officer do? Keep out of the cable ship’s way so far as possible.", "Why? The cable ship is even less able to manoeuvre than the trawler."],
+    know: ["A vessel engaged in fishing when underway shall, so far as possible, keep out of the way of NUC and RAM vessels."],
+    why: ["It completes the order of responsibilities."],
+    how: ["Expect fishing vessels to try to keep clear of NUC and RAM vessels, but do not rely on it."],
+    test: [{ t: "k", q: "Under Rule 18(c), a vessel engaged in fishing shall, so far as possible, keep out of the way of:", o: [
+        ["A vessel not under command and a vessel restricted in her ability to manoeuvre.", "Rule 18(c)(i) and (ii)."],
+        ["A sailing vessel.", "A sailing vessel keeps out of the way of a fishing vessel, not the reverse."],
+        ["All power-driven vessels.", "Power-driven vessels keep out of her way under 18(a)."]] }],
+    rem: "Fishing gives way to NUC and RAM, as far as she can.",
+    media: "Ladder graphic highlighting the fishing vessel’s duties.",
+    kup: ["List the vessels a fishing vessel keeps out of the way of.", "Explain ‘so far as possible’.", "Predict fishing vessels’ actions (assessed by scenario exercise)."] });
+
+  R(18, { id: "18d", mark: "(d)", lead: R18LEAD,
+    text: "",
+    subs: ["(i) Any vessel other than a vessel not under command or a vessel restricted in her ability to manoeuvre shall, if the circumstances of the case admit, avoid impeding the safe passage of a vessel constrained by her draught, exhibiting the signals in Rule 28.", "(ii) A vessel constrained by her draught shall navigate with particular caution having full regard to her special condition."],
+    words: [["Avoid impeding the safe passage", "Not get in the way"], ["A vessel constrained by her draught", "A deep-draught power-driven vessel severely restricted by the depth and width of water (Rule 3(h))"], ["Exhibiting the signals in Rule 28", "Showing three red lights in a vertical line, or a cylinder"], ["Navigate with particular caution", "Navigate with extra care"], ["Having full regard to her special condition", "Fully taking into account her limited ability to manoeuvre"]],
+    simple: ["(i) All vessels except NUC and RAM vessels must, if the situation allows, avoid impeding the safe passage of a vessel constrained by her draught that is showing her signals (three red lights, or a cylinder).", "This is a “not impede” duty (see Rule 8(f)): act early, so that she is not put in difficulty.", "The protection applies only when she is exhibiting the Rule 28 signals.", "(ii) The vessel constrained by her draught is not free of duties. She must navigate with particular caution, fully aware of her limited ability to manoeuvre.", "If risk of collision develops, the steering and sailing rules apply to her too."],
+    analogy: ["Other traffic keeps out of the path of an oversized load that can only use the centre of the road. The oversized load, in turn, moves slowly and very carefully.", "Other vessels avoid impeding a deep-draught ship that can only use the deep water. The deep-draught ship navigates with particular caution.", "The comparison explains why both parties have duties."],
+    app: ["At night, in a strait, you see a vessel showing three all-round red lights in a vertical line, plus masthead lights and sidelights. She is ahead, in the deep-water route.", "What should the officer observe? Her CBD signals and the deep-water route on the chart.", "Which rule applies? Rule 18(d)(i): avoid impeding her safe passage, if circumstances admit.", "What should the officer do? Plan early to keep out of the deep water she needs, and leave her ample room.", "Why? She cannot leave the deep water. If risk of collision develops, the steering rules apply to both vessels."],
+    know: ["Any vessel other than NUC or RAM shall, if circumstances admit, avoid impeding the safe passage of a vessel constrained by her draught exhibiting the signals in Rule 28.", "A vessel constrained by her draught shall navigate with particular caution having full regard to her special condition."],
+    why: ["Deep-draught ships in confined waters cannot avoid others by leaving the deep water.", "CBD signals do not give right of way. Both sides must understand this."],
+    how: ["Recognise CBD signals early and avoid impeding her.", "If your own ship is CBD: show the signals only when the definition is met, navigate with particular caution, use safe speed and keep the master informed."],
+    test: [{ t: "k", q: "Which vessels are NOT required by Rule 18(d)(i) to avoid impeding a vessel constrained by her draught?", o: [
+        ["A vessel not under command and a vessel restricted in her ability to manoeuvre.", "Rule 18(d)(i) begins “Any vessel other than a vessel not under command or a vessel restricted in her ability to manoeuvre”."],
+        ["Sailing vessels.", "Sailing vessels are included in the duty."],
+        ["Vessels engaged in fishing.", "Fishing vessels are included in the duty."]] },
+      { t: "u", q: "Does a vessel constrained by her draught have any duties under Rule 18(d)?", o: [
+        ["Yes. She shall navigate with particular caution having full regard to her special condition.", "Rule 18(d)(ii)."],
+        ["No. All other vessels must keep out of her way.", "She has her own duty, and the steering rules apply if risk of collision develops."],
+        ["Only at night.", "The duty applies at all times."]] }],
+    rem: "Do not impede a vessel showing CBD signals. And a CBD vessel must navigate with particular caution.",
+    media: "Night view of three red lights with binocular zoom; chart of a deep-water route. Top-view animation of avoiding impeding a CBD vessel.",
+    kup: ["State the duties in Rule 18(d).", "Explain why CBD signals do not give right of way.", "Avoid impeding a CBD vessel (assessed in the lights and bridge simulators)."] });
+
+  R(18, { id: "18e", mark: "(e)", lead: R18LEAD,
+    text: "A seaplane on the water shall, in general, keep well clear of all vessels and avoid impeding their navigation. In circumstances, however, where risk of collision exists, she shall comply with the Rules of this Part.",
+    words: [["A seaplane on the water", "An aircraft on the water surface"], ["In general", "Normally"], ["Keep well clear of all vessels", "Stay far away from all vessels"], ["Avoid impeding their navigation", "Not get in their way"], ["Comply with the Rules of this Part", "Follow the steering and sailing rules"]],
+    simple: ["A seaplane on the water should normally keep well clear of all vessels and not get in their way.", "But if risk of collision does develop, she must follow the steering and sailing rules like any other vessel."],
+    analogy: ["A light aircraft taxiing at an airfield keeps clear of other traffic on the apron.", "A seaplane on the water keeps clear of ships in the harbour. If risk of collision develops, she follows the steering rules.", "The comparison is about a general duty to keep clear."],
+    app: ["A seaplane is taxiing across a harbour near your berth approach.", "What should the officer observe? Her movement and whether risk of collision develops.", "Which rule applies? Rule 18(e).", "What should the officer do? Expect her to keep clear, but if risk of collision develops, apply the steering rules, which apply to her too.", "Why? A seaplane can move unpredictably and quickly."],
+    know: ["A seaplane on the water shall, in general, keep well clear of all vessels and avoid impeding their navigation.", "Where risk of collision exists, she shall comply with the Rules of Part B."],
+    why: ["It clarifies how seaplanes fit into the order of responsibilities."],
+    how: ["Expect seaplanes to keep clear, but monitor them and apply the Rules if risk develops."],
+    test: [{ t: "k", q: "What is the general duty of a seaplane on the water under Rule 18(e)?", o: [
+        ["To keep well clear of all vessels and avoid impeding their navigation.", "Rule 18(e)."],
+        ["To stand on, as all vessels must keep clear of aircraft.", "The Rule says the opposite."],
+        ["To use only designated lanes.", "The Rule does not say this."]] }],
+    rem: "Seaplanes keep well clear. If risk of collision arises, they follow the steering rules.",
+    media: "Realistic image of a seaplane taxiing in a harbour with vessels.",
+    kup: ["State the duties of a seaplane on the water.", "Explain how they fit with the steering rules.", "Handle an encounter with a seaplane (assessed by scenario exercise)."] });
+
+  R(18, { id: "18f", mark: "(f)", lead: R18LEAD,
+    text: "",
+    subs: ["(i) A WIG craft shall, when taking off, landing and in flight near the surface, keep well clear of all other vessels and avoid impeding their navigation;", "(ii) a WIG craft operating on the water surface shall comply with the Rules of this Part as a power-driven vessel."],
+    words: [["A WIG craft", "Wing-In-Ground craft (Rule 3(m))"], ["When taking off, landing and in flight near the surface", "While taking off, landing or flying just above the water"], ["Keep well clear of all other vessels", "Stay far away from all other vessels"], ["Operating on the water surface", "Floating or moving on the water, not flying"], ["As a power-driven vessel", "With the same duties as a power-driven vessel"]],
+    simple: ["(i) When a WIG craft is taking off, landing or flying near the surface, she must keep well clear of all other vessels and not impede them. She is very fast, so this duty is on her.", "(ii) When she is on the water surface, not flying, she is treated as a power-driven vessel and follows the Rules as one."],
+    analogy: ["A low-flying aircraft must keep clear of everything below. Once it lands and taxis, it follows the ground traffic rules.", "A WIG craft in flight keeps well clear of all vessels. On the water she follows the Rules as a power-driven vessel.", "The comparison is about changing duties with the mode of operation."],
+    app: ["You see a WIG craft showing a high-intensity all-round flashing red light, flying low towards the area ahead of you.", "What should the officer observe? The flashing red light (Rule 23(c)) and her movement.", "Which rule applies? Rule 18(f)(i): she must keep well clear of you.", "What should the officer do? Keep a steady, predictable course and speed and monitor her.", "Second case: the same craft is now floating, moving slowly on the surface. Rule 18(f)(ii): she is treated as a power-driven vessel, and Rules 13 to 17 apply."],
+    know: ["WIG craft in take-off, landing or flight near the surface: keep well clear of all other vessels and avoid impeding them.", "On the water surface: comply with Part B as a power-driven vessel."],
+    why: ["WIG craft are much faster than ships. Placing the duty on them in flight is the only practical arrangement."],
+    how: ["Recognise a WIG craft by her flashing red light in flight.", "Treat her as a power-driven vessel when she is on the surface."],
+    test: [{ t: "k", q: "How is a WIG craft operating on the water surface treated under Rule 18(f)(ii)?", o: [
+        ["As a power-driven vessel.", "Rule 18(f)(ii)."],
+        ["As a sailing vessel.", "The Rule says power-driven vessel."],
+        ["As a vessel not under command.", "The Rule says power-driven vessel."]] }],
+    rem: "WIG craft in flight keep well clear of everyone. On the water, they are power-driven vessels.",
+    media: "Realistic image and short clip of a WIG craft in flight and on the surface; night view of the flashing red light.",
+    kup: ["State the duties of a WIG craft.", "Explain the change between flight and surface operation.", "Recognise a WIG craft and apply the correct rule (assessed by scenario exercise)."] });
+})();
