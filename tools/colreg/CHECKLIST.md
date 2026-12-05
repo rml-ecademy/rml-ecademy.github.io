@@ -38,12 +38,23 @@ Legend: C = educational content complete · T = original text entered · V = ori
 | C | 29 Pilot vessels | (a), (b) | done | done | **pending** | done | pending | pending | pending |
 | C | 30 Anchored and aground | (a) to (f) | done | done | **pending** | done | pending | pending | pending |
 | C | 31 Seaplanes | whole rule | done | done | **pending** | done | pending | pending | pending |
-| D | 32 to 37 | | pending | | | | | | |
-| E | 38 | | pending | | | | | | |
-| F | 39 to 41 | | pending | | | | | | |
-| Annex | I to IV | | pending | | | | | | |
+| D | 32 Definitions | (a) to (c), one lesson | done | done | **pending** | done | pending | pending | pending |
+| D | 33 Equipment for sound signals | (a), (b) | done | done | **pending** | done | pending | pending | pending |
+| D | 34 Manoeuvring and warning signals | (a) to (f) | done | done | **pending** | done | pending | pending | pending |
+| D | 35 Sound signals in restricted visibility | (a) to (k) | done | done | **pending** | done | pending | pending | pending |
+| D | 36 Signals to attract attention | whole rule | done | done | **pending** | done | pending | pending | pending |
+| D | 37 Distress signals | whole rule | done | done | **pending** | done | pending | pending | pending |
+| E | 38 Exemptions | (a) to (h), one lesson | done | done | **pending** | done | pending | pending | pending |
+| F | 39 Definitions | (a) to (d), one lesson | done | done | **pending** | done | pending | pending | pending |
+| F | 40 Application | whole rule | done | done | **pending** | done | pending | pending | pending |
+| F | 41 Verification of compliance | (a) to (d), one lesson | done | done | **pending** | done | pending | pending | pending |
+| Annex | II Fishing vessels in close proximity | 1, 2, 3 | done | done | **pending** | done | pending | pending | pending |
+| Annex | IV Distress signals | 1, 2, 3 | done | done | **pending** | done | pending | pending | pending |
+| Annex | I Positioning and technical details of lights and shapes | | pending | | | | | | |
+| Annex | III Technical details of sound signal appliances | | pending | | | | | | |
 
 Notes
+- Part F lessons are adapted to their administrative purpose: no Officer of the Watch scenario is forced.
 - Verification (V): every provision carries `verified: false` and shows "PENDING VERIFICATION" to the owner only. Set `verified: "<edition>"` per provision once checked against the owner's authoritative copy.
 - Rule 3(g): sub-paragraphs (i) to (vi) are shown in the original text and explained one by one inside the single lesson for paragraph (g).
 - Wording follows the International COLREGs (IMO spelling: harbours, manoeuvre, draught). No US Inland Rules text.
