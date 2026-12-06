@@ -169,6 +169,7 @@ function labelTex() {
   back();
   const im = new Image(); im.onload = () => { const w = im.width, x0 = 1024 - w / 2; x.drawImage(im, x0, 0, w, 1024);
     for (const [a, d] of [[x0, 1], [x0 + w, -1]]) { const g = x.createLinearGradient(a, 0, a + d * 40, 0); g.addColorStop(0, "#ec580e"); g.addColorStop(1, "rgba(236,88,14,0)"); x.fillStyle = g; x.fillRect(Math.min(a, a + d * 40), 0, 40, 1024); }
+    x.fillStyle = "#16110e"; x.textAlign = "center"; x.font = "700 36px Consolas, monospace"; x.fillText("EXP  NOV 2028     LOT  TR-2511-047", 1024, 862);   // stamped on the front, as on real signals
     t.needsUpdate = true; };
   im.src = "assets/lsa_smoke_label.webp"; return t;
 }
@@ -191,7 +192,7 @@ for (const y of [0.04, H * 0.95 + 0.02]) { const r = new THREE.Mesh(new THREE.Cy
 const ring = new THREE.Group(); ring.position.y = H + 0.02; smoke.add(ring);
 { const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.06, 12), TIN); stem.position.y = 0.03; ring.add(stem);
   const tor = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 12, 40), TIN); tor.position.y = 0.07; ring.add(tor);
-  const port = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 24), new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8 })); port.position.y = 0.005; ring.add(port); }
+  const port = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 24), new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8 })); port.position.y = H + 0.025; smoke.add(port); }
 ring.rotation.z = Math.PI / 2 * 0; ring.children[1].rotation.x = Math.PI / 2;
 // press-on plastic cap with a lift tab
 const cap = new THREE.Group(); cap.position.y = H - 0.2; smoke.add(cap);
@@ -260,7 +261,7 @@ const PARTS = [
   { n: "Plastic cap", p: [0, H, RAD + 0.08], d: "Press-on cover that keeps the ignition dry and stops the ring being pulled by accident. Lift it by the red tab." },
   { n: "Pull ring (ignition)", p: [0, H + 0.2, 0], d: "Self-contained means of ignition: no matches or lighter needed. Pulling it firmly upward ignites the signal." },
   { n: "Instructions on the casing", p: [0, H * 0.42, RAD + 0.02], d: "The LSA Code requires brief instructions or diagrams on the casing, so anyone can use it in the dark, cold or under stress." },
-  { n: "Expiry date and lot number", p: [RAD * 0.9, H * 0.62, -RAD * 0.5], d: "Pyrotechnics deteriorate with age. Check the expiry date at every inspection and replace the signal before it expires." },
+  { n: "Expiry date and lot number", p: [0.3, 0.47, RAD + 0.02], d: "Stamped on the front (also on the back). Pyrotechnics deteriorate with age. Check the expiry date at every inspection and replace the signal before it expires." },
   { n: "Water-resistant casing", p: [RAD + 0.02, H * 0.25, 0.1], d: "The casing keeps the composition dry. A dented, rusty or swollen casing means the signal must be replaced." },
   { n: "Floating body", p: [0.35, 0.15, RAD - 0.1], d: "It floats upright in calm water and must not be swamped in a seaway, so the smoke keeps coming out on top." },
 ];
