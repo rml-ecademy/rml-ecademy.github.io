@@ -26,7 +26,7 @@
   #view canvas { display:block; width:100%; height:100%; }
   #modes { position:absolute; left:10px; top:10px; display:flex; gap:6px; z-index:3; }
   #hint { position:absolute; left:10px; bottom:10px; color:#c9d6df; font-size:12px; background:#0008; padding:4px 8px; border-radius:4px; z-index:3; pointer-events:none; }
-  #say { position:absolute; left:50%; top:54px; transform:translateX(-50%); max-width:80%; background:#0a1620ee; border:1px solid var(--ac); color:#fff3c4; padding:8px 14px; border-radius:6px; font-size:14px; z-index:3; display:none; text-align:center; }
+  #say { position:absolute; left:50%; bottom:44px; transform:translateX(-50%); max-width:80%; background:#0a1620ee; border:1px solid var(--ac); color:#fff3c4; padding:8px 14px; border-radius:6px; font-size:14px; z-index:3; display:none; text-align:center; }
   #say.bad { border-color:var(--no); color:#ffd2cc; }
   #clock { position:absolute; right:10px; top:10px; font:700 14px monospace; background:#0a1620dd; border:1px solid var(--ln); padding:6px 10px; border-radius:4px; z-index:3; display:none; }
   .pin { position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; background:var(--ac); color:#1a1400; font:800 13px/26px Arial; text-align:center; cursor:pointer; z-index:2; box-shadow:0 0 0 3px #0007; transition:opacity .15s; }
@@ -68,6 +68,7 @@
   </div>
   <div id="view">
     <div id="modes"><button class="btn on" data-m="parts">PARTS</button><button class="btn" data-m="use">HOW TO USE</button></div>
+    <div id="pbar" style="position:absolute;left:10px;top:52px;display:flex;gap:6px;z-index:3"><button class="btn" id="bCap">REMOVE CAP</button><button class="btn" id="bRing" disabled>PULL RING</button></div>
     <div id="say"></div><div id="clock"></div>
     <div id="hint">Drag to turn · scroll or pinch to zoom · tap a number</div>
   </div>
@@ -91,7 +92,7 @@ function placeCam() { const o = orb; cam.position.set(o.tg.x + o.r * Math.sin(o.
   R.domElement.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId);
     if (pts.size === 2) { const q = [...pts.values()], d0 = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); pts.set(e.pointerId, [e.clientX, e.clientY]); const r = [...pts.values()], d1 = Math.hypot(r[0][0] - r[1][0], r[0][1] - r[1][1]); orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * d0 / Math.max(1, d1))); return; }
     orb.th -= (e.clientX - p[0]) * 0.008; orb.ph = Math.min(1.62, Math.max(0.25, orb.ph - (e.clientY - p[1]) * 0.006)); pts.set(e.pointerId, [e.clientX, e.clientY]); });
-  const up = e => pts.delete(e.pointerId); R.domElement.addEventListener("pointerup", up); R.domElement.addEventListener("pointercancel", up);
+  const up = e => { pts.delete(e.pointerId); if (drag && Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 6) tapAt(e); drag = null; }; R.domElement.addEventListener("pointerup", up); R.domElement.addEventListener("pointercancel", up);
   R.domElement.addEventListener("wheel", e => { e.preventDefault(); orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
 }
 function size() { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
@@ -195,6 +196,7 @@ const cap = new THREE.Group(); cap.position.y = H - 0.2; smoke.add(cap);
   const tab = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.06, 0.16), new THREE.MeshStandardMaterial({ color: 0xe8261b, roughness: 0.4 })); tab.position.set(-(RAD + 0.2), 0.3, 0); cap.add(tab);
   cap.traverse(o => { if (o.isMesh) o.castShadow = true; }); }
 const capHome = cap.position.clone();
+const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1, 8), new THREE.MeshStandardMaterial({ color: 0xbfc4c8, metalness: 0.9, roughness: 0.3 })); wire.visible = false; smoke.add(wire);   // the pull wire that comes out with the ring
 
 /* ---------- the liferaft for the "how to use" scene (about 3.8 m across; 1 unit = 1 m here) ---------- */
 const raft = new THREE.Group(); raft.visible = false; S.add(raft);
@@ -305,9 +307,17 @@ function act(k) {
 }
 function startUse() { step = 0; phase = "idle"; emit = 0; thrown = 0; smokeT = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02;
   smoke.position.set(2.05, 0.95, 0.35); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(0.13); puffScale = 0.75; $("#clock").style.display = "none"; Object.assign(orb, { th: 0.55, ph: 1.42, r: 10.5, min: 4, max: 40 }); orb.tg.set(2.4, 0.8, 0); sideUSE(); }
-function setMode(m) { mode = m; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+let pCap = false, pRing = false;
+function setCap(v) { pCap = v; if (!v) pRing = false; $("#bCap").textContent = v ? "PUT CAP BACK" : "REMOVE CAP"; $("#bRing").disabled = !v; $("#bRing").textContent = pRing ? "PUSH RING DOWN" : "PULL RING";
+  if (v) say(pRing ? "" : "Cap off: the pull ring is under it. Tap PULL RING to see how it is pulled."); }
+function setRing(v) { pRing = v; $("#bRing").textContent = v ? "PUSH RING DOWN" : "PULL RING"; if (v) say("Pulled upward like this, the ring ignites the signal. In real use, throw it into the sea at once, downwind."); }
+$("#bCap").onclick = () => setCap(!pCap); $("#bRing").onclick = () => setRing(!pRing);
+const ray = new THREE.Raycaster();
+function tapAt(e) { if (mode !== "parts") return; const r = R.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
+  const h = ray.intersectObjects([cap, ring], true)[0]; if (!h) return; let o = h.object; while (o.parent && o !== cap && o !== ring) o = o.parent; if (o === cap) setCap(!pCap); else if (pCap) setRing(!pRing); }
+function setMode(m) { mode = m; $("#pbar").style.display = m === "parts" ? "flex" : "none"; setCap(false); $("#say").style.display = "none"; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m));
   applyEnv(); const u = m === "use"; studio.visible = !u; sea.visible = raft.visible = ship.visible = u; pinEls.forEach(e => e.style.display = u ? "none" : "");
-  $("#hint").textContent = u ? "Drag to look around · follow the steps on the right" : "Drag to turn · scroll or pinch to zoom · tap a number"; $("#say").style.display = "none";
+  $("#hint").textContent = u ? "Drag to look around · follow the steps on the right" : "Drag to turn · scroll or pinch to zoom · tap the cap to take it off · tap a number"; $("#say").style.display = "none";
   if (u) startUse(); else { phase = "idle"; emit = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02; smoke.position.set(0, 0, 0); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(1); puffScale = 1; $("#clock").style.display = "none";
     Object.assign(orb, { th: 0.5, ph: 1.25, r: 7, min: 3, max: 14 }); orb.tg.set(0, 1.3, 0); sidePARTS(); } }
 document.querySelectorAll("#modes .btn").forEach(b => b.onclick = () => setMode(b.dataset.m));
@@ -317,17 +327,20 @@ const clk = new THREE.Clock(), tmp = new THREE.Vector3(), SPEED = 6;   // the 3-
 function frame() {
   const dt = Math.min(0.05, clk.getDelta()), t = clk.elapsedTime; seaU.t.value = t;
   if (sayT > 0 && (sayT -= dt) <= 0) $("#say").style.display = "none";
-  if (phase === "capoff" || phase === "lit" || phase === "thrown") { cap.position.lerp(tmp.set(-1.7, H - 0.6, 0.6), 0.08); cap.rotation.z += (1.2 - cap.rotation.z) * 0.08; }
+  if (mode === "parts") { cap.position.lerp(pCap ? tmp.set(-1.3, 0.37, 0.72) : capHome, 0.1); cap.rotation.x += ((pCap ? Math.PI : 0) - cap.rotation.x) * 0.1; cap.rotation.z += (0 - cap.rotation.z) * 0.1;
+    ring.position.y += ((pRing ? H + 0.55 : H + 0.02) - ring.position.y) * 0.15; }
+  else if (phase === "capoff" || phase === "lit" || phase === "thrown") { cap.position.lerp(tmp.set(-1.7, H - 0.6, 0.6), 0.08); cap.rotation.z += (1.2 - cap.rotation.z) * 0.08; }
   if (phase === "lit" || phase === "thrown") ring.position.y += (H + 0.9 - ring.position.y) * 0.15;
   if (phase === "thrown") { thrown = Math.min(1, thrown + dt * 0.7); const x = 2.05 + thrown * 4.2, y = 0.95 + Math.sin(thrown * Math.PI) * 1.4 - thrown * 0.95;
     smoke.position.set(x, thrown < 1 ? y : waveH(x, 0.35, t) - 0.09, 0.35); smoke.rotation.z = thrown < 1 ? -thrown * 4 : 0.08 * Math.sin(t * 1.4); cap.visible = false;
     if (thrown >= 1) { smokeT += dt * SPEED; const left = Math.max(0, 180 - smokeT); $("#clock").textContent = "SMOKE " + Math.floor(left / 60) + ":" + String(Math.floor(left % 60)).padStart(2, "0") + " left (shown 6× faster)"; if (left <= 0) { emit = 0; say("3 minutes of smoke done. The ship has seen you and is altering course towards the raft."); phase = "done"; } } }
   else cap.visible = true;
+  { const L = Math.max(0.001, ring.position.y - H); wire.scale.y = L; wire.position.y = H + L / 2; wire.visible = L > 0.06; }
   if (mode === "use") { raft.position.y = waveH(0, 0, t) - 0.06; raft.rotation.z = 0.04 * Math.sin(t * 1.1); raft.rotation.x = 0.03 * Math.sin(t * 0.9); }
   if (emit) { const n = phase === "thrown" ? 3 : 2; for (let i = 0; i < n; i++) { smoke.localToWorld(tmp.set(0, H + 0.1, 0)); spawn(tmp); } }
   wind.set(mode === "use" ? 1.4 : 0.4, 0, 0); stepPuffs(dt);
   placeCam(); R.render(S, cam);
-  if (mode === "parts") { const v = cam.position.clone().sub(orb.tg).setY(0).normalize(); PARTS.forEach((q, i) => { const w = new THREE.Vector3(...q.p); const sp = w.clone().project(cam);
+  if (mode === "parts") { const v = cam.position.clone().sub(orb.tg).setY(0).normalize(); PARTS.forEach((q, i) => { const w = new THREE.Vector3(...q.p); if (i === 1) w.y = ring.position.y + 0.12; if (i === 0 && pCap) w.set(cap.position.x, 0.2, cap.position.z + RAD + 0.08); const sp = w.clone().project(cam);
       pinEls[i].style.left = ((sp.x + 1) / 2 * view.clientWidth) + "px"; pinEls[i].style.top = ((1 - sp.y) / 2 * view.clientHeight) + "px";
       const n = new THREE.Vector3(w.x, 0, w.z); pinEls[i].classList.toggle("back", n.lengthSq() > 0.05 && n.normalize().dot(v) < -0.1); }); }
   requestAnimationFrame(frame);
