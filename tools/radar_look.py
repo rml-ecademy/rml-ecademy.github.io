@@ -13,13 +13,13 @@ if a in s:
 i = s.index('            // ', s.index('if (seg.length < 2) return;'))
 j = s.index("          });\n          x.restore();\n        x.restore();\n      }\n      function draw()")
 s = s[:i] + '''            // comet tail: as wide as the echo at the head, a soft white glow round a bright white core, tapering to a fine point
-            const hd = seg[seg.length - 1], headW = 4.6 + Math.min(1.2, hd.lv) * 1.4 + hd.dist * 0.01;
+            const headW = 2.6;      // the same width for every target, not the size of its echo
             for (let pass = 0; pass < 2; pass++) {
               for (let i = 0; i < seg.length - 1; i++) {
                 const a = seg[i], b = seg[i + 1], k = (a.k + b.k) / 2, lv = (a.lv + b.lv) / 2;
                 const al = (pass ? 0.85 : 0.2) * Math.pow(k, 1.1) * (0.6 + 0.4 * lv);
                 if (al < 0.01) continue;
-                x.lineWidth = Math.max(1.6, headW * (0.35 + 0.65 * Math.pow(k, 0.8))) * (pass ? 1 : 2.1);
+                x.lineWidth = Math.max(1.1, headW * (0.4 + 0.6 * Math.pow(k, 0.8))) * (pass ? 1 : 2);
                 x.strokeStyle = "rgba(255,255,255," + al.toFixed(3) + ")";
                 x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
               }

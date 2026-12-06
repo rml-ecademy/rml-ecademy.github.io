@@ -1206,12 +1206,21 @@
         $("cpa").textContent = t.tracked ? F(a.cpa, 2) + " NM" : "---";
         $("tcpa").textContent = t.tracked ? F(a.tcpa) + " min" : "---";
         $("acq").textContent = t.tracked ? "CANCEL TARGET" : "ACQUIRE TARGET";
-        $("alarm").hidden = !targets.some(q => {
+        cpaIds = targets.filter(q => {
           const v = A(q);
           return q.tracked && v.tcpa > 0 && v.tcpa < num("tcpalimit") && v.cpa < num("cpalimit");
-        });
+        }).map(q => q.id);
+        for (const id of [...cpaAcked]) if (!cpaIds.includes(id)) cpaAcked.delete(id);
+        $("alarm").hidden = cpaIds.length === 0;
+        $("alarm").textContent = "CPA / TCPA" + (cpaIds.length ? " " + cpaIds.join(", ") : "") + (cpaIds.length && !cpaPending() ? " · ACK" : "");
+        $("alarm").classList.toggle("acknowledged", !cpaPending());
+        try { $("alarmack").disabled = !anyAlarmPending(); } catch (_) {}
         $("target").classList.toggle("danger", bad);
       }
+      // CPA/TCPA alarm: one acknowledgement per dangerous target, raised again for a new one
+      var cpaIds = [], cpaAcked = new Set();
+      function cpaPending() { return cpaIds.some(id => !cpaAcked.has(id)); }
+      function anyAlarmPending() { let im = false; try { im = imminentList.some(o => !imminentAcked.has(o.t.id)); } catch (_) {} return guardPending() || cpaPending() || im || (!$("pialarm").hidden && !$("pialarm").classList.contains("acknowledged")); }
       // Guard audio is independent of ARPA acquisition and target selection.
       let alarmAudio = null;
       let zoneContacts = new Set();
@@ -1243,8 +1252,8 @@
         $("gzalarm").textContent = "GZ1 " + [...zoneContacts].join(", ") +
           (pending ? "" : " · ACK");
         $("gzalarm").classList.toggle("acknowledged", !pending);
-        $("alarmack").disabled = !pending;
-        if (!pending) stopAlarmTone();
+        $("alarmack").disabled = !anyAlarmPending();
+        if (!pending && !cpaPending()) stopAlarmTone();
       }
       function playAlarmTone() {
         if (!alarmAudio || alarmAudio.state !== "running") return;
@@ -1278,16 +1287,19 @@
           if (alarmAudio.state !== "running") await alarmAudio.resume();
           $("audioenable").textContent = alarmAudio.state === "running"
             ? "TEST AUDIO" : "ENABLE AUDIO";
-          if (test || guardPending()) playAlarmTone();
+          if (test || guardPending() || cpaPending()) playAlarmTone();
         } catch (_) {
           $("audioenable").textContent = "AUDIO BLOCKED";
           $("msg").textContent = "Sound unavailable: check browser sound permissions and speakers. Visual alarms remain active.";
         }
       }
       $("audioenable").onclick = () => unlockAlarmAudio(true);
-      $("alarmack").onclick = () => {
+      $("alarmack").onclick = () => {      // ALARM ACK silences every alarm that is sounding now; a new target or a new alarm sounds again
         for (const id of zoneContacts) acknowledgedContacts.add(id);
-        stopAlarmTone(); updateGuardAlarm();
+        for (const id of cpaIds) cpaAcked.add(id);
+        $("pialarm").hidden || $("pialarm").classList.add("acknowledged");
+        try { imminentList.forEach(o => imminentAcked.add(o.t.id)); checkImminent(); } catch (_) {}
+        stopAlarmTone(); updateGuardAlarm(); $("alarm").classList.toggle("acknowledged", !cpaPending());
       };
       // Browser audio requires a user gesture. Ordinary controls also unlock it.
       document.addEventListener("pointerdown", () => {
@@ -1298,7 +1310,7 @@
       });
       setInterval(() => {
         updateGuardAlarm();
-        if (guardPending()) playAlarmTone();
+        if (guardPending() || cpaPending()) playAlarmTone();
       }, 1000);
       /* paint everything the radar actually "sees" (clutter, rain, land, targets, SART) onto the phosphor layer; the caller clips to the swept wedge */
       function paintEchoes(x, C, rad, range, px, gain, sea, rain, a0, a1) {
@@ -1378,13 +1390,13 @@
             }
             if (seg.length < 2) return;
             // comet tail: as wide as the echo at the head, a soft white glow round a bright white core, tapering to a fine point
-            const hd = seg[seg.length - 1], headW = 4.6 + Math.min(1.2, hd.lv) * 1.4 + hd.dist * 0.01;
+            const headW = 2.6;      // the same width for every target, not the size of its echo
             for (let pass = 0; pass < 2; pass++) {
               for (let i = 0; i < seg.length - 1; i++) {
                 const a = seg[i], b = seg[i + 1], k = (a.k + b.k) / 2, lv = (a.lv + b.lv) / 2;
                 const al = (pass ? 0.85 : 0.2) * Math.pow(k, 1.1) * (0.6 + 0.4 * lv);
                 if (al < 0.01) continue;
-                x.lineWidth = Math.max(1.6, headW * (0.35 + 0.65 * Math.pow(k, 0.8))) * (pass ? 1 : 2.1);
+                x.lineWidth = Math.max(1.1, headW * (0.4 + 0.6 * Math.pow(k, 0.8))) * (pass ? 1 : 2);
                 x.strokeStyle = "rgba(255,255,255," + al.toFixed(3) + ")";
                 x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
               }
@@ -2300,7 +2312,7 @@ function updateRiskAlert() {}   // old collision-review form removed (v14)
       function renderPI() {
         const box = $("pibox"), list = piStatus();
         const aground = LAND.some(P => inPolyXY(ownPos.x, ownPos.y, P.pts));
-        $("pialarm").hidden = !(aground || (list && list.some(p => p.danger)));
+        $("pialarm").hidden = !(aground || (list && list.some(p => p.danger))); $("pialarm").hidden && $("pialarm").classList.remove("acknowledged");
         $("pialarm").textContent = aground ? "AGROUND" : "PI LIMIT";
         if (aground && running) { updateMeters(); running = false; $("run").textContent = "TRANSMIT"; $("msg").textContent = "AGROUND on the island. The simulator is stopped. Reload the scenario and hold the parallel index this time."; }
         if (!list) { box.hidden = true; return; }
