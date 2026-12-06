@@ -77,6 +77,7 @@
 <script type="importmap">{ "imports": { "three": "./assets/three-0.160.0/three.module.min.js" } }</script>
 <script type="module">
 import * as THREE from "three";
+import { EXRLoader } from "./assets/three-0.160.0/addons/loaders/EXRLoader.js";
 const $ = s => document.querySelector(s), view = $("#view"), side = $("#side");
 
 /* ---------- renderer, scene, camera and a simple orbit control ---------- */
@@ -97,7 +98,7 @@ function size() { const w = view.clientWidth, h = view.clientHeight; R.setSize(w
 addEventListener("resize", size);
 
 /* ---------- lights and the two backdrops (studio and open sea) ---------- */
-S.add(new THREE.HemisphereLight(0xdfefff, 0x2a3440, 0.35));
+const hemi = new THREE.HemisphereLight(0xdfefff, 0x2a3440, 0.35); S.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(5, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); S.add(sun);
 const fill = new THREE.DirectionalLight(0xbcd4ff, 0.7); fill.position.set(-6, 3, -4); S.add(fill);
 const studio = new THREE.Group(); S.add(studio);
@@ -169,6 +170,9 @@ const smoke = new THREE.Group(); S.add(smoke);
 const pm = new THREE.PMREMGenerator(R); { const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, color: 0x6c7c88 })));
   for (const [px, py, pz, sx, sy, k] of [[0, 30, 0, 40, 1, 3], [-30, 8, 10, 1, 20, 2.2], [30, 10, -10, 1, 14, 1.4], [0, 6, 35, 26, 12, 1.2]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(sx || 1, sy, sx === 1 ? 20 : sx), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k) })); b.position.set(px, py, pz); es.add(b); }
   S.environment = pm.fromScene(es, 0.04).texture; }
+// photographed light (CC0 HDRIs from Poly Haven via @pmndrs/assets): real reflections on the can, the raft and the sea
+const ENV = {}; for (const k of ["studio", "sky"]) new EXRLoader().load("assets/hdri/" + k + ".exr", t => { t.mapping = THREE.EquirectangularReflectionMapping; ENV[k] = pm.fromEquirectangular(t).texture; t.dispose(); applyEnv(); });
+function applyEnv() { const e = ENV[mode === "use" ? "sky" : "studio"]; if (e) { S.environment = e; hemi.intensity = 0.12; } R.toneMappingExposure = mode === "use" ? 0.95 : 0.62; }
 const TIN = new THREE.MeshStandardMaterial({ color: 0xd6dade, roughness: 0.22, metalness: 1 });
 const CAPM = new THREE.MeshPhysicalMaterial({ color: 0xff5410, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.3 });
 const RAD = 0.66, H = 2.3;
@@ -302,7 +306,7 @@ function act(k) {
 function startUse() { step = 0; phase = "idle"; emit = 0; thrown = 0; smokeT = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02;
   smoke.position.set(2.05, 0.95, 0.35); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(0.13); puffScale = 0.75; $("#clock").style.display = "none"; Object.assign(orb, { th: 0.55, ph: 1.42, r: 10.5, min: 4, max: 40 }); orb.tg.set(2.4, 0.8, 0); sideUSE(); }
 function setMode(m) { mode = m; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  const u = m === "use"; studio.visible = !u; sea.visible = raft.visible = ship.visible = u; pinEls.forEach(e => e.style.display = u ? "none" : "");
+  applyEnv(); const u = m === "use"; studio.visible = !u; sea.visible = raft.visible = ship.visible = u; pinEls.forEach(e => e.style.display = u ? "none" : "");
   $("#hint").textContent = u ? "Drag to look around · follow the steps on the right" : "Drag to turn · scroll or pinch to zoom · tap a number"; $("#say").style.display = "none";
   if (u) startUse(); else { phase = "idle"; emit = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02; smoke.position.set(0, 0, 0); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(1); puffScale = 1; $("#clock").style.display = "none";
     Object.assign(orb, { th: 0.5, ph: 1.25, r: 7, min: 3, max: 14 }); orb.tg.set(0, 1.3, 0); sidePARTS(); } }
