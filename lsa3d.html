@@ -73,7 +73,7 @@
   <div id="view">
     <div id="modes"><button class="btn" data-m="lesson">LESSON</button><button class="btn on" data-m="parts">PARTS</button><button class="btn" data-m="use">HOW TO USE</button></div>
     <div id="pbar" style="position:absolute;left:10px;top:52px;display:flex;gap:6px;z-index:3"><button class="btn" id="bCap">REMOVE CAP</button><button class="btn" id="bRing" disabled>PULL RING</button></div>
-    <div id="lessonV" style="position:absolute;inset:0;background:#000;z-index:2;display:none;align-items:center;justify-content:center"><video id="vid" src="assets/lsa_smoke_video.mp4" poster="assets/lsa_smoke_poster.jpg" controls playsinline preload="metadata" style="max-width:100%;max-height:100%"></video></div>
+    <div id="lessonV" style="position:absolute;inset:0;background:#000;z-index:2;display:none;align-items:center;justify-content:center"><video id="vid" src="assets/lsa_smoke_video2.mp4" poster="assets/lsa_smoke_poster.jpg" controls playsinline preload="metadata" style="max-width:100%;max-height:100%"></video></div>
     <div id="say"></div><div id="clock"></div>
     <div id="hint">Drag to turn · scroll or pinch to zoom · tap a number</div>
   </div>
@@ -300,7 +300,7 @@ function sideUSE() {
     <h3>REMEMBER</h3><ul><li>Smoke is a <b>daytime</b> signal; at night use flares.</li><li>Use it only when a ship or aircraft is in sight.</li><li>Always on the <b>lee side</b>, thrown clear, never held.</li></ul>`;
   side.querySelectorAll("[data-k]").forEach(b => b.onclick = () => act(b.dataset.k)); $("#again").onclick = startUseV;
 }
-const SEG = { exp: [0, 5], cap: [5, 7.5], lee: [7.5, 9.6], pull: [9.6, 11.2], throwlee: [11.2, 14.5], watch: [14.5, 20.1] };
+const SEG = { exp: [0, 5], cap: [5, 7.5], lee: [7.5, 9.6], pull: [9.6, 10.0], throwlee: [10.0, 12.5], watch: [12.5, 18.1] };
 let segEnd = 0; const V = () => $("#vid");
 function playSeg(k) { const s = SEG[k]; if (!s) return; const v = V(); segEnd = s[1]; v.currentTime = s[0]; v.play().catch(() => {}); }
 document.addEventListener("DOMContentLoaded", () => {});
