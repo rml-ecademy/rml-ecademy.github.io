@@ -68,6 +68,127 @@
   <button data-t="test">4 · TEST · PRINT · SAVE AS</button>
 </nav>
 <main id="main"></main>
+<script type="importmap">{ "imports": { "three": "./assets/three-0.160.0/three.module.min.js" } }</script>
+<script type="module">
+/* Realistic 3D cardinal marks: a pillar buoy on a moving sea, rendered with three.js. Still pictures for the cards,
+   and a 3D viewer (drag to turn, day / night with the real light character). */
+import * as THREE from "three";
+const K = 0x16181a, YL = 0xf2c318;
+const SPEC = { N: { bands: [K, YL], top: "2up" }, E: { bands: [K, YL, K], top: "2bb" }, S: { bands: [YL, K], top: "2dn" }, W: { bands: [YL, K, YL], top: "2pp" } };
+const TOPY = 3.4;   // top of the painted body above the waterline (m)
+
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.9;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1.1, 0.1, 3000);
+
+// sky: a gradient behind everything, and fog that blends the horizon into it
+function skyTex(night) { const c = document.createElement("canvas"); c.width = 4; c.height = 256; const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 256);
+  if (night) { g.addColorStop(0, "#02040b"); g.addColorStop(0.62, "#07101f"); g.addColorStop(1, "#0b1626"); } else { g.addColorStop(0, "#5f95c6"); g.addColorStop(0.55, "#a9cbe4"); g.addColorStop(0.7, "#dbe8ef"); g.addColorStop(1, "#dbe8ef"); }
+  x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+const SKY = { day: skyTex(false), night: skyTex(true) };
+const skyU = { top: { value: new THREE.Color(0x3f78b0) }, hor: { value: new THREE.Color(0xc9dbe8) } };
+const dome = new THREE.Mesh(new THREE.SphereGeometry(1400, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
+  vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+  fragmentShader: "uniform vec3 top; uniform vec3 hor; varying vec3 vP; void main(){ float h = clamp(vP.y, 0.0, 1.0); gl_FragColor = vec4(mix(hor, top, pow(h, 0.45)), 1.0); }" }));
+scene.add(dome);
+
+// procedural, tileable normal map for the water
+function waterNormals() { const N = 256, c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d"), im = x.createImageData(N, N), h = new Float32Array(N * N), W = [];
+  for (let i = 0; i < 26; i++) W.push([1 + Math.floor(Math.random() * 9), Math.floor(Math.random() * 13) - 6, Math.random() * 6.28, 1 / (1 + i * 0.35)]);
+  for (let y = 0; y < N; y++) for (let xx = 0; xx < N; xx++) { let v = 0; for (const w of W) v += w[3] * Math.sin(6.2832 * (w[0] * xx + w[1] * y) / N + w[2]); h[y * N + xx] = v; }
+  for (let y = 0; y < N; y++) for (let xx = 0; xx < N; xx++) { const dx = h[y * N + (xx + 1) % N] - h[y * N + (xx + N - 1) % N], dy = h[((y + 1) % N) * N + xx] - h[((y + N - 1) % N) * N + xx];
+    let nx = -dx * 0.12, ny = -dy * 0.12, nz = 1; const l = Math.hypot(nx, ny, nz); const o = (y * N + xx) * 4; im.data[o] = (nx / l * 0.5 + 0.5) * 255; im.data[o + 1] = (ny / l * 0.5 + 0.5) * 255; im.data[o + 2] = (nz / l * 0.5 + 0.5) * 255; im.data[o + 3] = 255; }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+const sun = new THREE.DirectionalLight(0xfff3df, 2.6); sun.position.set(-40, 60, 30); scene.add(sun);
+const hemi = new THREE.HemisphereLight(0xcfe3f5, 0x1d3a4a, 1.0); scene.add(hemi);
+// sea: wave normals, Fresnel mix of deep water and sky, sun glitter, fading into the horizon
+const seaU = { time: { value: 0 }, top: skyU.top, hor: skyU.hor, deep: { value: new THREE.Color(0x06324a) }, sunDir: { value: sun.position.clone().normalize() }, sunCol: { value: new THREE.Color(0xfff1d6) }, lampPos: { value: new THREE.Vector3(0, 4, 0) }, lampOn: { value: 0 } };
+const water = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 1, 1), new THREE.ShaderMaterial({ uniforms: seaU,
+  vertexShader: "varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+  fragmentShader: `uniform float time; uniform vec3 top, hor, deep, sunDir, sunCol, lampPos; uniform float lampOn; varying vec3 vW;
+    vec2 wave(vec2 p, vec2 d, float k, float a, float s){ float ph = dot(p, d) * k + time * s; return d * (a * k * cos(ph)); }
+    void main(){ vec2 p = vW.xz; vec2 g = vec2(0.0);
+      g += wave(p, normalize(vec2(1.0, 0.3)), 0.35, 0.10, 1.2); g += wave(p, normalize(vec2(-0.4, 1.0)), 0.6, 0.05, 1.7); g += wave(p, normalize(vec2(0.8, -0.7)), 1.3, 0.025, 2.6);
+      g += wave(p, normalize(vec2(-1.0, -0.2)), 2.4, 0.012, 3.4); g += wave(p, normalize(vec2(0.2, 1.0)), 4.1, 0.006, 4.6); g += wave(p, normalize(vec2(1.0, 1.0)), 7.3, 0.003, 6.0);
+      float dist = length(cameraPosition - vW); g *= clamp(60.0 / dist, 0.15, 1.0);
+      vec3 n = normalize(vec3(-g.x, 1.0, -g.y)); vec3 v = normalize(cameraPosition - vW); vec3 r = reflect(-v, n); r.y = abs(r.y);
+      float fr = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
+      vec3 sky = mix(hor, top, pow(clamp(r.y, 0.0, 1.0), 0.45));
+      vec3 body = deep * (0.55 + 0.45 * max(dot(n, sunDir), 0.0)) + vec3(0.0, 0.05, 0.06) * pow(max(1.0 - dot(n, v), 0.0), 2.0);
+      vec3 c = mix(body, sky, clamp(fr, 0.0, 0.85));
+      c += sunCol * pow(max(dot(r, sunDir), 0.0), 220.0) * 2.0;
+      vec3 L = lampPos - vW; float ld = length(L); vec3 hl = normalize(normalize(L) + v); c += vec3(1.0, 0.95, 0.8) * lampOn * pow(max(dot(n, hl), 0.0), 120.0) * 4.0 / (1.0 + ld * 0.08);
+      float f = smoothstep(150.0, 1700.0, dist); c = mix(c, hor, f);
+      gl_FragColor = vec4(c, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` }));
+water.rotation.x = -Math.PI / 2; scene.add(water);
+
+// painted steel: colour bands by height, with a little weathering
+function paintTex(bands, y0, y1) { const c = document.createElement("canvas"); c.width = 64; c.height = 512; const x = c.getContext("2d"), n = bands.length;
+  for (let py = 0; py < 512; py++) { const y = y1 - (py / 511) * (y1 - y0); let i = Math.floor((TOPY - y) / TOPY * n); i = Math.max(0, Math.min(n - 1, i)); x.fillStyle = "#" + bands[i].toString(16).padStart(6, "0"); x.fillRect(0, py, 64, 1); }
+  for (let i = 0; i < 260; i++) { x.fillStyle = "rgba(" + (Math.random() < 0.5 ? "70,40,20" : "255,255,255") + "," + (Math.random() * 0.06) + ")"; x.fillRect(Math.random() * 64, Math.random() * 512, 1 + Math.random() * 2, 4 + Math.random() * 30); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+const steel = (map) => new THREE.MeshStandardMaterial({ map, roughness: 0.55, metalness: 0.15 });
+const black = new THREE.MeshStandardMaterial({ color: 0x141516, roughness: 0.45, metalness: 0.2 }), grey = new THREE.MeshStandardMaterial({ color: 0x8a8f93, roughness: 0.5, metalness: 0.6 });
+
+let buoy = null, lamp = null, glow = null, plight = null, cur = null, seq = null, per = 1;
+function cone(up) { const g = new THREE.ConeGeometry(0.32, 0.55, 40); const m = new THREE.Mesh(g, black); if (!up) m.rotation.x = Math.PI; return m; }
+function build(k) {
+  if (buoy) scene.remove(buoy); const sp = SPEC[k], b = new THREE.Group(); cur = k;
+  const fl = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.35, 1.2, 64, 1), steel(paintTex(sp.bands, -0.7, 0.5))); fl.position.y = -0.1; b.add(fl);
+  const fe = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.08, 12, 64), black); fe.rotation.x = Math.PI / 2; fe.position.y = 0.18; b.add(fe);   // rubber fender
+  const deck = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.45, 0.06, 64), steel(paintTex(sp.bands, 0.47, 0.53))); deck.position.y = 0.52; b.add(deck);
+  const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.95, TOPY - 0.5, 64, 1, true), steel(paintTex(sp.bands, 0.5, TOPY))); tw.position.y = (TOPY + 0.5) / 2; b.add(tw);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 48), grey); cap.position.y = TOPY + 0.03; b.add(cap);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, pst = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4, 8), grey); pst.position.set(Math.cos(a) * 0.6, TOPY + 0.23, Math.sin(a) * 0.6); b.add(pst); }
+  const rail = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.02, 8, 48), grey); rail.rotation.x = Math.PI / 2; rail.position.y = TOPY + 0.43; b.add(rail);
+  for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2 + 0.4, ld = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.9, 0.05), grey); ld.position.set(Math.cos(a) * 1.0, 0.95, Math.sin(a) * 1.0); ld.rotation.z = Math.cos(a) * 0.25; ld.rotation.x = -Math.sin(a) * 0.25; b.add(ld); }   // lifting eyes / ladder posts
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 1.95, 12), black); mast.position.y = TOPY + 1.0; b.add(mast);
+  const lb = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.08, 24), black); lb.position.y = TOPY + 0.5; b.add(lb);
+  lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.26, 24), new THREE.MeshStandardMaterial({ color: 0xfaf6ea, emissive: 0xfff2c8, emissiveIntensity: 0, roughness: 0.1, transparent: true, opacity: 0.85 })); lamp.position.y = TOPY + 0.67; b.add(lamp);
+  const lt = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, 0.08, 24), black); lt.position.y = TOPY + 0.84; b.add(lt);
+  // radar reflector
+  // topmark: two black cones
+  const t = sp.top, c1 = cone(t === "2up" || t === "2bb"), c2 = cone(t === "2up" || t === "2pp");
+  c1.position.y = TOPY + 2.25; c2.position.y = TOPY + 1.6; if (t === "2bb") { c1.position.y = TOPY + 2.2; c2.position.y = TOPY + 1.62; } if (t === "2pp") { c1.position.y = TOPY + 2.28; c2.position.y = TOPY + 1.62; }
+  b.add(c1, c2);
+  // mooring chain going down into the water
+  for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.022, 6, 12), grey); l.position.set(1.2 + i * 0.03, -0.55 - i * 0.12, 0); l.rotation.y = i % 2 ? Math.PI / 2 : 0; b.add(l); }
+  glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: 0xfff4d6, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); glow.scale.set(2.2, 2.2, 1); glow.position.y = TOPY + 0.67; b.add(glow);
+  plight = new THREE.PointLight(0xfff0cc, 0, 30); plight.position.y = TOPY + 0.67; b.add(plight);
+  buoy = b; scene.add(b); seq = window.IALA_SEQ ? window.IALA_SEQ(k) : [[0.5, 1], [0.5, 0]]; per = seq.reduce((a, x) => a + x[0], 0);
+}
+function glowTex() { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.15, "rgba(255,255,255,.8)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
+function setNight(n) { scene.background = null; skyU.top.value.set(n ? 0x01030a : 0x3f78b0); skyU.hor.value.set(n ? 0x0a1424 : 0xc9dbe8); scene.fog = new THREE.Fog(n ? 0x0a1424 : 0xc9dbe8, 300, n ? 900 : 2600);
+  sun.intensity = n ? 0.04 : 2.6; hemi.intensity = n ? 0.07 : 1.0; seaU.sunCol.value.set(n ? 0x000000 : 0xfff1d6); seaU.deep.value.set(n ? 0x01060c : 0x06324a); R.toneMappingExposure = n ? 1.2 : 0.9; }
+function pose(t, ang, rr, ly) { if (!buoy) return; buoy.position.y = Math.sin(t * 1.1) * 0.12; buoy.rotation.z = Math.sin(t * 0.9) * 0.05; buoy.rotation.x = Math.sin(t * 0.7 + 1) * 0.04;
+  const r = rr || 13, a = ang; cam.position.set(Math.sin(a) * r, 4.2, Math.cos(a) * r); cam.lookAt(0, ly || 2.5, 0); seaU.time.value = t; }
+function light(t, on) { const u = t % per; let c = 0, acc = 0; for (const s of seq) { if (u < acc + s[0]) { c = s[1]; break; } acc += s[0]; } const v = on && c ? 1 : 0;
+  lamp.material.emissiveIntensity = v * 6; glow.material.opacity = v; plight.intensity = v * 18; seaU.lampOn.value = v; lamp.getWorldPosition(seaU.lampPos.value); }
+// still pictures for the cards
+const snaps = {};
+function snap(k) { build(k); setNight(false); R.setSize(560, 500, false); cam.aspect = 560 / 500; cam.updateProjectionMatrix(); pose(1.3, 0.55, 17, 3.0); light(0, false); R.render(scene, cam); return R.domElement.toDataURL("image/jpeg", 0.88); }
+for (const k of ["N", "E", "S", "W"]) snaps[k] = snap(k);
+// interactive viewer
+let open = false, ang = 0.55, night = false, drag = null, t0 = performance.now();
+const ov = document.createElement("div"); ov.id = "v3d"; ov.innerHTML = '<div class="v3bar"><b id="v3t"></b><span class="seg"><button data-n="0" class="on">DAY</button><button data-n="1">NIGHT</button></span><button class="btn" id="v3x">CLOSE</button></div><div id="v3c"></div><div class="v3hint">Drag to walk round the mark · the light shows its real character</div>';
+document.body.appendChild(ov);
+const st = document.createElement("style"); st.textContent = "#v3d{position:fixed;inset:0;z-index:60;background:#000;display:none;flex-direction:column}#v3d.open{display:flex}#v3d .v3bar{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#0a1620;border-bottom:1px solid #24394a}#v3d .v3bar b{font:700 13px monospace;letter-spacing:.06em;margin-right:auto}#v3c{flex:1;min-height:0;touch-action:none;cursor:grab}#v3c canvas{width:100%!important;height:100%!important;display:block}#v3d .v3hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:12px Arial;color:#cfe;text-shadow:0 1px 2px #000;pointer-events:none}";
+document.head.appendChild(st);
+const host = ov.querySelector("#v3c");
+host.addEventListener("pointerdown", e => { drag = { x: e.clientX, a: ang }; host.setPointerCapture(e.pointerId); });
+host.addEventListener("pointermove", e => { if (drag) ang = drag.a - (e.clientX - drag.x) * 0.008; });
+["pointerup", "pointercancel"].forEach(ev => host.addEventListener(ev, () => drag = null));
+ov.querySelector(".seg").onclick = e => { const b = e.target.closest("button"); if (!b) return; night = b.dataset.n === "1"; ov.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b)); setNight(night); };
+ov.querySelector("#v3x").onclick = () => { open = false; ov.classList.remove("open"); };
+function loop() { if (!open) return; requestAnimationFrame(loop); const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+  if (R.domElement.parentNode !== host) host.appendChild(R.domElement); const cw = Math.round(w), ch = Math.round(h); if (R.domElement.width !== Math.round(cw * R.getPixelRatio())) { R.setSize(cw, ch, false); cam.aspect = cw / ch; cam.updateProjectionMatrix(); }
+  const t = (performance.now() - t0) / 1000; pose(t, ang); light(t, true); R.render(scene, cam); }
+window.IALA3D = { snaps, open(k, n, title) { build(k); night = !!n; setNight(night); ov.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", (x.dataset.n === "1") === night)); ov.querySelector("#v3t").textContent = (title || k).toUpperCase() + " · 3D"; open = true; ov.classList.add("open"); t0 = performance.now(); loop(); } };
+window.dispatchEvent(new Event("iala3d"));
+</script>
 <script>
 (function () {
   "use strict";
@@ -123,6 +244,7 @@
       X: { stripes: [B, Y, B, Y, B, Y], shape: "pillar", top: "cross", topc: Y, lc: "Bu Y", ch: "Al Bu Y (blue and yellow alternating)", seq: [[1, B], [0.5, null], [1, Y], [0.5, null]], colour: "Blue and yellow vertical stripes" },
       use: "Laid as a temporary mark over a new wreck, before it is surveyed and marked permanently. It may carry a Racon (Morse D) or AIS.", pass: "Keep well clear. The wreck has not yet been surveyed and the danger may be wider than it looks." }
   };
+  window.IALA_SEQ = function (k) { return look(k, "A").seq.map(function (x) { return [x[0], x[1] ? 1 : 0]; }); };
   var ORDER = ["port", "stbd", "prefS", "prefP", "N", "E", "S", "W", "iso", "safe", "spec", "wreck"];
   var look = function (k, reg) { var m = M[k]; return m.X || m[reg || region]; };
 
@@ -183,7 +305,9 @@
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
-  function picHtml(k, reg, nv) { return '<div class="pic' + (nv ? " night" : "") + '">' + buoySvg(k, reg, nv) + "</div>"; }
+  function picHtml(k, reg, nv, quiz) { var S3 = window.IALA3D && window.IALA3D.snaps[k];
+    if (S3 && !nv) return '<div class="pic photo" style="position:relative;background:#a9cbe4"><img src="' + S3 + '" alt="' + esc(quiz ? "A navigation mark" : M[k].name) + '" style="width:100%;height:100%;object-fit:cover">' + (quiz ? "" : '<button class="btn" data-3d="' + k + '" style="position:absolute;right:8px;bottom:8px">3D VIEW</button>') + "</div>";
+    return '<div class="pic' + (nv ? " night" : "") + '" style="position:relative">' + buoySvg(k, reg, nv) + (window.IALA3D && window.IALA3D.snaps[k] && !quiz ? '<button class="btn" data-3d="' + k + '" data-night="1" style="position:absolute;right:8px;bottom:8px">3D NIGHT</button>' : "") + "</div>"; }
   function armLights(root) { root.querySelectorAll("[data-mk]").forEach(function (box) { var k = box.dataset.mk, reg = box.dataset.rg || region, g = box.querySelector("svg g[id]"); if (g) addLight(g, look(k, reg).seq); }); }
 
   /* ---------- 1 · learn ---------- */
@@ -279,7 +403,7 @@
     $("go").onclick = function () { T = { Q: makeTest(), i: 0, good: 0, t0: Date.now() }; showT(); };
   }
   function showT() {
-    var q = T.Q[T.i], stage = q.kind === "side" ? chartSvg(q.k, q.reg, 0, M[q.k].group === "Lateral" ? 0 : null) : '<div data-mk="' + q.k + '" data-rg="' + q.reg + '" style="height:100%">' + picHtml(q.k, q.reg, q.kind === "night") + "</div>";
+    var q = T.Q[T.i], stage = q.kind === "side" ? chartSvg(q.k, q.reg, 0, M[q.k].group === "Lateral" ? 0 : null) : '<div data-mk="' + q.k + '" data-rg="' + q.reg + '" style="height:100%">' + picHtml(q.k, q.reg, q.kind === "night", true) + "</div>";
     $("main").innerHTML = '<div class="bar"><span class="prog">QUESTION ' + (T.i + 1) + " OF " + T.Q.length + " · SCORE " + T.good + "</span></div>" + qHtml(q, stage, q.kind === "side") + '<div class="bar" style="margin-top:12px"><button class="btn p" id="nx" disabled>' + (T.i + 1 < T.Q.length ? "NEXT QUESTION" : "SEE MY RESULT") + "</button></div>";
     wireQ(q, true, function (ok) { if (ok) T.good++; $("nx").disabled = false; });
     $("nx").onclick = function () { T.i++; if (T.i < T.Q.length) showT(); else result(); };
@@ -318,6 +442,8 @@
   }
 
   var TABS = { learn: learn, night: nightTab, side: sideTab, test: testTab };
+  $("main").addEventListener("click", function (e) { var b = e.target.closest("[data-3d]"); if (b && window.IALA3D) window.IALA3D.open(b.dataset["3d"], b.dataset.night === "1", M[b.dataset["3d"]].name); });
+  window.addEventListener("iala3d", function () { var on = $("tabs").querySelector(".on"); if (on && (on.dataset.t === "learn" || on.dataset.t === "night")) TABS[on.dataset.t](); });
   $("tabs").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; $("tabs").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); }); TABS[b.dataset.t](); window.scrollTo(0, 0); };
   window.IALA_START = function () { learn(); };
   if (!window.IALA_GATED) learn();
