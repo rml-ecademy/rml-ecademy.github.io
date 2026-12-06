@@ -24,5 +24,5 @@ const gate = `<div id="gate"><div><h1>Loading…</h1></div></div>
   } catch (e) { stop('The trainer could not be opened', 'Check your connection and try again.'); }
 })();
 </script>`;
-h = h.replace('</head>', () => head).replace('</body>', () => gate + '\n</body>');
+h = h.replace('</head>', () => head); const bi = h.lastIndexOf('</body>'); h = h.slice(0, bi) + gate + '\n' + h.slice(bi);   // the real </body> is the last one (the record template also contains one)
 writeFileSync(process.argv[2] || d + '../../iala.html', h); console.log('wrote iala.html', (h.length / 1024).toFixed(0) + ' KB');
