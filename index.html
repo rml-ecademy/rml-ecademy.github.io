@@ -3310,5 +3310,27 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
 })();
 </script>
 
+<!-- recent enrolments: real members only (first name + last initial), last 14 days; nothing shows when there are none -->
+<div id="recentEnr" style="position:fixed;left:16px;bottom:16px;z-index:9000;display:none;align-items:center;gap:10px;max-width:300px;background:#fff;color:#14202b;border:1px solid #d5dde5;border-radius:10px;padding:10px 30px 10px 12px;box-shadow:0 6px 24px rgba(10,30,50,.18);font:13px/1.35 Arial,Helvetica,sans-serif;transition:opacity .4s,transform .4s;opacity:0;transform:translateY(10px)">
+  <span style="flex:0 0 10px;height:10px;border-radius:50%;background:#1fa463;box-shadow:0 0 0 4px rgba(31,164,99,.18)"></span>
+  <span><b id="reWho"></b> joined ECADEMY<br><span id="reWhat" style="color:#5b6b78;font-size:12px"></span></span>
+  <button id="reX" aria-label="Close" style="position:absolute;right:6px;top:4px;border:0;background:none;color:#8a99a6;font-size:16px;cursor:pointer;line-height:1">&times;</button>
+</div>
+<script>
+(function(){
+  try { if (sessionStorage.getItem('ecad_re_off')) return; } catch(e){}
+  var box = document.getElementById('recentEnr'), PK = { A:'All Access', C:'Chief Mate package', J:'Junior Officers package' };
+  var ago = function(t){ var m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); if (m < 60) return m + (m === 1 ? ' minute' : ' minutes') + ' ago'; var h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour' : ' hours') + ' ago'; var d = Math.round(h / 24); return d + (d === 1 ? ' day' : ' days') + ' ago'; };
+  fetch('https://eazrfhrbhftskcrffjun.supabase.co/rest/v1/rpc/recent_enrollments', { method:'POST', headers:{ 'apikey':'sb_publishable_i1yPRozADgoCxDsU676f_A_bISeo-4I', 'Content-Type':'application/json' }, body:'{}' })
+    .then(function(r){ return r.ok ? r.json() : []; }).then(function(list){
+      if (!list || !list.length) return; var i = 0, timer;
+      var show = function(){ var e = list[i++ % list.length]; document.getElementById('reWho').textContent = e.who; document.getElementById('reWhat').textContent = (PK[e.package] || 'ECADEMY') + ' · ' + ago(e.at);
+        box.style.display = 'flex'; requestAnimationFrame(function(){ box.style.opacity = 1; box.style.transform = 'none'; });
+        timer = setTimeout(function(){ box.style.opacity = 0; box.style.transform = 'translateY(10px)'; timer = setTimeout(show, 14000); }, 6000); };
+      document.getElementById('reX').onclick = function(){ clearTimeout(timer); box.style.display = 'none'; try { sessionStorage.setItem('ecad_re_off', '1'); } catch(e){} };
+      setTimeout(show, 7000);
+    }).catch(function(){});
+})();
+</script>
 </body>
 </html>
