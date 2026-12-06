@@ -294,7 +294,7 @@ const STEPS = [
 let step = 0, mode = "parts", phase = "idle", thrown = 0, smokeT = 0, sayT = 0;
 function say(s, bad) { const e = $("#say"); e.textContent = s; e.className = bad ? "bad" : ""; e.style.display = "block"; sayT = 6; }
 function sideUSE() {
-  side.innerHTML = `<h2>How to use it</h2><p>Drill: you are in a liferaft and a ship is in sight. Choose each step; the video shows what happens when you do it right. <span style="color:#8aa0b2;font-size:12px">(AI-generated training video)</span></p>` +
+  side.innerHTML = `<h2>How to use it</h2><p>Drill: you are in a liferaft and a ship is in sight. Choose each step; the video shows what happens when you do it right.</p>` +
     STEPS.map((s, i) => `<div class="step ${i < step ? "done" : i === step ? "now" : ""}"><b>${i + 1}. ${s.t}</b>${i < step ? `<div>${s.why}</div>` : ""}${i === step && s.a.length ? `<div class="acts">${s.a.map(([l, k]) => `<button class="btn" data-k="${k}">${l}</button>`).join("")}</div>` : ""}${i === step && !s.a.length ? `<div>${s.why}</div>` : ""}</div>`).join("") +
     `<div class="acts" style="margin-top:12px"><button class="btn" id="again">START AGAIN</button></div>
     <h3>REMEMBER</h3><ul><li>Smoke is a <b>daytime</b> signal; at night use flares.</li><li>Use it only when a ship or aircraft is in sight.</li><li>Always on the <b>lee side</b>, thrown clear, never held.</li></ul>`;
