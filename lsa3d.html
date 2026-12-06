@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECADEMY · LSA in 3D · Buoyant Smoke Signal</title>
+<style>
+  :root { --bg:#07111a; --pn:#0d1b27; --ln:#24394a; --tx:#dbe6ee; --mu:#8aa0b2; --ac:#ffd84d; --ok:#5fe39a; --no:#ff7a6e; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--tx); font:15px/1.5 Arial, Helvetica, sans-serif; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 16px; border-bottom:1px solid var(--ln); background:#0a1620; }
+  header b { font:800 15px/1 Arial; letter-spacing:.06em; color:#ff6b6b; }
+  header span { font:700 13px monospace; letter-spacing:.06em; }
+  header a { margin-left:auto; color:var(--mu); font-size:13px; }
+  .btn { background:#10212f; color:var(--tx); border:1px solid var(--ln); padding:8px 12px; font:700 12px monospace; letter-spacing:.05em; cursor:pointer; border-radius:4px; }
+  .btn.on, .btn.p { background:var(--ac); color:#1a1400; border-color:var(--ac); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  #wrap { display:grid; grid-template-columns:230px 1fr 360px; height:calc(100% - 49px); }
+  #items { border-right:1px solid var(--ln); overflow:auto; padding:10px; display:flex; flex-direction:column; gap:6px; }
+  #items h4 { margin:4px 0; font:700 11px monospace; color:var(--mu); letter-spacing:.08em; }
+  #items button { text-align:left; background:#0d1b27; color:var(--tx); border:1px solid var(--ln); border-radius:6px; padding:8px 10px; font-size:13.5px; cursor:pointer; }
+  #items button.on { border-color:var(--ac); background:#1b2410; }
+  #items button:disabled { color:#5b6d7a; cursor:default; }
+  #items button small { display:block; color:var(--mu); font-size:11px; }
+  #view { position:relative; overflow:hidden; background:#0b1720; touch-action:none; }
+  #view canvas { display:block; width:100%; height:100%; }
+  #modes { position:absolute; left:10px; top:10px; display:flex; gap:6px; z-index:3; }
+  #hint { position:absolute; left:10px; bottom:10px; color:#c9d6df; font-size:12px; background:#0008; padding:4px 8px; border-radius:4px; z-index:3; pointer-events:none; }
+  #say { position:absolute; left:50%; top:54px; transform:translateX(-50%); max-width:80%; background:#0a1620ee; border:1px solid var(--ac); color:#fff3c4; padding:8px 14px; border-radius:6px; font-size:14px; z-index:3; display:none; text-align:center; }
+  #say.bad { border-color:var(--no); color:#ffd2cc; }
+  #clock { position:absolute; right:10px; top:10px; font:700 14px monospace; background:#0a1620dd; border:1px solid var(--ln); padding:6px 10px; border-radius:4px; z-index:3; display:none; }
+  .pin { position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; background:var(--ac); color:#1a1400; font:800 13px/26px Arial; text-align:center; cursor:pointer; z-index:2; box-shadow:0 0 0 3px #0007; transition:opacity .15s; }
+  .pin.on { background:#fff; }
+  .pin.back { opacity:.25; }
+  #side { border-left:1px solid var(--ln); overflow:auto; padding:12px 14px 30px; }
+  #side h2 { margin:0 0 4px; font-size:18px; } #side h3 { margin:14px 0 6px; font-size:14px; color:var(--ac); font:700 12px monospace; letter-spacing:.08em; }
+  #side p { margin:0 0 8px; color:#c7d4de; font-size:14px; }
+  #side ul, #side ol { margin:0 0 8px; padding-left:20px; font-size:14px; color:#c7d4de; } #side li { margin:3px 0; }
+  .part { border:1px solid var(--ln); border-radius:6px; padding:8px 10px; margin:6px 0; background:#0d1b27; cursor:pointer; }
+  .part b { color:#fff; } .part.on { border-color:var(--ac); background:#1b2410; }
+  .part span { display:block; font-size:13px; color:#c7d4de; margin-top:2px; }
+  .step { border:1px solid var(--ln); border-radius:6px; padding:8px 10px; margin:6px 0; background:#0d1b27; font-size:14px; color:#9fb0bd; }
+  .step.now { border-color:var(--ac); color:#fff; background:#1b2410; } .step.done { color:var(--ok); }
+  .step .acts { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .src { font-size:12px; color:var(--mu); margin-top:14px; border-top:1px solid var(--ln); padding-top:8px; }
+  @media (max-width:900px) {
+    #wrap { grid-template-columns:1fr; grid-template-rows:auto 56vh auto; height:auto; }
+    #items { flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid var(--ln); } #items h4 { display:none; } #items button { flex:0 0 auto; }
+    #side { border-left:0; }
+  }
+</style>
+<meta name="robots" content="noindex">
+<style>#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#07111a;color:#dbe6ee}#gate h1{font-size:19px;margin:0 0 8px}#gate p{margin:0 0 10px;color:#8aa0b2}#gate a{color:#ffd84d;font-weight:600}</style>
+<script>window.LSA3D_GATED = true;</script>
+<script src="/maint.js" defer></script>
+</head>
+<body>
+<header><b>ECADEMY</b><span>LSA IN 3D · THIRD OFFICER · LIFE-SAVING APPLIANCES</span><a href="index.html">Back to ECADEMY</a></header>
+<div id="wrap">
+  <div id="items">
+    <h4>PYROTECHNICS</h4>
+    <button class="on" data-k="smoke">Buoyant Smoke Signal<small>Rotate · parts · how to use</small></button>
+    <button disabled>Red Hand Flare<small>Coming next</small></button>
+    <button disabled>Rocket Parachute Flare<small>Coming next</small></button>
+    <h4>PERSONAL</h4>
+    <button disabled>Lifebuoy<small>Coming next</small></button>
+    <button disabled>Lifejacket<small>Coming next</small></button>
+    <button disabled>Immersion Suit<small>Coming next</small></button>
+    <h4>SURVIVAL CRAFT</h4>
+    <button disabled>Liferaft &amp; HRU<small>Coming next</small></button>
+    <button disabled>Lifeboat &amp; Davit<small>Coming next</small></button>
+  </div>
+  <div id="view">
+    <div id="modes"><button class="btn on" data-m="parts">PARTS</button><button class="btn" data-m="use">HOW TO USE</button></div>
+    <div id="say"></div><div id="clock"></div>
+    <div id="hint">Drag to turn · scroll or pinch to zoom · tap a number</div>
+  </div>
+  <div id="side"></div>
+</div>
+
+<script type="importmap">{ "imports": { "three": "./assets/three-0.160.0/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+const $ = s => document.querySelector(s), view = $("#view"), side = $("#side");
+
+/* ---------- renderer, scene, camera and a simple orbit control ---------- */
+const R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.outputColorSpace = THREE.SRGBColorSpace;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; view.appendChild(R.domElement);
+const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, 0.05, 4000);
+const orb = { th: 0.5, ph: 1.25, r: 7, tg: new THREE.Vector3(0, 1.3, 0), min: 3, max: 14 };
+function placeCam() { const o = orb; cam.position.set(o.tg.x + o.r * Math.sin(o.ph) * Math.sin(o.th), o.tg.y + o.r * Math.cos(o.ph), o.tg.z + o.r * Math.sin(o.ph) * Math.cos(o.th)); cam.lookAt(o.tg); }
+{ let drag = null, pts = new Map();
+  R.domElement.addEventListener("pointerdown", e => { pts.set(e.pointerId, [e.clientX, e.clientY]); drag = [e.clientX, e.clientY]; R.domElement.setPointerCapture(e.pointerId); });
+  R.domElement.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId);
+    if (pts.size === 2) { const q = [...pts.values()], d0 = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); pts.set(e.pointerId, [e.clientX, e.clientY]); const r = [...pts.values()], d1 = Math.hypot(r[0][0] - r[1][0], r[0][1] - r[1][1]); orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * d0 / Math.max(1, d1))); return; }
+    orb.th -= (e.clientX - p[0]) * 0.008; orb.ph = Math.min(1.62, Math.max(0.25, orb.ph - (e.clientY - p[1]) * 0.006)); pts.set(e.pointerId, [e.clientX, e.clientY]); });
+  const up = e => pts.delete(e.pointerId); R.domElement.addEventListener("pointerup", up); R.domElement.addEventListener("pointercancel", up);
+  R.domElement.addEventListener("wheel", e => { e.preventDefault(); orb.r = Math.min(orb.max, Math.max(orb.min, orb.r * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
+}
+function size() { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener("resize", size);
+
+/* ---------- lights and the two backdrops (studio and open sea) ---------- */
+S.add(new THREE.HemisphereLight(0xdfefff, 0x2a3440, 0.35));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(5, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); S.add(sun);
+const fill = new THREE.DirectionalLight(0xbcd4ff, 0.7); fill.position.set(-6, 3, -4); S.add(fill);
+const studio = new THREE.Group(); S.add(studio);
+{ const g = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: 0x0e161d, roughness: 0.95 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; studio.add(g); }
+const sea = new THREE.Group(); sea.visible = false; S.add(sea);
+const seaU = { t: { value: 0 } };
+{ const m = new THREE.ShaderMaterial({ uniforms: seaU, vertexShader: `uniform float t; varying vec3 vP; varying vec3 vN;
+      float h(vec2 p){ return 0.10*sin(p.x*0.55+t*1.1)+0.07*sin(p.y*0.8-t*1.3)+0.04*sin((p.x+p.y)*1.7+t*2.0); }
+      void main(){ vec3 p=position; p.z+=h(p.xy); vec2 e=vec2(0.05,0.0); vN=normalize(vec3(-(h(p.xy+e.xy)-h(p.xy-e.xy))/0.1, -(h(p.xy+e.yx)-h(p.xy-e.yx))/0.1, 1.0)); vec4 w=modelMatrix*vec4(p,1.0); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: `varying vec3 vP; varying vec3 vN; uniform float t;
+      void main(){ vec3 n=normalize(vec3(vN.x,vN.z,-vN.y)); vec3 v=normalize(cameraPosition-vP); float f=pow(1.0-max(dot(n,v),0.0),4.0);
+        vec3 deep=vec3(0.03,0.18,0.30), sky=vec3(0.62,0.78,0.90); vec3 c=mix(deep,sky,0.15+0.7*f);
+        vec3 l=normalize(vec3(0.45,0.75,0.5)); c+=vec3(1.0)*pow(max(dot(reflect(-l,n),v),0.0),120.0)*0.8;
+        float d=length(vP.xz-cameraPosition.xz); c=mix(c,vec3(0.70,0.82,0.92),smoothstep(60.0,700.0,d)); gl_FragColor=vec4(c,1.0);
+#include <colorspace_fragment>
+
+      }` });
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400, 220, 220), m); w.rotation.x = -Math.PI / 2; sea.add(w);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1800, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+    vertexShader: `varying vec3 p; void main(){ p=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader: `varying vec3 p; void main(){ vec3 c=mix(vec3(0.72,0.84,0.93), vec3(0.28,0.52,0.80), smoothstep(0.0,0.5,p.y)); gl_FragColor=vec4(c,1.0);
+#include <colorspace_fragment>
+
+    }` })); sea.add(sky);
+}
+function waveH(x, z, t) { return 0.10 * Math.sin(x * 0.55 + t * 1.1) + 0.07 * Math.sin(-z * 0.8 - t * 1.3) + 0.04 * Math.sin((x - z) * 1.7 + t * 2.0); }
+
+/* ---------- the buoyant smoke signal (training model, about 23 cm × 15 cm, 1 unit = 10 cm) ---------- */
+function labelTex() {
+  // the front is the real label photo, unwrapped onto the can; the back carries the inspection markings
+  const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const x = c.getContext("2d");
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const back = () => { x.fillStyle = "#ec580e"; x.fillRect(0, 0, 2048, 1024); x.fillStyle = "#141210"; x.textAlign = "left";
+    x.fillRect(0, 168, 2048, 4); x.fillRect(0, 975, 2048, 4);
+    [["EXPIRY DATE", "NOV 2028"], ["DATE OF MANUFACTURE", "NOV 2025"], ["LOT No.", "TR-2511-047"]].forEach(([a, b], i) => { const y = 300 + i * 150; x.font = "700 30px Arial"; x.fillText(a, 1500, y); x.font = "900 " + (i ? 44 : 66) + "px Arial"; x.fillText(b, 1500, y + (i ? 52 : 70)); });
+    ["Store dry, away from heat.", "Replace before the expiry date.", "Do not use if the can is dented,", "rusty or swollen."].forEach((s, i) => { x.font = "700 30px Arial"; x.fillText(s, 90, 330 + i * 44); });
+    x.font = "700 26px Arial"; x.fillText("Type-approved signal: the real product", 90, 560); x.fillText("carries its approval mark here.", 90, 596); x.fillText("TRAINING MODEL · ECADEMY", 90, 680); t.needsUpdate = true; };
+  back();
+  const im = new Image(); im.onload = () => { const w = im.width, x0 = 1024 - w / 2; x.drawImage(im, x0, 0, w, 1024);
+    for (const [a, d] of [[x0, 1], [x0 + w, -1]]) { const g = x.createLinearGradient(a, 0, a + d * 40, 0); g.addColorStop(0, "#ec580e"); g.addColorStop(1, "rgba(236,88,14,0)"); x.fillStyle = g; x.fillRect(Math.min(a, a + d * 40), 0, 40, 1024); }
+    t.needsUpdate = true; };
+  im.src = "assets/lsa_smoke_label.webp"; return t;
+}
+const smoke = new THREE.Group(); S.add(smoke);
+const pm = new THREE.PMREMGenerator(R); { const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, color: 0x6c7c88 })));
+  for (const [px, py, pz, sx, sy, k] of [[0, 30, 0, 40, 1, 3], [-30, 8, 10, 1, 20, 2.2], [30, 10, -10, 1, 14, 1.4], [0, 6, 35, 26, 12, 1.2]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(sx || 1, sy, sx === 1 ? 20 : sx), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k) })); b.position.set(px, py, pz); es.add(b); }
+  S.environment = pm.fromScene(es, 0.04).texture; }
+const TIN = new THREE.MeshStandardMaterial({ color: 0xd6dade, roughness: 0.22, metalness: 1 });
+const CAPM = new THREE.MeshPhysicalMaterial({ color: 0xff5410, roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.3 });
+const RAD = 0.66, H = 2.3;
+const body = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, H * 0.9, 96, 1, true), new THREE.MeshStandardMaterial({ map: labelTex(), roughness: 0.32, metalness: 0.25 }));
+body.rotation.y = Math.PI; body.position.y = H / 2; body.castShadow = true; smoke.add(body);
+for (const y of [0.04, H * 0.95 + 0.02]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(RAD + 0.01, RAD + 0.01, y < 1 ? 0.12 : 0.1, 96), TIN); r.position.y = y + (y < 1 ? 0.02 : 0); r.castShadow = true; smoke.add(r); }
+{ const lid = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, 0.04, 96), TIN); lid.position.y = H + 0.02; smoke.add(lid);
+  const bot = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD, 0.04, 96), TIN); bot.position.y = 0.0; smoke.add(bot); }
+// pull ring on a short wire stem, under the cap
+const ring = new THREE.Group(); ring.position.y = H + 0.02; smoke.add(ring);
+{ const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.06, 12), TIN); stem.position.y = 0.03; ring.add(stem);
+  const tor = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 12, 40), TIN); tor.position.y = 0.07; ring.add(tor);
+  const port = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.03, 24), new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8 })); port.position.y = 0.005; ring.add(port); }
+ring.rotation.z = Math.PI / 2 * 0; ring.children[1].rotation.x = Math.PI / 2;
+// press-on plastic cap with a lift tab
+const cap = new THREE.Group(); cap.position.y = H - 0.2; smoke.add(cap);
+{ const top = new THREE.Mesh(new THREE.CylinderGeometry(RAD + 0.05, RAD + 0.05, 0.08, 96), CAPM); top.position.y = 0.32; cap.add(top);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(RAD + 0.06, RAD + 0.06, 0.34, 96, 1, true), CAPM); skirt.position.y = 0.17; cap.add(skirt);
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(RAD + 0.06, 0.035, 10, 96), CAPM); lip.rotation.x = Math.PI / 2; lip.position.y = 0.35; cap.add(lip);
+  const tab = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.06, 0.16), new THREE.MeshStandardMaterial({ color: 0xe8261b, roughness: 0.4 })); tab.position.set(-(RAD + 0.2), 0.3, 0); cap.add(tab);
+  cap.traverse(o => { if (o.isMesh) o.castShadow = true; }); }
+const capHome = cap.position.clone();
+
+/* ---------- the liferaft for the "how to use" scene ---------- */
+const raft = new THREE.Group(); raft.visible = false; S.add(raft);
+{ const blk = new THREE.MeshStandardMaterial({ color: 0x1c1f22, roughness: 0.6 }), orn = new THREE.MeshStandardMaterial({ color: 0xff6a1a, roughness: 0.7, side: THREE.DoubleSide });
+  for (const y of [0.25, 0.75]) { const t = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.28, 16, 64), blk); t.rotation.x = Math.PI / 2; t.position.y = y; raft.add(t); }
+  const can = new THREE.Mesh(new THREE.SphereGeometry(2.7, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), orn); can.scale.y = 0.75; can.position.y = 0.95; raft.add(can);
+  const door = new THREE.Mesh(new THREE.CircleGeometry(0.9, 32, 0, Math.PI), new THREE.MeshBasicMaterial({ color: 0x0a0a0a })); door.position.set(0, 1.0, 2.62); raft.add(door);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x666666 })); lamp.position.y = 3.0; raft.add(lamp);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, tp = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.12, 0.02), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, metalness: 0.4 })); tp.position.set(Math.sin(a) * 2.2, 2.1, Math.cos(a) * 2.2); tp.lookAt(0, 2.1, 0); tp.rotateY(Math.PI); raft.add(tp); }
+}
+// a ship on the horizon
+const ship = new THREE.Group(); ship.visible = false; S.add(ship);
+{ const m = new THREE.MeshStandardMaterial({ color: 0x3a4650, roughness: 0.8 }); const h = new THREE.Mesh(new THREE.BoxGeometry(30, 4, 5), m); h.position.y = 2; ship.add(h);
+  const sup = new THREE.Mesh(new THREE.BoxGeometry(5, 6, 4.4), new THREE.MeshStandardMaterial({ color: 0xe9edf0 })); sup.position.set(-10, 7, 0); ship.add(sup); ship.scale.setScalar(1.6); ship.position.set(40, 0, -420); ship.rotation.y = 0.35; }
+
+/* ---------- orange smoke ---------- */
+const puffTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.5, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; })();
+const puffs = []; const puffG = new THREE.Group(); S.add(puffG);
+for (let i = 0; i < 260; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: 0xff6a10, transparent: true, depthWrite: false, opacity: 0, toneMapped: false })); s.visible = false; puffG.add(s); puffs.push({ s, age: 0, life: 1, v: new THREE.Vector3() }); }
+let emit = 0, wind = new THREE.Vector3(1, 0, 0);
+function spawn(src) { const p = puffs.find(p => !p.s.visible); if (!p) return; p.s.visible = true; p.age = 0; p.life = 5 + Math.random() * 3; p.s.position.copy(src); p.v.set((Math.random() - 0.5) * 0.4, 0.9 + Math.random() * 0.5, (Math.random() - 0.5) * 0.4); }
+function stepPuffs(dt) { for (const p of puffs) { if (!p.s.visible) continue; p.age += dt; const k = p.age / p.life; if (k >= 1) { p.s.visible = false; continue; }
+  p.v.y *= 0.985; p.s.position.addScaledVector(p.v, dt).addScaledVector(wind, dt * (0.6 + 2.6 * k)); const sc = 0.5 + 5.5 * k; p.s.scale.set(sc, sc, 1); p.s.material.opacity = 0.85 * (1 - k) * Math.min(1, p.age * 3); p.s.material.color.setHSL(0.058, 1, 0.47 + 0.10 * k); } }
+
+/* ---------- parts, pins and the information panel ---------- */
+const PARTS = [
+  { n: "Plastic cap", p: [0, H, RAD + 0.08], d: "Press-on cover that keeps the ignition dry and stops the ring being pulled by accident. Lift it by the red tab." },
+  { n: "Pull ring (ignition)", p: [0, H + 0.2, 0], d: "Self-contained means of ignition: no matches or lighter needed. Pulling it firmly upward ignites the signal." },
+  { n: "Instructions on the casing", p: [0, H * 0.42, RAD + 0.02], d: "The LSA Code requires brief instructions or diagrams on the casing, so anyone can use it in the dark, cold or under stress." },
+  { n: "Expiry date and lot number", p: [RAD * 0.9, H * 0.62, -RAD * 0.5], d: "Pyrotechnics deteriorate with age. Check the expiry date at every inspection and replace the signal before it expires." },
+  { n: "Water-resistant casing", p: [RAD + 0.02, H * 0.25, 0.1], d: "The casing keeps the composition dry. A dented, rusty or swollen casing means the signal must be replaced." },
+  { n: "Floating body", p: [0.35, 0.15, RAD - 0.1], d: "It floats upright in calm water and must not be swamped in a seaway, so the smoke keeps coming out on top." },
+];
+const pinEls = PARTS.map((q, i) => { const e = document.createElement("div"); e.className = "pin"; e.textContent = i + 1; e.onclick = () => pick(i); view.appendChild(e); return e; });
+let cur = -1;
+function pick(i) { cur = i; pinEls.forEach((e, j) => e.classList.toggle("on", j === i)); document.querySelectorAll(".part").forEach((e, j) => e.classList.toggle("on", j === i));
+  const p = new THREE.Vector3(...PARTS[i].p); orb.th = Math.atan2(p.x, p.z) || orb.th; }
+function sidePARTS() {
+  side.innerHTML = `<h2>Buoyant Smoke Signal</h2><p>A daytime distress signal used from a lifeboat or liferaft. Once ignited and thrown into the sea, it floats and gives off dense orange smoke that a ship or aircraft can see from far away.</p>
+  <h3>PARTS · TAP A NUMBER</h3>${PARTS.map((q, i) => `<div class="part" data-i="${i}"><b>${i + 1} · ${q.n}</b><span>${q.d}</span></div>`).join("")}
+  <h3>LSA CODE REQUIREMENTS (3.3)</h3><ul>
+  <li>Contained in a water-resistant casing.</li><li>Does not ignite explosively when used as instructed.</li><li>Brief instructions or diagrams printed on the casing.</li>
+  <li>Gives off smoke of a highly visible colour at a uniform rate for <b>not less than 3 minutes</b> when floating in calm water.</li>
+  <li>Gives off <b>no flame</b> during the whole smoke time.</li><li>Is not swamped in a seaway.</li><li>Keeps giving smoke when submerged for <b>10 seconds under 100 mm</b> of water.</li></ul>
+  <h3>WHERE YOU FIND IT</h3><ul><li>Lifeboat equipment: 2 buoyant smoke signals.</li><li>Liferaft equipment: 2 buoyant smoke signals.</li></ul>
+  <h3>INSPECTION CHECK</h3><ul><li>Expiry date not passed; replace before expiry.</li><li>Casing not dented, rusty or swollen; cap in place.</li><li>Quantity correct in each survival craft.</li></ul>
+  <p class="src">Training model. Requirements from the International Life-Saving Appliance (LSA) Code, chapter III, 3.3, and chapter IV equipment lists. The real signal follows its maker's instructions and carries its type-approval mark.</p>`;
+  side.querySelectorAll(".part").forEach(e => e.onclick = () => pick(+e.dataset.i));
+}
+
+/* ---------- "how to use": a guided drill on a liferaft ---------- */
+const STEPS = [
+  { t: "Check the signal before you use it", a: [["Check the expiry date", "exp"]], why: "An expired signal may fail. This one expires NOV 2028: good to use." },
+  { t: "A ship is in sight. Which side of the liferaft do you go to?", a: [["Downwind (lee) side", "lee"], ["Upwind (windward) side", "wind"]], why: "Use smoke only when a ship or aircraft is in sight. Go to the lee side so the smoke blows away from the raft, not into it." },
+  { t: "Open the plastic cap", a: [["Lift the cap by its tab", "cap"]], why: "The cap keeps the ignition dry. Keep the signal pointing outboard, away from people." },
+  { t: "Pull the ring up firmly", a: [["Pull the ring", "pull"]], why: "The signal ignites. Do not hold it: throw it at once." },
+  { t: "Throw it into the sea", a: [["Throw it downwind", "throwlee"], ["Keep holding it", "hold"], ["Throw it upwind", "throwwind"]], why: "Thrown downwind it floats clear and the smoke drifts away from the raft, where the ship can see it." },
+  { t: "Watch the smoke", a: [], why: "Orange smoke for at least 3 minutes, no flame. Keep the second signal for when the ship comes closer or an aircraft passes." },
+];
+let step = 0, mode = "parts", phase = "idle", thrown = 0, smokeT = 0, sayT = 0;
+function say(s, bad) { const e = $("#say"); e.textContent = s; e.className = bad ? "bad" : ""; e.style.display = "block"; sayT = 6; }
+function sideUSE() {
+  side.innerHTML = `<h2>How to use it</h2><p>Drill: you are in a liferaft. The wind blows from left to right (see the smoke and the waves). Do each step in order.</p>` +
+    STEPS.map((s, i) => `<div class="step ${i < step ? "done" : i === step ? "now" : ""}"><b>${i + 1}. ${s.t}</b>${i < step ? `<div>${s.why}</div>` : ""}${i === step && s.a.length ? `<div class="acts">${s.a.map(([l, k]) => `<button class="btn" data-k="${k}">${l}</button>`).join("")}</div>` : ""}${i === step && !s.a.length ? `<div>${s.why}</div>` : ""}</div>`).join("") +
+    `<div class="acts" style="margin-top:12px"><button class="btn" id="again">START AGAIN</button></div>
+    <h3>REMEMBER</h3><ul><li>Smoke is a <b>daytime</b> signal; at night use flares.</li><li>Use it only when a ship or aircraft is in sight.</li><li>Always on the <b>lee side</b>, thrown clear, never held.</li></ul>`;
+  side.querySelectorAll("[data-k]").forEach(b => b.onclick = () => act(b.dataset.k)); $("#again").onclick = startUse;
+}
+function act(k) {
+  const ok = () => { step++; sideUSE(); };
+  if (k === "exp") { say("Expiry date NOV 2028: still valid."); return ok(); }
+  if (k === "wind") return say("Wrong side: on the windward side the smoke blows back over the raft and the survivors.", true);
+  if (k === "lee") { say("Correct: on the lee side the smoke goes away from the raft."); return ok(); }
+  if (k === "cap") { phase = "capoff"; return ok(); }
+  if (k === "pull") { phase = "lit"; emit = 1; smokeT = 0; say("Ignited! Throw it at once."); return ok(); }
+  if (k === "hold") return say("Never hold it after ignition: it gets hot and the smoke blinds you. Throw it clear, downwind.", true);
+  if (k === "throwwind") return say("Thrown upwind, it drifts back to the raft and the smoke covers you. Throw it downwind.", true);
+  if (k === "throwlee") { phase = "thrown"; thrown = 0; $("#clock").style.display = "block"; say("Good. It floats clear and the smoke drifts away from the raft."); return ok(); }
+}
+function startUse() { step = 0; phase = "idle"; emit = 0; thrown = 0; smokeT = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02;
+  smoke.position.set(3.3, 1.5, 1.0); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(0.3); $("#clock").style.display = "none"; Object.assign(orb, { th: 0.12, ph: 1.4, r: 17, min: 6, max: 45 }); orb.tg.set(5, 1.0, 0); sideUSE(); }
+function setMode(m) { mode = m; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  const u = m === "use"; studio.visible = !u; sea.visible = raft.visible = ship.visible = u; pinEls.forEach(e => e.style.display = u ? "none" : "");
+  $("#hint").textContent = u ? "Drag to look around · follow the steps on the right" : "Drag to turn · scroll or pinch to zoom · tap a number"; $("#say").style.display = "none";
+  if (u) startUse(); else { phase = "idle"; emit = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02; smoke.position.set(0, 0, 0); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(1); $("#clock").style.display = "none";
+    Object.assign(orb, { th: 0.5, ph: 1.25, r: 7, min: 3, max: 14 }); orb.tg.set(0, 1.3, 0); sidePARTS(); } }
+document.querySelectorAll("#modes .btn").forEach(b => b.onclick = () => setMode(b.dataset.m));
+
+/* ---------- animation ---------- */
+const clk = new THREE.Clock(), tmp = new THREE.Vector3(), SPEED = 6;   // the 3-minute smoke is shown 6 times faster
+function frame() {
+  const dt = Math.min(0.05, clk.getDelta()), t = clk.elapsedTime; seaU.t.value = t;
+  if (sayT > 0 && (sayT -= dt) <= 0) $("#say").style.display = "none";
+  if (phase === "capoff" || phase === "lit" || phase === "thrown") { cap.position.lerp(tmp.set(-1.7, H - 0.6, 0.6), 0.08); cap.rotation.z += (1.2 - cap.rotation.z) * 0.08; }
+  if (phase === "lit" || phase === "thrown") ring.position.y += (H + 0.9 - ring.position.y) * 0.15;
+  if (phase === "thrown") { thrown = Math.min(1, thrown + dt * 0.7); const x = 3.3 + thrown * 5.2, y = 1.5 + Math.sin(thrown * Math.PI) * 2.0 - thrown * 1.4;
+    smoke.position.set(x, thrown < 1 ? y : waveH(x, 1.0, t) - 0.25, 1.0); smoke.rotation.z = thrown < 1 ? -thrown * 4 : 0.08 * Math.sin(t * 1.4); cap.visible = false;
+    if (thrown >= 1) { smokeT += dt * SPEED; const left = Math.max(0, 180 - smokeT); $("#clock").textContent = "SMOKE " + Math.floor(left / 60) + ":" + String(Math.floor(left % 60)).padStart(2, "0") + " left (shown 6× faster)"; if (left <= 0) { emit = 0; say("3 minutes of smoke done. The ship has seen you and is altering course towards the raft."); phase = "done"; } } }
+  else cap.visible = true;
+  if (mode === "use") { raft.position.y = waveH(0, 0, t) - 0.2; raft.rotation.z = 0.04 * Math.sin(t * 1.1); raft.rotation.x = 0.03 * Math.sin(t * 0.9); }
+  if (emit) { const n = phase === "thrown" ? 3 : 2; for (let i = 0; i < n; i++) { smoke.localToWorld(tmp.set(0, H + 0.1, 0)); spawn(tmp); } }
+  wind.set(mode === "use" ? 1.6 : 0.4, 0, 0); stepPuffs(dt);
+  placeCam(); R.render(S, cam);
+  if (mode === "parts") { const v = cam.position.clone().sub(orb.tg).setY(0).normalize(); PARTS.forEach((q, i) => { const w = new THREE.Vector3(...q.p); const sp = w.clone().project(cam);
+      pinEls[i].style.left = ((sp.x + 1) / 2 * view.clientWidth) + "px"; pinEls[i].style.top = ((1 - sp.y) / 2 * view.clientHeight) + "px";
+      const n = new THREE.Vector3(w.x, 0, w.z); pinEls[i].classList.toggle("back", n.lengthSq() > 0.05 && n.normalize().dot(v) < -0.1); }); }
+  requestAnimationFrame(frame);
+}
+window.LSA3D_START = () => { size(); setMode("parts"); frame(); };
+if (!window.LSA3D_GATED || window.LSA3D_GO) window.LSA3D_START();
+</script>
+<div id="gate"><div><h1>Loading…</h1></div></div>
+<script src="assets/supabase-2.117.2.js"></script>
+<script>
+(async function () {
+  var g = document.getElementById('gate');
+  var stop = function (t, p) { g.innerHTML = '<div><h1>' + t + '</h1><p>' + p + '</p><p><a href="index.html">Go to ECADEMY</a></p></div>'; };
+  try {
+    var sb = window.supabase.createClient('https://eazrfhrbhftskcrffjun.supabase.co', 'sb_publishable_i1yPRozADgoCxDsU676f_A_bISeo-4I', { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+    var s = (await sb.auth.getSession()).data.session;
+    if (!s) return stop('Sign in required', 'Sign in to ECADEMY first, then open this trainer again.');
+    var r = await sb.rpc('my_status'); if (r.error) throw r.error;
+    var d = r.data, m = d && d.member, member = !!(d && (d.admin || (m && !m.revoked && (!m.expires_at || new Date(m.expires_at) > new Date()))));
+    if (!member) return stop('An active ECADEMY account is required', 'LSA in 3D is part of ECADEMY training.');
+    g.remove(); if (window.LSA3D_START) window.LSA3D_START(); else window.LSA3D_GO = true;
+  } catch (e) { stop('The trainer could not be opened', 'Check your connection and try again.'); }
+})();
+</script>
+</body>
+</html>
