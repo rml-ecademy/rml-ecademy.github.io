@@ -280,8 +280,8 @@ function sidePARTS() {
 /* ---------- "how to use": a guided drill on a liferaft ---------- */
 const STEPS = [
   { t: "Check the signal before you use it", a: [["Check the expiry date", "exp"]], why: "An expired signal may fail. This one expires NOV 2028: good to use." },
-  { t: "A ship is in sight. Which side of the liferaft do you go to?", a: [["Downwind (lee) side", "lee"], ["Upwind (windward) side", "wind"]], why: "Use smoke only when a ship or aircraft is in sight. Go to the lee side so the smoke blows away from the raft, not into it." },
   { t: "Open the plastic cap", a: [["Lift the cap by its tab", "cap"]], why: "The cap keeps the ignition dry. Keep the signal pointing outboard, away from people." },
+  { t: "A ship is in sight. Which side of the liferaft do you go to?", a: [["Downwind (lee) side", "lee"], ["Upwind (windward) side", "wind"]], why: "Use smoke only when a ship or aircraft is in sight. Go to the lee side so the smoke blows away from the raft, not into it." },
   { t: "Pull the ring up firmly", a: [["Pull the ring", "pull"]], why: "The signal ignites. Do not hold it: throw it at once." },
   { t: "Throw it into the sea", a: [["Throw it downwind", "throwlee"], ["Keep holding it", "hold"], ["Throw it upwind", "throwwind"]], why: "Thrown downwind it floats clear and the smoke drifts away from the raft, where the ship can see it." },
   { t: "Watch the smoke", a: [], why: "Orange smoke for at least 3 minutes, no flame. Keep the second signal for when the ship comes closer or an aircraft passes." },
@@ -289,23 +289,29 @@ const STEPS = [
 let step = 0, mode = "parts", phase = "idle", thrown = 0, smokeT = 0, sayT = 0;
 function say(s, bad) { const e = $("#say"); e.textContent = s; e.className = bad ? "bad" : ""; e.style.display = "block"; sayT = 6; }
 function sideUSE() {
-  side.innerHTML = `<h2>How to use it</h2><p>Drill: you are in a liferaft. The wind blows from left to right (see the smoke and the waves). Do each step in order.</p>` +
+  side.innerHTML = `<h2>How to use it</h2><p>Drill: you are in a liferaft and a ship is in sight. Choose each step; the video shows what happens when you do it right.</p>` +
     STEPS.map((s, i) => `<div class="step ${i < step ? "done" : i === step ? "now" : ""}"><b>${i + 1}. ${s.t}</b>${i < step ? `<div>${s.why}</div>` : ""}${i === step && s.a.length ? `<div class="acts">${s.a.map(([l, k]) => `<button class="btn" data-k="${k}">${l}</button>`).join("")}</div>` : ""}${i === step && !s.a.length ? `<div>${s.why}</div>` : ""}</div>`).join("") +
     `<div class="acts" style="margin-top:12px"><button class="btn" id="again">START AGAIN</button></div>
     <h3>REMEMBER</h3><ul><li>Smoke is a <b>daytime</b> signal; at night use flares.</li><li>Use it only when a ship or aircraft is in sight.</li><li>Always on the <b>lee side</b>, thrown clear, never held.</li></ul>`;
-  side.querySelectorAll("[data-k]").forEach(b => b.onclick = () => act(b.dataset.k)); $("#again").onclick = startUse;
+  side.querySelectorAll("[data-k]").forEach(b => b.onclick = () => act(b.dataset.k)); $("#again").onclick = startUseV;
 }
+const SEG = { exp: [0, 5], cap: [5, 7.5], lee: [7.5, 9.6], pull: [9.6, 11.2], throwlee: [11.2, 14.5], watch: [14.5, 20.1] };
+let segEnd = 0; const V = () => $("#vid");
+function playSeg(k) { const s = SEG[k]; if (!s) return; const v = V(); segEnd = s[1]; v.currentTime = s[0]; v.play().catch(() => {}); }
+document.addEventListener("DOMContentLoaded", () => {});
+setInterval(() => { const v = V(); if (mode === "use" && segEnd && v.currentTime >= segEnd - 0.05) { v.pause(); if (segEnd === SEG.throwlee[1] && step === 5) { segEnd = SEG.watch[1]; v.play().catch(() => {}); } else segEnd = 0; } }, 50);
 function act(k) {
-  const ok = () => { step++; sideUSE(); };
+  const ok = () => { playSeg(k); step++; sideUSE(); };
   if (k === "exp") { say("Expiry date NOV 2028: still valid."); return ok(); }
   if (k === "wind") return say("Wrong side: on the windward side the smoke blows back over the raft and the survivors.", true);
   if (k === "lee") { say("Correct: on the lee side the smoke goes away from the raft."); return ok(); }
-  if (k === "cap") { phase = "capoff"; return ok(); }
-  if (k === "pull") { phase = "lit"; emit = 1; smokeT = 0; say("Ignited! Throw it at once."); return ok(); }
+  if (k === "cap") { say("Cap off. Keep the signal pointing outboard, away from people."); return ok(); }
+  if (k === "pull") { say("Ignited: throw it at once."); return ok(); }
   if (k === "hold") return say("Never hold it after ignition: it gets hot and the smoke blinds you. Throw it clear, downwind.", true);
   if (k === "throwwind") return say("Thrown upwind, it drifts back to the raft and the smoke covers you. Throw it downwind.", true);
-  if (k === "throwlee") { phase = "thrown"; thrown = 0; $("#clock").style.display = "block"; say("Good. It floats clear and the smoke drifts away from the raft."); return ok(); }
+  if (k === "throwlee") { say("Good. It floats clear and the smoke drifts away from the raft."); return ok(); }
 }
+function startUseV() { step = 0; segEnd = 0; const v = V(); v.controls = false; v.pause(); v.currentTime = 0.05; $("#lessonV").style.display = "flex"; sideUSE(); }
 function startUse() { step = 0; phase = "idle"; emit = 0; thrown = 0; smokeT = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02;
   smoke.position.set(2.05, 0.95, 0.35); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(0.13); puffScale = 0.75; $("#clock").style.display = "none"; Object.assign(orb, { th: 0.55, ph: 1.42, r: 10.5, min: 4, max: 40 }); orb.tg.set(2.4, 0.8, 0); sideUSE(); }
 let pCap = false, pRing = false;
@@ -346,12 +352,12 @@ function sideLESSON() {
       if (done === QZ.length) { const t = document.createElement("p"); t.innerHTML = `<b>Score: ${sc} of ${QZ.length} (${Math.round(sc / QZ.length * 100)}%)</b>`; qz.appendChild(t); } });
     qz.appendChild(d); });
 }
-function setMode(m) { const L = m === "lesson"; side.scrollTop = 0; $("#lessonV").style.display = L ? "flex" : "none"; $("#hint").style.display = L ? "none" : ""; if (!L) $("#vid").pause();
+function setMode(m) { const L = m === "lesson"; side.scrollTop = 0; $("#lessonV").style.display = L || m === "use" ? "flex" : "none"; $("#hint").style.display = L || m === "use" ? "none" : ""; $("#vid").pause(); $("#vid").controls = L; segEnd = 0;
   if (L) { mode = m; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m)); $("#pbar").style.display = "none"; pinEls.forEach(e => e.style.display = "none"); $("#say").style.display = "none"; $("#clock").style.display = "none"; sideLESSON(); return; }
   mode = m; $("#pbar").style.display = m === "parts" ? "flex" : "none"; setCap(false); $("#say").style.display = "none"; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  applyEnv(); const u = m === "use"; studio.visible = !u; sea.visible = raft.visible = ship.visible = u; pinEls.forEach(e => e.style.display = u ? "none" : "");
+  applyEnv(); const u = m === "use"; studio.visible = !u; sea.visible = raft.visible = ship.visible = false; pinEls.forEach(e => e.style.display = u ? "none" : "");
   $("#hint").textContent = u ? "Drag to look around · follow the steps on the right" : "Drag to turn · scroll or pinch to zoom · tap the cap to take it off · tap a number"; $("#say").style.display = "none";
-  if (u) startUse(); else { phase = "idle"; emit = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02; smoke.position.set(0, 0, 0); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(1); puffScale = 1; $("#clock").style.display = "none";
+  if (u) startUseV(); else { phase = "idle"; emit = 0; puffs.forEach(p => p.s.visible = false); cap.position.copy(capHome); cap.rotation.set(0, 0, 0); ring.position.y = H + 0.02; smoke.position.set(0, 0, 0); smoke.rotation.set(0, 0, 0); smoke.scale.setScalar(1); puffScale = 1; $("#clock").style.display = "none";
     Object.assign(orb, { th: 0.5, ph: 1.25, r: 7, min: 3, max: 14 }); orb.tg.set(0, 1.3, 0); sidePARTS(); } }
 document.querySelectorAll("#modes .btn").forEach(b => b.onclick = () => setMode(b.dataset.m));
 
