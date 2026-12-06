@@ -289,7 +289,7 @@ const STEPS = [
 let step = 0, mode = "parts", phase = "idle", thrown = 0, smokeT = 0, sayT = 0;
 function say(s, bad) { const e = $("#say"); e.textContent = s; e.className = bad ? "bad" : ""; e.style.display = "block"; sayT = 6; }
 function sideUSE() {
-  side.innerHTML = `<h2>How to use it</h2><p>Drill: you are in a liferaft and a ship is in sight. Choose each step; the video shows what happens when you do it right.</p>` +
+  side.innerHTML = `<h2>How to use it</h2><p>Drill: you are in a liferaft and a ship is in sight. Choose each step; the video shows what happens when you do it right. <span style="color:#8aa0b2;font-size:12px">(AI-generated training video)</span></p>` +
     STEPS.map((s, i) => `<div class="step ${i < step ? "done" : i === step ? "now" : ""}"><b>${i + 1}. ${s.t}</b>${i < step ? `<div>${s.why}</div>` : ""}${i === step && s.a.length ? `<div class="acts">${s.a.map(([l, k]) => `<button class="btn" data-k="${k}">${l}</button>`).join("")}</div>` : ""}${i === step && !s.a.length ? `<div>${s.why}</div>` : ""}</div>`).join("") +
     `<div class="acts" style="margin-top:12px"><button class="btn" id="again">START AGAIN</button></div>
     <h3>REMEMBER</h3><ul><li>Smoke is a <b>daytime</b> signal; at night use flares.</li><li>Use it only when a ship or aircraft is in sight.</li><li>Always on the <b>lee side</b>, thrown clear, never held.</li></ul>`;
@@ -331,10 +331,10 @@ const QZ = [
 ];
 function sideLESSON() {
   side.innerHTML = `<h2>Lesson · Buoyant Smoke Signal</h2>
-  <p>Watch the video, then read the lesson. Use <b>PARTS</b> to study the signal in 3D and <b>HOW TO USE</b> to do the drill.</p>
+  <p>Read the lesson first. Then open <b>PARTS</b> to study the signal in 3D, and finish with <b>HOW TO USE</b>, the video drill.</p>
   <h3>1 · WHAT IT IS</h3><p>A pyrotechnic <b>daytime distress signal</b> carried in lifeboats and liferafts. Once ignited and thrown into the sea, it floats and gives off dense <b>orange smoke</b> that a ship or aircraft can see from far away. It is one of the distress signals in COLREG Annex IV (a smoke signal giving off orange-coloured smoke).</p>
   <h3>2 · WHEN TO USE IT</h3><ul><li>Only when a <b>ship or aircraft is in sight</b> or heard close by: there are only two in each craft.</li><li>In <b>daylight</b>. At night use the red hand flares and rocket parachute flares, because smoke cannot be seen in the dark.</li><li>Best in light to moderate wind; in strong wind the smoke lies flat on the sea and spreads quickly.</li></ul>
-  <h3>3 · HOW TO USE IT</h3><ol><li>Check the expiry date and that the can is not damaged.</li><li>Go to the <b>downwind (lee) side</b> of the craft.</li><li>Open the plastic cap and take out the ring.</li><li>Hold the signal outboard, away from people, and pull the ring firmly upward.</li><li><b>Throw it into the sea at once, downwind.</b> Never hold it after ignition.</li><li>Keep the second signal for when the rescuer comes closer.</li></ol>
+  <h3>3 · HOW TO USE IT</h3><ol><li>Check the expiry date and that the can is not damaged.</li><li>Open the plastic cap and take out the ring.</li><li>Go to the <b>downwind (lee) side</b> of the craft.</li><li>Hold the signal outboard, away from people, and pull the ring firmly upward.</li><li><b>Throw it into the sea at once, downwind.</b> Never hold it after ignition.</li><li>Keep the second signal for when the rescuer comes closer.</li></ol>
   <h3>4 · LSA CODE REQUIREMENTS (3.3)</h3><ul>
   <li>Contained in a water-resistant casing.</li><li>Does not ignite explosively when used as instructed.</li><li>Brief instructions or diagrams printed on the casing.</li>
   <li>Smoke of a highly visible colour at a uniform rate for <b>not less than 3 minutes</b> when floating in calm water.</li>
@@ -343,7 +343,7 @@ function sideLESSON() {
   <h3>6 · INSPECTION AND CARE</h3><ul><li>Survival craft equipment is checked at the <b>monthly LSA inspection</b> (SOLAS chapter III, regulation 20) for completeness and good order.</li><li>Replace signals <b>before the expiry date</b>. Pyrotechnics deteriorate with age.</li><li>Do not use a dented, rusty or swollen can. Hand in expired pyrotechnics for proper disposal ashore; never throw them overboard or use them for fun.</li></ul>
   <h3>7 · COMMON MISTAKES</h3><ul><li>Throwing from the windward side: the smoke blows back over the survivors.</li><li>Holding it after ignition.</li><li>Using it when no ship or aircraft is in sight, or at night.</li><li>Not checking the expiry date.</li></ul>
   <h3>QUICK CHECK</h3><div id="qz"></div>
-  <p class="src">Video: AI-generated training illustration. Requirements: International Life-Saving Appliance (LSA) Code, chapter III (3.3) and chapter IV equipment lists; SOLAS 1974, as amended, chapter III; COLREG Annex IV.</p>`;
+  <p class="src">Requirements: International Life-Saving Appliance (LSA) Code, chapter III (3.3) and chapter IV equipment lists; SOLAS 1974, as amended, chapter III; COLREG Annex IV.</p>`;
   const qz = $("#qz"); let sc = 0, done = 0;
   QZ.forEach(([q, ops, ok], i) => { const order = ops.map((o, j) => j).sort(() => Math.random() - 0.5); const d = document.createElement("div"); d.className = "step";
     d.innerHTML = `<b>${i + 1}. ${q}</b><div class="acts">${order.map(j => `<button class="btn" data-j="${j}">${ops[j]}</button>`).join("")}</div><div class="fb"></div>`;
@@ -352,8 +352,8 @@ function sideLESSON() {
       if (done === QZ.length) { const t = document.createElement("p"); t.innerHTML = `<b>Score: ${sc} of ${QZ.length} (${Math.round(sc / QZ.length * 100)}%)</b>`; qz.appendChild(t); } });
     qz.appendChild(d); });
 }
-function setMode(m) { const L = m === "lesson"; side.scrollTop = 0; $("#lessonV").style.display = L || m === "use" ? "flex" : "none"; $("#hint").style.display = L || m === "use" ? "none" : ""; $("#vid").pause(); $("#vid").controls = L; segEnd = 0;
-  if (L) { mode = m; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m)); $("#pbar").style.display = "none"; pinEls.forEach(e => e.style.display = "none"); $("#say").style.display = "none"; $("#clock").style.display = "none"; sideLESSON(); return; }
+function setMode(m) { const L = m === "lesson"; side.scrollTop = 0; $("#lessonV").style.display = m === "use" ? "flex" : "none"; $("#hint").style.display = m === "use" ? "none" : ""; $("#vid").pause(); $("#vid").controls = false; segEnd = 0;
+  if (L) { setMode("parts"); mode = "lesson"; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m)); $("#pbar").style.display = "none"; pinEls.forEach(e => e.style.display = "none"); $("#hint").textContent = "Drag to turn the signal · open PARTS to study each part"; sideLESSON(); return; }
   mode = m; $("#pbar").style.display = m === "parts" ? "flex" : "none"; setCap(false); $("#say").style.display = "none"; document.querySelectorAll("#modes .btn").forEach(b => b.classList.toggle("on", b.dataset.m === m));
   applyEnv(); const u = m === "use"; studio.visible = !u; sea.visible = raft.visible = ship.visible = false; pinEls.forEach(e => e.style.display = u ? "none" : "");
   $("#hint").textContent = u ? "Drag to look around · follow the steps on the right" : "Drag to turn · scroll or pinch to zoom · tap the cap to take it off · tap a number"; $("#say").style.display = "none";
@@ -378,6 +378,7 @@ function frame() {
   if (mode === "use") { raft.position.y = waveH(0, 0, t) - 0.06; raft.rotation.z = 0.04 * Math.sin(t * 1.1); raft.rotation.x = 0.03 * Math.sin(t * 0.9); }
   if (emit) { const n = phase === "thrown" ? 3 : 2; for (let i = 0; i < n; i++) { smoke.localToWorld(tmp.set(0, H + 0.1, 0)); spawn(tmp); } }
   wind.set(mode === "use" ? 1.4 : 0.4, 0, 0); stepPuffs(dt);
+  if (mode === "lesson") orb.th += dt * 0.25;
   placeCam(); R.render(S, cam);
   if (mode === "parts") { const v = cam.position.clone().sub(orb.tg).setY(0).normalize(); PARTS.forEach((q, i) => { const w = new THREE.Vector3(...q.p); if (i === 1) w.y = ring.position.y + 0.12; if (i === 0 && pCap) w.set(cap.position.x, 0.2, cap.position.z + RAD + 0.08); const sp = w.clone().project(cam);
       pinEls[i].style.left = ((sp.x + 1) / 2 * view.clientWidth) + "px"; pinEls[i].style.top = ((1 - sp.y) / 2 * view.clientHeight) + "px";
