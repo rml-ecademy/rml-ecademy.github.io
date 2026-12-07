@@ -1344,13 +1344,13 @@
           const lv = echoLevel(t, gain, sea, rain), al = echoAlpha(lv); if (al <= 0) return;
           const p = map(t.x, t.y); const ang = Math.atan2(p.y - C, p.x - C); const dist = Math.hypot(p.x - C, p.y - C);
           // echo size: pulse length along range, beamwidth across (wider with range); strong echoes bloom when the gain is high, weak ones break up
-          const bloom = Math.max(0, lv - 1) * 1.6, along = (pl + 1.2 + Math.min(4, lv * 2) + bloom * 0.5) * 1.35, across = (bw + dist * 0.012 + Math.min(1.2, lv) + bloom) * 1.35;
-          x.save(); x.translate(p.x, p.y); x.rotate(ang); x.fillStyle = "#ffd000"; x.shadowColor = "#ffb800"; x.shadowBlur = 4 + 10 * al;
-          x.globalAlpha = 0.22 + 0.78 * al;
-          if (al < 0.35) { // weak echo: speckled, breaks up from scan to scan
-            for (let i = 0; i < 4; i++) { if (Math.random() < 0.35) continue; x.beginPath(); x.ellipse((Math.random() - .5) * along, (Math.random() - .5) * across, along * 0.45, across * 0.5, 0, 0, 7); x.fill(); }
+          const bloom = Math.max(0, lv - 1) * 0.8, along = Math.min(6, (pl + 1 + Math.min(2.5, lv * 1.5) + bloom * 0.4) * 0.95), across = Math.min(7, (bw * 0.75 + dist * 0.008 + Math.min(1, lv) + bloom * 0.5) * 0.95);   // solid echo, realistic size (about 8–12 px)
+          x.save(); x.translate(p.x, p.y); x.rotate(ang); x.fillStyle = "#ffd400"; x.shadowBlur = 0;
+          x.globalAlpha = al < 0.35 ? 0.55 + al : 1;   // solid yellow echo, no glow
+          if (al < 0.35) { // weak echo: still breaks up from scan to scan, but in solid yellow
+            for (let i = 0; i < 3; i++) { if (Math.random() < 0.35) continue; x.beginPath(); x.ellipse((Math.random() - .5) * along * 0.6, (Math.random() - .5) * across * 0.6, along * 0.5, across * 0.5, 0, 0, 7); x.fill(); }
           } else {
-            x.beginPath(); x.ellipse(0, 0, along, across, 0, 0, 7); x.fill(); x.shadowBlur = 0; x.fillStyle = "#ffe800"; x.beginPath(); x.ellipse(0, 0, along * 0.5, across * 0.45, 0, 0, 7); x.fill(); x.fillStyle = "#ffe14a"; x.globalAlpha *= 0.45; x.fillRect(-along, -across * 0.3, along * 0.6, across * 0.6 * Math.random());
+            x.beginPath(); x.ellipse(0, 0, along, across, 0, 0, 7); x.fill();
           }
           x.restore(); x.globalAlpha = 1; x.shadowBlur = 0;
         });
