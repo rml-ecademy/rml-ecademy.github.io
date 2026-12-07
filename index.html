@@ -1450,6 +1450,15 @@ h1.hero-logo{padding-right:90px}h1.hero-logo img{width:100%!important;max-width:
 @media (max-width:640px){.app-help{width:calc(100% - 16px);left:8px;right:auto;top:8px;height:min(70%,560px)}}
 </style>
 <script src="/maint.js" defer></script>
+<style id="acct-menu-css">
+.login-pill .pcaret{display:none;font-weight:700}
+@media (max-width:640px){
+  header nav .login-pill.acct{cursor:pointer}
+  header nav .login-pill.acct .pcaret{display:inline}
+  header nav .login-pill.open{flex-wrap:wrap;justify-content:flex-end;border-radius:14px;row-gap:0;background:#fff!important;box-shadow:0 8px 24px rgba(10,30,50,.2)}
+  header nav .login-pill.open a{display:block!important;flex-basis:100%;border-left:0!important;border-top:1px solid rgba(14,39,66,.15);padding:11px 4px 4px;text-align:right;font-size:.9rem}
+}
+</style>
 </head>
 <body>
 <div class="site-shell">
@@ -3078,13 +3087,14 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
     if(session){
       const who = displayName();
       const state = pkg ? pkg.name : pending ? 'Payment under review' : 'No active package';
-      pill.innerHTML = (pkg ? okSvg : pending ? clockSvg : lockSvg) + '<span>' + esc(who) + ' · ' + state + '</span><a href="#" id="pillDev">Devices</a>' + (hasRef ? '<a href="#" id="pillRef">Share my link' + refBadge() + '</a>' : '') + '<a href="#" id="pillPw">Change password</a><a href="#" id="pillOut">Log out</a>';
-      pill.classList.toggle('ok', !!pkg); pill.onclick = null;
+      pill.innerHTML = (pkg ? okSvg : pending ? clockSvg : lockSvg) + '<span>' + esc(who) + ' · ' + state + '<b class="pcaret"> ▾</b></span><a href="#" id="pillDev">Devices</a>' + (hasRef ? '<a href="#" id="pillRef">Share my link' + refBadge() + '</a>' : '') + '<a href="#" id="pillPw">Change password</a><a href="#" id="pillOut">Log out</a>';
+      pill.classList.toggle('ok', !!pkg); pill.classList.add('acct'); pill.classList.remove('open');
+      pill.onclick = () => { if(window.matchMedia('(max-width:640px)').matches) pill.classList.toggle('open'); };   // phones: tap the name to open Devices, Change password, Log out
       $('pillOut').onclick = e => { e.preventDefault(); e.stopPropagation(); logout(); };
       $('pillDev').onclick = e => { e.preventDefault(); e.stopPropagation(); openDevices(); };
       $('pillPw').onclick = e => { e.preventDefault(); e.stopPropagation(); openSetPw('change'); };
       if($('pillRef')) $('pillRef').onclick = e => { e.preventDefault(); e.stopPropagation(); openReferral(); };
-    } else { pill.innerHTML = lockSvg + '<span>Log in</span>'; pill.classList.remove('ok'); pill.onclick = () => openLogin(); }
+    } else { pill.innerHTML = lockSvg + '<span>Log in</span>'; pill.classList.remove('ok', 'acct', 'open'); pill.onclick = () => openLogin(); }
     renderPlans();
     const bar = $('memberBar'); bar.className = 'member-bar';
     if(pkg){
