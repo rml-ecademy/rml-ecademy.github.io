@@ -2948,7 +2948,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
     } catch(ex){ err.textContent = ex.message; }
     finally { btn.disabled = false; btn.textContent = 'Set new password'; }
   });
-  function openSetPw(kind){ $('pwH').textContent = kind === 'recovery' ? 'Set a new password' : 'Welcome aboard. Set your password'; show(modals.pw); setTimeout(() => $('pw1').focus(), 50); }
+  function openSetPw(kind){ $('pwH').textContent = kind === 'change' ? 'Change your password' : kind === 'recovery' ? 'Set a new password' : 'Welcome aboard. Set your password'; $('pwP').textContent = kind === 'change' ? 'Type a new password for ' + ((session && session.user.email) || 'your account') + '. Use at least 8 characters. You will log in with it from now on.' : 'Choose a password for your ECADEMY account. You will log in with your email and this password from now on. Use at least 8 characters.'; $('pw1').value = $('pw2').value = ''; $('pwErr').textContent = ''; show(modals.pw); setTimeout(() => $('pw1').focus(), 50); }
   $('pwForm').addEventListener('submit', async e => {
     e.preventDefault(); const a = $('pw1').value, b = $('pw2').value, err = $('pwErr');
     if(a.length < 8){ err.textContent = 'Use at least 8 characters.'; return; }
@@ -3078,10 +3078,11 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
     if(session){
       const who = displayName();
       const state = pkg ? pkg.name : pending ? 'Payment under review' : 'No active package';
-      pill.innerHTML = (pkg ? okSvg : pending ? clockSvg : lockSvg) + '<span>' + esc(who) + ' · ' + state + '</span><a href="#" id="pillDev">Devices</a>' + (hasRef ? '<a href="#" id="pillRef">Share my link' + refBadge() + '</a>' : '') + '<a href="#" id="pillOut">Log out</a>';
+      pill.innerHTML = (pkg ? okSvg : pending ? clockSvg : lockSvg) + '<span>' + esc(who) + ' · ' + state + '</span><a href="#" id="pillDev">Devices</a>' + (hasRef ? '<a href="#" id="pillRef">Share my link' + refBadge() + '</a>' : '') + '<a href="#" id="pillPw">Change password</a><a href="#" id="pillOut">Log out</a>';
       pill.classList.toggle('ok', !!pkg); pill.onclick = null;
       $('pillOut').onclick = e => { e.preventDefault(); e.stopPropagation(); logout(); };
       $('pillDev').onclick = e => { e.preventDefault(); e.stopPropagation(); openDevices(); };
+      $('pillPw').onclick = e => { e.preventDefault(); e.stopPropagation(); openSetPw('change'); };
       if($('pillRef')) $('pillRef').onclick = e => { e.preventDefault(); e.stopPropagation(); openReferral(); };
     } else { pill.innerHTML = lockSvg + '<span>Log in</span>'; pill.classList.remove('ok'); pill.onclick = () => openLogin(); }
     renderPlans();
@@ -3091,10 +3092,11 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       const who = esc(((member && member.name) || session.user.email).toUpperCase());
       bar.innerHTML = okSvg.replace('<svg','<svg style="width:12px;height:12px;fill:currentColor"') + '<span class="lead" id="barLead"> ENROLLED · ' + who + ' · ' + pkg.name.toUpperCase() + ' · ' + until.toUpperCase() + (preLaunch() ? ' · <span title="Enrolled before full launch: 50% off at full launch">★ PRE-LAUNCH 50%</span>' : '') + '<span class="caret">▴</span></span>' +
         '<span class="menu"><span class="info">' + who + '<br>' + esc(pkg.name) + ' · ' + esc(until) + '<br>' + esc(session.user.email) + (preLaunch() ? '<br><b style="color:#ffd77a">★ Pre-launch member · 50% off at full launch (June 2027)</b>' : '') + '</span>' +
-        (pkg === PACKAGES.A ? '' : '<a href="#plans">Upgrade</a>') + (hasRef ? '<a href="#" id="barRef">Share my link' + refBadge() + '</a>' : '') + '<a href="#" id="barDev">My devices</a><a href="#" id="barOut">Log out</a></span>';
+        (pkg === PACKAGES.A ? '' : '<a href="#plans">Upgrade</a>') + (hasRef ? '<a href="#" id="barRef">Share my link' + refBadge() + '</a>' : '') + '<a href="#" id="barDev">My devices</a><a href="#" id="barPw">Change password</a><a href="#" id="barOut">Log out</a></span>';
       bar.classList.add('show'); bar.classList.toggle('open', !!bar._open);
       if($('barRef')) $('barRef').onclick = e => { e.preventDefault(); bar._open = false; bar.classList.remove('open'); openReferral(); };
       $('barDev').onclick = e => { e.preventDefault(); bar._open = false; bar.classList.remove('open'); openDevices(); };
+      $('barPw').onclick = e => { e.preventDefault(); bar._open = false; bar.classList.remove('open'); openSetPw('change'); };
       $('barOut').onclick = e => { e.preventDefault(); logout(); };
       $('barLead').onclick = () => { if(window.matchMedia('(max-width:640px)').matches){ bar._open = !bar._open; bar.classList.toggle('open', bar._open); } };
     } else if(session && pending){
