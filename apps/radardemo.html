@@ -764,6 +764,7 @@
       const echoCv = document.createElement("canvas"); let ex = echoCv.getContext("2d");
       let sweepDeg = 0, sweepLastT = performance.now(), echoKey = "";
       let decayAcc = 0;
+      var userPicked = false;   // no target is pre-selected: the student clicks an echo first
       /* ---- receiver model: how strong an echo is painted. 1.0 = a solid ship echo at 8 NM with the gain correctly set.
          Gain is an amplifier (also lifts clutter and receiver noise); A/C SEA (STC) suppresses the inner few miles,
          A/C RAIN (FTC) trims every echo a little; returned power falls with range; S-band sees less clutter but
@@ -997,7 +998,7 @@
       ["ttc","tstw","ttc2","tstw2"].forEach(i => { $(i).parentElement.style.display = "none"; });
       const acqBox = document.createElement("div"); acqBox.id = "acqlist"; acqBox.className = "acqcards"; acqBox.hidden = true; secondCard.after(acqBox);
       // every acquired target is listed here, in TARGET INFO (owner: all in one place; cards under the radar picture were off-screen on large displays)
-      for (const box of [acqBox]) box.addEventListener("pointerdown", e => { const r = e.target.closest("[data-acq]"); if (r && r.dataset.acq !== selected) { selected = r.dataset.acq; update(); } });
+      for (const box of [acqBox]) box.addEventListener("pointerdown", e => { const r = e.target.closest("[data-acq]"); if (r && r.dataset.acq !== selected) { selected = r.dataset.acq; userPicked = true; update(); } });
       function updateAcqList() {
         const all = targets.filter(t => t.tracked), many = all.length >= 3, list = all.filter(t => t.id !== selected);
         acqBox.hidden = !many; $("target").classList.toggle("compact", many);
@@ -1140,7 +1141,7 @@
           const farthest=Math.max(...configuration.targets.map(q=>q.range));
           if(farthest>num("range")) $("range").value=[3,6,12,24].find(r=>r>=farthest)||24;
         }
-        selected = "T01";
+        selected = "T01"; userPicked = false;
         secondTarget = "T02";
         secondPicker.replaceChildren();
         time = 0;
@@ -1337,23 +1338,28 @@
           x.fillStyle = `rgba(255,222,90,${0.75 * gk})`; poly.speck.forEach(([X, Y]) => { const q = rm(X, Y); x.fillRect(q.x - 1, q.y - 1, 2, 2); });
         });
         drawSART(x, map, range, px, gain, sea, rain);
-        // targets: echo blob stretched in bearing (beamwidth) and range (pulse length), brightness by gain/strength, a little noise
+      }
+      /* ship / buoy echoes: drawn solid yellow on top of the picture every frame (no phosphor smear, no glow).
+         Weak echoes still break up, but only once per antenna rotation, like a real set. */
+      function drawTargetEchoes(x, C, rad, range, px, gain, sea, rain, OFF) {
+        const rot = -displayUp() * D, map = (a, b) => { const q = a * Math.cos(rot) + b * Math.sin(rot), v = -a * Math.sin(rot) + b * Math.cos(rot); return { x: C + q * px, y: C - v * px }; };
         const bw = (3 + $("mes").selectedIndex) * 0.9, pl = 1 + $("mpl").selectedIndex * 1.2;
-        targets.forEach((t) => {
+        const rotN = Math.floor(performance.now() / (60000 / SWEEP_RPM));
+        x.save(); x.translate(OFF.dx, OFF.dy); x.shadowBlur = 0; x.fillStyle = "#ffd400";
+        targets.forEach((t, ti) => {
           if (Math.hypot(t.x, t.y) > range * (offCentre ? 1.75 : 1)) return;
           const lv = echoLevel(t, gain, sea, rain), al = echoAlpha(lv); if (al <= 0) return;
           const p = map(t.x, t.y); const ang = Math.atan2(p.y - C, p.x - C); const dist = Math.hypot(p.x - C, p.y - C);
-          // echo size: pulse length along range, beamwidth across (wider with range); strong echoes bloom when the gain is high, weak ones break up
-          const bloom = Math.max(0, lv - 1) * 0.8, along = Math.min(6, (pl + 1 + Math.min(2.5, lv * 1.5) + bloom * 0.4) * 0.95), across = Math.min(7, (bw * 0.75 + dist * 0.008 + Math.min(1, lv) + bloom * 0.5) * 0.95);   // solid echo, realistic size (about 8–12 px)
-          x.save(); x.translate(p.x, p.y); x.rotate(ang); x.fillStyle = "#ffd400"; x.shadowBlur = 0;
-          x.globalAlpha = al < 0.35 ? 0.55 + al : 1;   // solid yellow echo, no glow
-          if (al < 0.35) { // weak echo: still breaks up from scan to scan, but in solid yellow
-            for (let i = 0; i < 3; i++) { if (Math.random() < 0.35) continue; x.beginPath(); x.ellipse((Math.random() - .5) * along * 0.6, (Math.random() - .5) * across * 0.6, along * 0.5, across * 0.5, 0, 0, 7); x.fill(); }
-          } else {
-            x.beginPath(); x.ellipse(0, 0, along, across, 0, 0, 7); x.fill();
-          }
-          x.restore(); x.globalAlpha = 1; x.shadowBlur = 0;
+          if (dist > rad * 1.02) return;
+          const bloom = Math.max(0, lv - 1) * 0.8, along = Math.min(5, (pl + 1 + Math.min(2.5, lv * 1.5) + bloom * 0.4) * 0.8), across = Math.min(6, (bw * 0.7 + dist * 0.006 + Math.min(1, lv) + bloom * 0.5) * 0.8);
+          x.save(); x.translate(p.x, p.y); x.rotate(ang);
+          if (al < 0.35) {   // weak echo: some rotations it paints, some it does not
+            const r = Math.abs(Math.sin((rotN + 1) * 12.9898 + ti * 78.233) * 43758.5453) % 1;
+            if (r < 0.3 + al) { x.globalAlpha = 0.6 + al; x.beginPath(); x.ellipse(0, 0, along * 0.7, across * 0.7, 0, 0, 7); x.fill(); }
+          } else { x.globalAlpha = 1; x.beginPath(); x.ellipse(0, 0, along, across, 0, 0, 7); x.fill(); }
+          x.restore();
         });
+        x.globalAlpha = 1; x.restore();
       }
       function drawTrails(x, C, rad, px, OFF) {
         if (!(showTrails && trailLen > 0)) return;
@@ -1452,6 +1458,7 @@
           }
           drawTrails(x, C, rad, px, OFF);   // trails sit under the live echoes, like the video memory of a real display
           x.drawImage(echoCv, 0, 0, w, w);
+          drawTargetEchoes(x, C, rad, range, px, gain, sea, rain, OFF);
           // the trace itself: bright line with a fading trail behind it
           const sa = sweepScreenAngle(sweepDeg + displayUp());
           x.save(); x.translate(OFF.dx, OFF.dy);
@@ -1608,7 +1615,7 @@
           if (imminentIds.has(t.id) && (Date.now() / 300 | 0) % 2) {
             x.strokeStyle = "#ff2a1f"; x.lineWidth = 3; x.beginPath(); x.arc(p.x, p.y, 18, 0, 7); x.stroke(); x.lineWidth = 1;
           }
-          if (t.id === selected) {
+          if (t.id === selected && userPicked) {
             x.strokeStyle = "#fff36a";
             x.beginPath();
             x.arc(p.x, p.y, 12, 0, 7);
@@ -1721,12 +1728,13 @@
           if (d < 18 && (!best || d < best.d)) best = { id: t.id, d };
         });
         if (best) {
-          selected = best.id;
+          selected = best.id; userPicked = true;
           $("msg").textContent = selected + " selected. Press ACQUIRE TARGET.";
           update();
         }
       };
       $("acq").onclick = () => {
+        if (!userPicked) { $("msg").textContent = "Click an echo on the radar first, then press ACQUIRE TARGET."; return; }
         let t = targets.find((x) => x.id === selected);
         t.tracked = !t.tracked;
         $("msg").textContent = t.tracked
