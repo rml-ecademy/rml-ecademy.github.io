@@ -2992,7 +2992,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       refresh().then(() => { if(linkType === 'invite' || linkType === 'recovery') openSetPw(linkType); else { toast('Welcome aboard, ' + displayName() + '.'); runAfterLogin(); } });
     }
   });
-  async function logout(){ stopWatch(); await sb.auth.signOut({ scope:'local' }); await refresh(); toast('Logged out.'); }
+  async function logout(){ try { localStorage.removeItem('ecad_bar'); } catch(_){} stopWatch(); await sb.auth.signOut({ scope:'local' }); await refresh(); toast('Logged out.'); }
 
   /* ---------- one device at a time ---------- */
   const KICK_MSG = 'You were signed out because your ECADEMY account was opened on another device. Only one device can be logged in at a time; log in here again to continue on this device.';
@@ -3093,7 +3093,11 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       bar.innerHTML = okSvg.replace('<svg','<svg style="width:12px;height:12px;fill:currentColor"') + '<span class="lead" id="barLead"> ENROLLED · ' + who + ' · ' + pkg.name.toUpperCase() + ' · ' + until.toUpperCase() + (preLaunch() ? ' · <span title="Enrolled before full launch: 50% off at full launch">★ PRE-LAUNCH 50%</span>' : '') + '<span class="caret">▴</span></span>' +
         '<span class="menu"><span class="info">' + who + '<br>' + esc(pkg.name) + ' · ' + esc(until) + '<br>' + esc(session.user.email) + (preLaunch() ? '<br><b style="color:#ffd77a">★ Pre-launch member · 50% off at full launch (June 2027)</b>' : '') + '</span>' +
         (pkg === PACKAGES.A ? '' : '<a href="#plans">Upgrade</a>') + (hasRef ? '<a href="#" id="barRef">Share my link' + refBadge() + '</a>' : '') + '<a href="#" id="barDev">My devices</a><a href="#" id="barPw">Change password</a><a href="#" id="barOut">Log out</a></span>';
-      bar.classList.add('show'); bar.classList.toggle('open', !!bar._open);
+      // shown for 1 minute after each log in, then it goes away (the top-right pill keeps the same links)
+      const bk = session.user.id + '|' + (session.user.last_sign_in_at || ''); let bs = null; try { bs = JSON.parse(localStorage.getItem('ecad_bar') || 'null'); } catch(_){}
+      if(!bs || bs.k !== bk){ bs = { k: bk, until: Date.now() + 60000 }; try { localStorage.setItem('ecad_bar', JSON.stringify(bs)); } catch(_){} }
+      const left = bs.until - Date.now();
+      if(left > 0){ bar.classList.add('show'); bar.classList.toggle('open', !!bar._open); clearTimeout(bar._t); bar._t = setTimeout(() => { bar.classList.remove('show', 'open'); bar._open = false; }, left); }
       if($('barRef')) $('barRef').onclick = e => { e.preventDefault(); bar._open = false; bar.classList.remove('open'); openReferral(); };
       $('barDev').onclick = e => { e.preventDefault(); bar._open = false; bar.classList.remove('open'); openDevices(); };
       $('barPw').onclick = e => { e.preventDefault(); bar._open = false; bar.classList.remove('open'); openSetPw('change'); };
