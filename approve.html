@@ -216,6 +216,8 @@ details.adv summary{cursor:pointer;font-weight:700;list-style:none;display:flex;
           <label class="check"><input type="checkbox" id="extend" checked> If already enrolled, add the time on top of the current expiry</label>
           <label class="check"><input type="checkbox" id="autoPass" checked> Give an automatic password: 3 letters of the first name + 2 of the family name + 4 numbers (for example JuaCr4821)</label>
           <div class="sub" style="margin:2px 0 6px 26px">It is made by the system and shown once below. If this e-mail already has an account, its password is replaced by the new one.</div>
+          <label class="check"><input type="checkbox" id="sendMail" checked> E-mail the login details to the student (with an "Open ECADEMY" button that signs them in straight away)</label>
+          <div class="sub" style="margin:2px 0 6px 26px">Sent from no-reply@ecademymaritime.com. Works with the automatic password.</div>
           <label class="check"><input type="checkbox" id="newLink"> Or make a set-password link instead (used only when the automatic password is unticked)</label>
           <button class="btn full" id="eb" type="submit">Give access</button>
         </form>
@@ -543,17 +545,22 @@ details.adv summary{cursor:pointer;font-weight:700;list-style:none;display:flex;
     if(own !== null && (!isFinite(own) || own < 0 || own > 100)){ $('eerr').textContent = 'Commission % must be a number from 0 to 100.'; $('eb').disabled = false; return; }
     try {
       const r = await call(body);
-      let msg = r.password ? passMsg(body.name, body.package, r.member.expires_at, body.email, r.password) : manualMsg(body.name, body.package, r.member.expires_at, r.link), title = (r.link || r.password) ? 'Access given — send this to ' + (body.name || body.email) : 'Access updated for ' + (body.name || body.email), linkErr = '';
+      let msg = r.password ? passMsg(body.name, body.package, r.member.expires_at, body.email, r.password) : manualMsg(body.name, body.package, r.member.expires_at, r.link), title = (r.link || r.password) ? 'Access given — send this to ' + (body.name || body.email) : 'Access updated for ' + (body.name || body.email), linkErr = '', shareCode = '';
       if(own !== null){
         try {
           const { data, error } = await sb.rpc('admin_set_referral', { p_user: r.member.user_id, p_on: true });
           if(error || !data || !data.ok) throw new Error((error && error.message) || (data && data.message) || 'Could not make the link.');
           await load();
           const af = affs.find(x => x.code === data.code); if(!af) throw new Error('Link made, but the % could not be set. Use Change % in Students.');
-          if(Number(af.rate_pct) !== own) await saveRate(af, own);
+          if(Number(af.rate_pct) !== own) await saveRate(af, own); shareCode = data.code;
           msg += '\n\nYour own ECADEMY link to share:\nhttps://ecademymaritime.com/?ref=' + data.code + '\n\nLog in and open "Share my link" to see who enrolled through it and your commission.';
           title += ' · own link at ' + own + '%';
         } catch(err2){ linkErr = 'Access was given, but the share link was not finished: ' + err2.message; }
+      }
+      if(r.password && $('sendMail').checked){
+        try { await call({ action:'mail_access', email:body.email, name:body.name, password:r.password, package:body.package, share:shareCode, hub:HUB });
+          title = 'Access given · e-mailed to ' + body.email + ' (sign-in button and password)'; }
+        catch(err3){ linkErr = (linkErr ? linkErr + ' ' : '') + 'Access was given, but the e-mail was not sent: ' + err3.message + ' Send the message below instead.'; }
       }
       showOut(title, msg, r.link);
       $('amt').value = ''; $('ref').value = ''; $('aff').value = ''; $('ownRate').value = ''; affHint(); await load();
