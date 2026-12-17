@@ -1459,6 +1459,25 @@ h1.hero-logo{padding-right:90px}h1.hero-logo img{width:100%!important;max-width:
   header nav .login-pill.open a{display:block!important;flex-basis:100%;border-left:0!important;border-top:1px solid rgba(14,39,66,.15);padding:11px 4px 4px;text-align:right;font-size:.9rem}
 }
 </style>
+<style id="cadet-css">
+.nav-dd{position:relative;display:inline-flex}
+.nav-dd-btn{font:inherit;font-weight:inherit;background:none;border:0;padding:0;margin:0;color:#0e2742;cursor:pointer;opacity:.88;display:inline-flex;align-items:center;gap:5px}
+.nav-dd-btn:hover,.nav-dd-btn[aria-expanded="true"]{opacity:1}.nav-dd-btn i{font-style:normal;font-size:.7em}
+.nav-dd-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);min-width:250px;background:#fff;border:1px solid #d3deea;border-radius:14px;box-shadow:0 18px 40px rgba(10,30,50,.22);padding:6px;z-index:60}
+.nav-dd-menu button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:10px;padding:10px 12px;cursor:pointer;color:#0e2742}
+.nav-dd-menu button:hover{background:#eef3f8}.nav-dd-menu b{display:block;font-weight:700}.nav-dd-menu span{display:block;font-size:.82rem;color:#5b6e84}
+@media (max-width:980px){.nav-dd{display:none}}
+.cadet-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:18px 22px;border:1px solid var(--glassline,rgba(255,255,255,.42));border-radius:20px;background:rgba(6,20,42,.78);scroll-margin-top:90px}
+.cadet-copy{flex:1 1 320px}.cadet-copy b{display:block;color:#fff;font-size:1.08rem;font-weight:700;margin-bottom:3px}.cadet-copy span{color:#cfdeec;font-size:.93rem;line-height:1.5}
+.cadet-acts{display:flex;gap:10px;flex-wrap:wrap}
+.cadet-go{font:700 .93rem/1 "Albert Sans","Segoe UI",system-ui,sans-serif;padding:13px 20px;border-radius:999px;border:1px solid #fff;background:#fff;color:#0b2a5c;cursor:pointer}
+.cadet-go.alt{background:transparent;color:#fff}.cadet-go:hover{background:#8fd8ff;border-color:#8fd8ff;color:#06223f}
+.cadet-go[aria-expanded="true"]{background:#8fd8ff;border-color:#8fd8ff}
+.cadet-panel{margin-top:14px}
+.cd-code{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.08em;color:#8fd8ff;margin-left:6px;white-space:nowrap}
+.cd-l{flex:1 1 auto;min-width:0;text-align:left}.cd-deck{display:block;font-size:.7rem;font-weight:600;color:#9fb6ca;margin-top:2px}
+@media (max-width:640px){.cadet-strip{padding:16px}.cadet-acts{width:100%}.cadet-go{flex:1}}
+</style>
 </head>
 <body>
 <div class="site-shell">
@@ -1472,6 +1491,7 @@ h1.hero-logo{padding-right:90px}h1.hero-logo img{width:100%!important;max-width:
 </a>
 <nav aria-label="Primary navigation">
 <a href="#career">Career Deck</a>
+<div class="nav-dd" id="navCadet"><button type="button" class="nav-dd-btn" aria-haspopup="true" aria-expanded="false">Cadet &amp; Review <i aria-hidden="true">▾</i></button><div class="nav-dd-menu" hidden><button type="button" data-go="cadet"><b>Deck Cadet</b><span>Lessons by BSMT subject</span></button><button type="button" data-go="review"><b>Reviewer</b><span>OIC-NW examination practice</span></button></div></div>
 <a href="#plans">Packages</a>
 <a href="#about">About</a>
 <button class="login-pill" id="loginPill" type="button" aria-label="Log in"></button>
@@ -2146,6 +2166,232 @@ h1.hero-logo{padding-right:90px}h1.hero-logo img{width:100%!important;max-width:
 </div>
 </article>
 </div>
+<div class="cadet-strip" id="cadet">
+<div class="cadet-copy"><b>Still a cadet, or reviewing for the licence examination?</b><span>Deck Cadet arranges the lessons by BSMT subject. Reviewer is question practice for the OIC-NW theoretical examination.</span></div>
+<div class="cadet-acts"><button type="button" class="cadet-go" id="cadetOpen" aria-expanded="false" aria-controls="cadetPanel">Deck Cadet</button><button type="button" class="cadet-go alt" id="reviewOpen">Reviewer</button></div>
+</div>
+<section class="rank-panel cadet-panel" id="cadetPanel" data-rank="Deck Cadet" hidden>
+<div class="rank-panel-head"><div><span class="rank-panel-no">BSMT · by subject</span><h3>Deck Cadet</h3></div><button type="button" class="rank-panel-x" id="cadetX" aria-label="Close">×</button></div>
+<div class="rank-menu">
+<p class="role-note">The lessons and simulators of ECADEMY, arranged under the professional subjects of the BS Marine Transportation programme. Subject codes and semesters differ from school to school, so find your subject by its title. Beside each item is the deck it belongs to; it opens with the package that includes that deck.</p>
+<details class="menu-group">
+<summary><span>Terrestrial &amp; Coastal Navigation <i class="cd-code">NAV</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="mag" data-rank="Second Officer"><span class="cd-l">Magnetic Compass &amp; Deviation<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="gvm" data-rank="Second Officer"><span class="cd-l">Gyro vs Magnetic Compass Reading<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="gyroerr" data-rank="Second Officer"><span class="cd-l">Gyro &amp; Compass Error · Transit, Azimuth, Amplitude<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="posmon" data-rank="Third Officer"><span class="cd-l">Position Monitoring<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="chartcorr" data-rank="Second Officer"><span class="cd-l">ENC / Paper Chart Correction<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="ntm" data-rank="Second Officer"><span class="cd-l">Notices to Mariners<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="saildir" data-rank="Second Officer"><span class="cd-l">Sailing Directions<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="lol" data-rank="Second Officer"><span class="cd-l">List of Lights<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="tides" data-rank="Second Officer"><span class="cd-l">Tide Tables<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="worldocean" data-rank="Second Officer"><span class="cd-l">World Ocean · Voyage Planner on the Bridge PC<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Electronic Navigation · Navigational Instruments <i class="cd-code">NAV</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="gps" data-rank="Second Officer"><span class="cd-l">GPS / GNSS<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="ais" data-rank="Second Officer"><span class="cd-l">AIS<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="echo" data-rank="Second Officer"><span class="cd-l">Echo Sounder<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="log" data-rank="Second Officer"><span class="cd-l">Speed Log<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="pilot" data-rank="Second Officer"><span class="cd-l">Gyro Compass, Repeaters &amp; Autopilot<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="bnwas" data-rank="Second Officer"><span class="cd-l">BNWAS<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="vdr" data-rank="Second Officer"><span class="cd-l">VDR / S-VDR<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="wind" data-rank="Second Officer"><span class="cd-l">Wind Tracker (Anemometer)<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Celestial Navigation <i class="cd-code">NAV</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="sextant" data-rank="Second Officer"><span class="cd-l">Sextant · Adjust Errors &amp; Take a Sun Sight<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="sextant" data-start="fix:1" data-rank="Second Officer"><span class="cd-l">Celestial Fix · Star Sights, Intercept &amp; Plotting LOPs<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="gyroerr" data-rank="Second Officer"><span class="cd-l">Compass Error by Sun / Moon Azimuth &amp; Amplitude<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Operational Use of Radar / ARPA <i class="cd-code">NAV</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="radar" data-rank="Second Officer"><span class="cd-l">Radar / ARPA<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="plotting" data-rank="Second Officer"><span class="cd-l">Radar Plotting Sheet (e-r-m)<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Operational Use of ECDIS <i class="cd-code">NAV</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="ecdis" data-rank="Second Officer"><span class="cd-l">ECDIS · Manila – Cebu Passage &amp; World ENC Packs<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="worldocean" data-rank="Second Officer"><span class="cd-l">World Ocean · Weekly Updates &amp; USB to the ECDIS<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Collision Regulations <i class="cd-code">COLREG</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="colregb" data-rank="Second Officer"><span class="cd-l">COLREG · Bridge View · Lights, Day Shapes &amp; Binoculars<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colstruct" data-rank="Second Officer"><span class="cd-l">How the COLREGs Are Organised · Rules 1–3<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="collook" data-rank="Second Officer"><span class="cd-l">Look-out, Safe Speed &amp; Risk of Collision · Rules 5–7<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colaction" data-rank="Second Officer"><span class="cd-l">Action to Avoid Collision · Rule 8<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colnarrow" data-rank="Second Officer"><span class="cd-l">Narrow Channels &amp; Traffic Separation Schemes · Rules 9–10<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colsight" data-rank="Second Officer"><span class="cd-l">Overtaking, Head-on &amp; Crossing · Rules 11–15<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colgive" data-rank="Second Officer"><span class="cd-l">Give-way, Stand-on &amp; Responsibilities · Rules 16–18<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colrv" data-rank="Second Officer"><span class="cd-l">Restricted Visibility · Rule 19<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="collights" data-rank="Second Officer"><span class="cd-l">Lights of Power-driven Vessels &amp; Towing · Rules 20–24<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colspecial" data-rank="Second Officer"><span class="cd-l">Lights &amp; Shapes of Special Vessels · Rules 25–31<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colsound" data-rank="Second Officer"><span class="cd-l">Sound &amp; Light Signals · Rules 32–37<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Deck Watchkeeping with Bridge Resource Management <i class="cd-code">D-WATCH</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="lookout" data-rank="Third Officer"><span class="cd-l">Lookout &amp; Situational Awareness<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="colregapp" data-rank="Third Officer"><span class="cd-l">COLREG Application on Watch<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="tostand" data-rank="Third Officer"><span class="cd-l">Master’s Standing Orders<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="nightord" data-rank="Third Officer"><span class="cd-l">Night Orders<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="brlog" data-rank="Third Officer"><span class="cd-l">Bridge Logbook Entries<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="pilotsup" data-rank="Third Officer"><span class="cd-l">Pilotage Support<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="anchwatch" data-rank="Third Officer"><span class="cd-l">Anchor Watch<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="mpx" data-rank="Master"><span class="cd-l">Master–Pilot Relationship<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="challenge" data-rank="Master"><span class="cd-l">Challenge-and-Response Culture<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Meteorology &amp; Oceanography <i class="cd-code">MET-O</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="wxfront" data-start="warm" data-rank="Master"><span class="cd-l">Front Passage Simulator · warm, cold and occluded fronts<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="metsynop" data-rank="Master"><span class="cd-l">Synoptic Charts &amp; Weather Analysis<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="metbuys" data-rank="Master"><span class="cd-l">Pressure Systems &amp; Buys Ballot’s Law<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="metfronts" data-rank="Master"><span class="cd-l">Fronts &amp; Frontal Weather<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="mettrs" data-rank="Master"><span class="cd-l">Tropical Revolving Storms<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="mettrsav" data-rank="Master"><span class="cd-l">TRS Avoidance &amp; Dangerous Semicircle<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="metwaves" data-rank="Master"><span class="cd-l">Waves, Swell &amp; Sea State<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="metfog" data-rank="Master"><span class="cd-l">Fog &amp; Restricted Visibility<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="metobs" data-rank="Master"><span class="cd-l">Weather Observation &amp; Reporting<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="wefax" data-rank="Second Officer"><span class="cd-l">Weather Fax Receiver &amp; Chart Reading<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Seamanship · Deck Work &amp; Ship Construction <i class="cd-code">SEAM</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="mooring" data-rank="Chief Officer"><span class="cd-l">Mooring Equipment &amp; Ropes<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="anchorgear" data-rank="Chief Officer"><span class="cd-l">Anchors / Windlass<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="cranes" data-rank="Chief Officer"><span class="cd-l">Crane / Derricks / Lifting Gear<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="hatch" data-rank="Chief Officer"><span class="cd-l">Hatch Covers &amp; Weathertight Integrity<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="ventair" data-rank="Chief Officer"><span class="cd-l">Ventilators / Air Pipes / Closing Devices<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="tankinsp" data-rank="Chief Officer"><span class="cd-l">Ballast Tank / Void Inspection<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="corrosion" data-rank="Chief Officer"><span class="cd-l">Corrosion &amp; Coating Condition<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="lsa" data-start="pilot" data-rank="Third Officer"><span class="cd-l">Pilot Ladder<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Trim, Stability &amp; Stress <i class="cd-code">SEAM</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="stab" data-start="b:1" data-rank="Chief Officer"><span class="cd-l">Stability Basics · K, B, G, M in Plain Words<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="stab" data-start="u:1" data-rank="Chief Officer"><span class="cd-l">K · B · G · M · The Four Points<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="stab" data-start="u:2" data-rank="Chief Officer"><span class="cd-l">GM / GZ Fundamentals<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="mgbk" data-start="low" data-rank="Chief Officer"><span class="cd-l">MGBK · What Happens to M, G, B, K When You Load<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="stab" data-start="u:5" data-rank="Chief Officer"><span class="cd-l">Free Surface Effect<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="stab" data-start="u:6" data-rank="Chief Officer"><span class="cd-l">Stiff vs Tender · Rolling Period<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="stab" data-start="u:8" data-rank="Chief Officer"><span class="cd-l">Angle of Loll · Negative GM<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="stab" data-start="g:5" data-rank="Chief Officer"><span class="cd-l">KG / GM Calculations · Work the Numbers<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="stab" data-start="s:1" data-rank="Chief Officer"><span class="cd-l">Shear Force &amp; Bending Moment<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Cargo Handling &amp; Stowage <i class="cd-code">SEAM</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="cargoplan" data-rank="Chief Officer"><span class="cd-l">Cargo Planning &amp; Stowage<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="loadseq" data-rank="Chief Officer"><span class="cd-l">Loading / Discharging Sequence<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="holdprep" data-rank="Chief Officer"><span class="cd-l">Cargo Hold Preparation<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="imsbc" data-rank="Chief Officer"><span class="cd-l">IMSBC Code Basics<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="groups" data-rank="Chief Officer"><span class="cd-l">Group A / B / C Cargoes<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="tml" data-rank="Chief Officer"><span class="cd-l">TML / Moisture Content<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="vent3c" data-rank="Chief Officer"><span class="cd-l">Cargo Ventilation · 3°C Rule<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="ventdp" data-rank="Chief Officer"><span class="cd-l">Cargo Ventilation · Dew Point Rule<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="stowplan" data-start="scen" data-rank="Second Officer"><span class="cd-l">Stow Plan · 10 Voyage Scenarios<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="draft" data-start="intro:0" data-rank="Chief Officer"><span class="cd-l">Manual Draft Survey Trainer<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Ship Handling &amp; Manoeuvring <i class="cd-code">SEAM</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="dock" data-start="lab" data-rank="Master"><span class="cd-l">Propeller &amp; Rudder Effects · kick ahead, pivot point<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="dock" data-start="calm" data-rank="Master"><span class="cd-l">Berthing / Unberthing with Tugs<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="squat" data-rank="Master"><span class="cd-l">Shallow Water / Bank Effect / Squat<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="anchor" data-start="std" data-rank="Master"><span class="cd-l">Anchoring Trainer · standard let go<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="emgman" data-rank="Master"><span class="cd-l">Emergency Manoeuvres<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="mobresp" data-rank="Third Officer"><span class="cd-l">Man Overboard Response<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="emgsteer" data-rank="Third Officer"><span class="cd-l">Emergency Steering Drill<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Maritime Communications · GMDSS <i class="cd-code">MARCOM</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="seaareas" data-rank="Second Officer"><span class="cd-l">GMDSS Sea Areas<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="vhf" data-rank="Second Officer"><span class="cd-l">VHF DSC Radiotelephone<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="mfhf" data-rank="Second Officer"><span class="cd-l">MF/HF DSC Radio<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="satc" data-rank="Second Officer"><span class="cd-l">Inmarsat-C (SAT-C) Terminal<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="navtex" data-rank="Second Officer"><span class="cd-l">NAVTEX / MSI<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="distmsg" data-rank="Second Officer"><span class="cd-l">Distress / Urgency / Safety Messages<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="epirb" data-rank="Second Officer"><span class="cd-l">EPIRB<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="sart" data-rank="Second Officer"><span class="cd-l">SART<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="radiolog" data-rank="Second Officer"><span class="cd-l">Radio Logbook<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Maritime Law · Pollution Prevention <i class="cd-code">MARLAW</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="statcert" data-rank="Master"><span class="cd-l">Statutory Certificates<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="ismoversee" data-rank="Master"><span class="cd-l">ISM / ISPS / MLC Oversight<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="mlchours" data-rank="Master"><span class="cd-l">MLC Working / Rest Hours<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="garbage" data-rank="Chief Officer"><span class="cd-l">Garbage Management<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="annexvvi" data-rank="Chief Officer"><span class="cd-l">MARPOL Annex V / VI Awareness<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="sopep" data-rank="Chief Officer"><span class="cd-l">SOPEP / Oil Spill Preparedness<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="bwmp" data-rank="Chief Officer"><span class="cd-l">Ballast Water Management Plan<small class="cd-deck">Chief Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Leadership &amp; Teamwork <i class="cd-code">MGMT</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="sitlead" data-rank="Master"><span class="cd-l">Situational Leadership<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="delegate" data-rank="Master"><span class="cd-l">Delegation &amp; Accountability<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="conflict" data-rank="Master"><span class="cd-l">Conflict Resolution<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="fatigue" data-rank="Master"><span class="cd-l">Fatigue &amp; Workload Management<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="culture" data-rank="Master"><span class="cd-l">Cultural Awareness<small class="cd-deck">Master deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Basic Training · Safety &amp; Survival <i class="cd-code">BT</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim" data-app="flare" data-rank="Third Officer"><span class="cd-l">Red Hand Flare<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="rocket" data-rank="Third Officer"><span class="cd-l">Rocket Parachute Flare<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="lsa" data-start="lj" data-rank="Third Officer"><span class="cd-l">Lifejacket<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="lsa" data-start="suit" data-rank="Third Officer"><span class="cd-l">Immersion Suit<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="lsa" data-start="raft" data-rank="Third Officer"><span class="cd-l">Liferaft<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="lsa" data-start="lifeboat" data-rank="Third Officer"><span class="cd-l">Lifeboat / Free-Fall Lifeboat<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="ffeport" data-rank="Third Officer"><span class="cd-l">Portable Fire Extinguishers<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="ffehyd" data-rank="Third Officer"><span class="cd-l">Fire Hydrants, Hoses &amp; Nozzles<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="ffeba" data-rank="Third Officer"><span class="cd-l">EEBD / SCBA / Fireman’s Outfit<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="absdrill" data-rank="Third Officer"><span class="cd-l">Abandon Ship Drill<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="firedrill" data-rank="Third Officer"><span class="cd-l">Fire Drill<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="encdrill" data-rank="Third Officer"><span class="cd-l">Enclosed Space Rescue Drill<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="fireplan" data-start="A" data-rank="Third Officer"><span class="cd-l">Fire Control Plan &amp; Symbols<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+</div>
+</details>
+<details class="menu-group">
+<summary><span>Onboard Training · Cadet at Sea <i class="cd-code">OBT</i></span></summary>
+<div class="subtopics">
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="muster" data-rank="Third Officer"><span class="cd-l">Muster List &amp; Emergency Duties<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim" data-app="insp" data-rank="Third Officer"><span class="cd-l">Weekly LSA &amp; FFE Inspection<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="lsa" data-start="records" data-rank="Third Officer"><span class="cd-l">LSA Weekly / Monthly Inspection Records<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="signage" data-rank="Third Officer"><span class="cd-l">Safety Signage &amp; IMO Symbols<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="drillrec" data-rank="Third Officer"><span class="cd-l">Drill Records &amp; Evidence<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="defrep" data-rank="Third Officer"><span class="cd-l">Defect Reporting<small class="cd-deck">Third Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="navchk" data-rank="Second Officer"><span class="cd-l">Navigation Equipment Checklists<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+<button class="topic-btn has-sim sm" data-app="kupx" data-start="prearr" data-rank="Second Officer"><span class="cd-l">Pre-Arrival / Pre-Departure Tests<small class="cd-deck">Second Officer deck</small></span> <span class="sim-tag">▶ LESSON</span></button>
+</div>
+</details>
+</div>
+</section>
 </section>
 <section class="plans" id="plans" aria-label="ECADEMY packages">
   <div class="section-kicker">Learning paths</div>
@@ -2255,7 +2501,7 @@ flare: { title: 'Red Hand Flare Training', src: 'app-flare', file: 'ECADEMY_HAND
 lsa: { title: 'Life-Saving Appliances Training', src: 'app-lsa', file: 'ECADEMY_LSA_TRAINER.html', crumb: 'Third Officer · LSA ·' },
 epirb: { title: 'EPIRB Training', src: 'app-epirb', file: 'ECADEMY_EPIRB_TRAINING.html', crumb: 'GMDSS · LSA ·' },
 sart: { title: 'SART Training', src: 'app-sart', file: 'ECADEMY_SART_TRAINING.html', crumb: 'GMDSS · LSA ·' },
-wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 'ECADEMY_WEATHER_FAX.html', crumb: 'Second Officer · Navigational Equipment ·' }, draft: { title: 'Manual Draft Survey Trainer', src: 'app-draft', file: 'ECADEMY_DRAFT_SURVEY_TRAINER.html', crumb: 'Chief Officer · Draft Survey ·' }, stab: { title: 'Trim & Stability · Righting Lever (GZ) Trainer', src: 'app-stab', crumb: 'Chief Officer · Stability ·' }, mgbk: { title: 'MGBK · What Happens to M, G, B and K', src: 'app-mgbk', crumb: 'Chief Officer · Stability ·' }, bulkcom: { title: 'BULKCOM · Loading & Stability Computer', src: 'app-bulkcom', crumb: 'Chief Officer · Loading Computer ·' }, stowplan: { title: 'Stow Plan · Stowage Planning Scenarios', src: 'app-stowplan', crumb: 'Cargo Work · Stow Plan ·' }, dock: { title: 'Ship Handling · Berthing with Two Tugs', src: 'app-dock', crumb: 'Master · Ship Handling ·' }, navdesk: { title: 'Bridge PC · Weekly Chart & Publication Updates', src: 'app-navdesk', crumb: 'Second Officer · Charts & Publications ·' }, worldocean: { title: 'World Ocean · Bridge PC · Voyage Planner and Weekly Updates', src: 'app-worldocean', crumb: 'Second Officer · Charts & Publications ·' }, pscreview: { title: 'PSC Voice Review · random questions', src: 'app-pscreview', crumb: 'Master · Regulatory / PSC ·' }, fireplan: { title: 'Fire Control & Safety Plan · MV ECADEMY', src: 'app-fireplan', crumb: 'Third Officer · FFE ·' }, insp: { title: 'Weekly LSA & FFE Inspection · 3/O', src: 'app-insp', crumb: 'Third Officer · LSA / FFE ·' }, anchor: { title: 'Anchoring Trainer · 5 scenarios', src: 'app-anchor', crumb: 'Master · Ship Handling ·' } };
+wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 'ECADEMY_WEATHER_FAX.html', crumb: 'Second Officer · Navigational Equipment ·' }, draft: { title: 'Manual Draft Survey Trainer', src: 'app-draft', file: 'ECADEMY_DRAFT_SURVEY_TRAINER.html', crumb: 'Chief Officer · Draft Survey ·' }, stab: { title: 'Trim & Stability · Righting Lever (GZ) Trainer', src: 'app-stab', crumb: 'Chief Officer · Stability ·' }, mgbk: { title: 'MGBK · What Happens to M, G, B and K', src: 'app-mgbk', crumb: 'Chief Officer · Stability ·' }, bulkcom: { title: 'BULKCOM · Loading & Stability Computer', src: 'app-bulkcom', crumb: 'Chief Officer · Loading Computer ·' }, stowplan: { title: 'Stow Plan · Stowage Planning Scenarios', src: 'app-stowplan', crumb: 'Cargo Work · Stow Plan ·' }, dock: { title: 'Ship Handling · Berthing with Two Tugs', src: 'app-dock', crumb: 'Master · Ship Handling ·' }, navdesk: { title: 'Bridge PC · Weekly Chart & Publication Updates', src: 'app-navdesk', crumb: 'Second Officer · Charts & Publications ·' }, worldocean: { title: 'World Ocean · Bridge PC · Voyage Planner and Weekly Updates', src: 'app-worldocean', crumb: 'Second Officer · Charts & Publications ·' }, pscreview: { title: 'PSC Voice Review · random questions', src: 'app-pscreview', crumb: 'Master · Regulatory / PSC ·' }, reviewer: { title: 'Reviewer · OIC-NW Theoretical Examination Practice', src: 'app-reviewer', crumb: 'Cadet & Review ·' }, fireplan: { title: 'Fire Control & Safety Plan · MV ECADEMY', src: 'app-fireplan', crumb: 'Third Officer · FFE ·' }, insp: { title: 'Weekly LSA & FFE Inspection · 3/O', src: 'app-insp', crumb: 'Third Officer · LSA / FFE ·' }, anchor: { title: 'Anchoring Trainer · 5 scenarios', src: 'app-anchor', crumb: 'Master · Ship Handling ·' } };
     const overlay = document.getElementById('appOverlay'), frame = document.getElementById('appFrame');
     const appUrls = {}; let currentApp = null;
     document.getElementById('appTab').addEventListener('click', () => {
@@ -2373,7 +2619,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         flare:'Know the red hand flare and fire it the right way.', rocket:'Know the rocket parachute flare and fire it the right way.', lsa:'Inspect and use each life-saving appliance the way SOLAS requires.',
         epirb:'Test, register and activate the EPIRB correctly.', sart:'Test the SART and recognise it on the radar.', stab:'Read the GZ curve and keep the ship stable.', mgbk:'See how M, G, B and K move as the ship loads.', bulkcom:'Plan a loading condition and check stability, strength and load line on the loading computer.', stowplan:'Work a voyage order into a safe stowage plan and lift the most cargo the ship can carry.',
         
-        mfhf:'Send and receive DSC calls on MF/HF.', satc:'Send and read SAT-C messages.', gvm:'Compare the gyro and the magnetic compass.', gyroerr:'Find and apply the gyro error.', mag:'Find deviation and correct the magnetic compass.', wefax:'Receive and read the weather fax chart.'};
+        reviewer:'Answer practice questions by competence and know your score before the examination.', mfhf:'Send and receive DSC calls on MF/HF.', satc:'Send and read SAT-C messages.', gvm:'Compare the gyro and the magnetic compass.', gyroerr:'Find and apply the gyro error.', mag:'Find deviation and correct the magnetic compass.', wefax:'Receive and read the weather fax chart.'};
       const menu = document.getElementById('appMenu'), info = document.getElementById('appInfo'), mbtn = document.getElementById('appMenuBtn');
       let lastBtn = null, closed = false;
       closed = true; // lessons drawer stays hidden: the simulator keeps the full width
@@ -2383,7 +2629,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       document.addEventListener('keydown', e => { if(e.key === 'Escape' && !closed) setClosed(true); });
       document.addEventListener('click', e => { const b = e.target.closest('.topic-btn[data-app]'); if(b && !menu.contains(b)) lastBtn = b; }, true);
       document.getElementById('appHead').addEventListener('click', () => { info.hidden = !info.hidden; });
-      const txt = el => { if(!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('.sim-tag').forEach(x => x.remove()); return c.textContent.trim(); };
+      const txt = el => { if(!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('.sim-tag,.cd-deck').forEach(x => x.remove()); return c.textContent.trim(); };
       function open(key, start, app){
         const src = (lastBtn && lastBtn.dataset.app === key) ? lastBtn : (document.querySelector(`.topic-btn[data-app="${key}"]${start ? `[data-start="${start}"]` : ''}`) || document.querySelector(`.topic-btn[data-app="${key}"]`));
         const obj = OBJ[key] || 'Practise on the live simulator: ' + app.title + '.';
@@ -2419,6 +2665,27 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         showToast(button.textContent.trim() + ' — course page / AI video lesson can be connected here next.');
       });
     });
+
+    /* ---------- Cadet & Review: Deck Cadet panel (lessons by BSMT subject) and the Reviewer ---------- */
+    (() => {
+      const strip = document.getElementById('cadet'), panel = document.getElementById('cadetPanel'), ob = document.getElementById('cadetOpen');
+      const dd = document.getElementById('navCadet'), ddb = dd.querySelector('.nav-dd-btn'), ddm = dd.querySelector('.nav-dd-menu');
+      function setCadet(on){ panel.hidden = !on; ob.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+      function openCadet(){ document.querySelectorAll('.rank-card.open').forEach(closeRank); setCadet(true); setTimeout(() => strip.scrollIntoView({ behavior:'smooth', block:'start' }), 60); }
+      function openReviewer(){ openApp('reviewer', (window.ecademyHas && window.ecademyHas('Third Officer')) ? '' : 'sample'); }
+      window.ecademyReviewerAccess = () => { closeApp(); window.ecademyEnroll && window.ecademyEnroll('Third Officer', 'The Reviewer'); };
+      ob.addEventListener('click', () => { if(panel.hidden) openCadet(); else setCadet(false); });
+      document.getElementById('cadetX').addEventListener('click', () => { setCadet(false); strip.scrollIntoView({ behavior:'smooth', block:'nearest' }); });
+      document.getElementById('reviewOpen').addEventListener('click', openReviewer);
+      document.querySelectorAll('.rank-main').forEach(b => b.addEventListener('click', () => setCadet(false)));
+      const setDd = on => { ddm.hidden = !on; ddb.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+      ddb.addEventListener('click', e => { e.stopPropagation(); setDd(ddm.hidden); });
+      document.addEventListener('click', e => { if(!dd.contains(e.target)) setDd(false); });
+      document.addEventListener('keydown', e => { if(e.key === 'Escape') setDd(false); });
+      ddm.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if(!b) return; setDd(false); if(b.dataset.go === 'cadet') openCadet(); else openReviewer(); });
+      if(location.hash === '#cadet') setTimeout(openCadet, 400);
+      if(location.hash === '#reviewer') setTimeout(openReviewer, 900);
+    })();
 </script>
 
 
@@ -2786,7 +3053,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
              ['Full Bridge','Full bridge simulation with all equipment, including heavy-weather navigation.']],
          feats:['Everything in Chief Mate','Command Deck · Master','All future modules while you have access'] }
   };
-  window.ECADEMY_FREE = ['flare', 'radardemo', 'kupx', 'wxfront'];
+  window.ECADEMY_FREE = ['flare', 'radardemo', 'kupx', 'wxfront', 'reviewer'];
   /* ================== */
   const $ = id => document.getElementById(id);
   const hp = new URLSearchParams(location.hash.slice(1));
@@ -3093,6 +3360,12 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         if(!open && t.dataset.app === 'radar' && r === 'Second Officer') t.after(demoButton());
       });
     });
+    document.querySelectorAll('#cadetPanel .topic-btn.has-sim').forEach(t => {     // Deck Cadet: each lesson follows the lock of its own deck
+      const s = t.querySelector('.sim-tag'); if(s && !s.dataset.orig) s.dataset.orig = s.textContent;
+      const open = allowed.has(t.dataset.rank), free = ECADEMY_FREE.includes(t.dataset.app);
+      t.classList.toggle('locked', !open && !free);
+      if(s) s.textContent = open ? s.dataset.orig : free ? '▶ FREE DEMO' : 'LOCKED';
+    });
     const pill = $('loginPill');
     if(session){
       const who = displayName();
@@ -3129,23 +3402,25 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
     } else bar.innerHTML = '';
   }
 
-  function showEnroll(rank){
-    const need = neededFor(rank) || PACKAGES.A;
+  window.ecademyHas = r => !!(pkg && pkg.ranks.includes(r));
+  window.ecademyEnroll = (r, w) => showEnroll(r, w);
+  function showEnroll(rank, what){
+    const need = neededFor(rank) || PACKAGES.A, deckTxt = what || 'The ' + rank + ' deck', deckLow = deckTxt.charAt(0).toLowerCase() + deckTxt.slice(1);
     $('enrollTier').textContent = need.tier + ' · ' + need.name;
-    $('enrollTitle').textContent = rank + ' deck is locked';
+    $('enrollTitle').textContent = what ? what + ' opens with a package' : rank + ' deck is locked';
     $('enrollText').textContent = pkg
-      ? 'Your package (' + pkg.name + ') does not include the ' + rank + ' deck. Upgrade to ' + need.name + ' to open these simulators.'
+      ? 'Your package (' + pkg.name + ') does not include ' + deckLow + '. Upgrade to ' + need.name + ' to open these simulators.'
       : pending ? 'Your payment for the ' + PACKAGES[pending.package].name + ' package is being checked. The decks open here automatically as soon as it is confirmed.'
       : member && !valid
         ? (member.revoked ? 'Your access is paused. Please message ECADEMY.' : 'Your package expired on ' + fmt(member.expires_at) + '. Renew to open the simulators again.')
-        : 'The ' + rank + ' deck opens with the ' + need.name + ' package. Create your free account, pay with GCash, and the decks open here once your payment is confirmed.';
+        : deckTxt + ' opens with the ' + need.name + ' package. Create your free account, pay with GCash, and the decks open here once your payment is confirmed.';
     const go = $('enrollGo'); go.href = '#plans'; go.textContent = pkg ? 'Upgrade to ' + need.name : pending ? 'View payment' : 'Get Access · ' + need.name; go.classList.toggle('cta-nudge', !pkg);
     go.onclick = e => { e.preventDefault(); show(null); if(pending && !pkg) openPay(pending.package); else getAccess(need.code); };
     const lg = $('enrollLogin'); lg.textContent = session ? 'Log out' : 'Already have an account? Log in';
     lg.onclick = e => { e.preventDefault(); show(null); if(session) logout(); else openLogin(); };
     show(modals.enroll);
   }
-  document.addEventListener('click', e => { const t = e.target.closest('.topic-btn.locked'); if(!t) return; e.stopPropagation(); e.preventDefault(); showEnroll(t.closest('.rank-card,.rank-panel').dataset.rank); }, true);
+  document.addEventListener('click', e => { const t = e.target.closest('.topic-btn.locked'); if(!t) return; e.stopPropagation(); e.preventDefault(); showEnroll(t.dataset.rank || t.closest('.rank-card,.rank-panel').dataset.rank); }, true);
 
   /* ---------- packages carousel ---------- */
   function renderPlans(){
