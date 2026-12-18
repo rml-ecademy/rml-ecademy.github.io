@@ -3377,6 +3377,11 @@ COLREG.push({
     else if (b.dataset.r) { var r = isNaN(+b.dataset.r) ? b.dataset.r : +b.dataset.r; if (openRule === r && mode === 'lesson') { openRule = null; side(); } else lesson(byRule[r][0]); } });
   $('menuBtn').onclick = function () { $('side').classList.toggle('open'); window.scrollTo(0, 0); };
   var start = order.filter(function (x) { return x.id === store.last; })[0] || order[0];
+  /* opened from the ECADEMY menu at one rule: colreg.html#r13, #rI (annex) */
+  var fromHash = function () { var m = /^#r(.+)$/.exec(location.hash || ''); if (!m) return null; var k = /^\d+$/.test(m[1]) ? +m[1] : decodeURIComponent(m[1]); return byRule[k] ? byRule[k][0] : null; };
+  if (fromHash()) start = fromHash();
+  window.addEventListener('hashchange', function () { var v = fromHash(); if (v) { lesson(v); window.scrollTo(0, 0); } });
+  if (window.top !== window) { var bk = document.querySelector('header.top a'); if (bk) bk.style.display = 'none'; }
   if (start) lesson(start); else { side(); $('main').innerHTML = '<p>No lessons yet.</p>'; }
   window.COLREGUI = { lesson: lesson, assess: assess, order: order };
 });
