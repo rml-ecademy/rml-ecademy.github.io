@@ -67,22 +67,22 @@ function fRad0(y, o) { // profile; y: 0 top
   else { if (y < 40) return 0; if (y < 46) return 8; if (y < 56) return 15; }
   if (y < 60) return 21; if (y < 330) return 20.5; if (y < 336) return 21.5 + (y - 330) * .2; if (y < 580) { const k = (y - 336) % 48; return 22.5 + (k < 6 ? -k * .6 : k > 42 ? -(48 - k) * .6 : 0) - (y - 336) / 244 * 1.2; } if (y < 592) return 21 - (y - 580) * .3; if (y < 596) return 17.4 * Math.sqrt(Math.max(0, 1 - Math.pow((y - 592) / 4, 2))); return 0; }
 function fMat(y, o) { if (o.cap === false && y < 56) return y < 46 ? "striker" : "fuse"; if (y < 56) return "cap"; if (y < 72) return "band"; if (y < 334) return "label"; return "grip"; }
-function labTex() { const c = document.createElement("canvas"); c.width = 360; c.height = 1050; const g = c.getContext("2d"); g.fillStyle = "#f05a12"; g.fillRect(0, 0, 360, 1050);
-  g.save(); g.translate(180, 525); g.rotate(-Math.PI / 2); g.fillStyle = "#111"; g.textAlign = "center"; g.font = "900 54px Arial"; g.fillText("RED HAND FLARE", 0, -40); g.font = "800 30px Arial"; g.fillText("SOLAS  ·  ECADEMY HF-1", 0, 4); g.font = "600 24px Arial"; g.fillText("15 000 cd  ·  60 s  ·  TRAINING MODEL", 0, 42); g.restore();
+function labTex() { const c = document.createElement("canvas"); c.width = 360; c.height = 1050; const g = c.getContext("2d"); g.fillStyle = "#d1161b"; g.fillRect(0, 0, 360, 1050);
+  g.save(); g.translate(180, 525); g.rotate(-Math.PI / 2); g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "900 54px Arial"; g.fillText("RED HAND FLARE", 0, -40); g.font = "800 30px Arial"; g.fillText("SOLAS  ·  ECADEMY HF-1", 0, 4); g.font = "600 24px Arial"; g.fillText("15 000 cd  ·  60 s  ·  TRAINING MODEL", 0, 42); g.restore();
   g.fillStyle = "#fff"; g.fillRect(250, 40, 90, 970); g.fillStyle = "#111"; g.font = "700 20px Arial"; g.save(); g.translate(300, 525); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillText("1 REMOVE CAP  2 PULL / TWIST STRIKER  3 HOLD DOWNWIND", 0, -10); g.fillText("DO NOT LOOK AT FLAME  ·  EXPIRY 06 / 2029", 0, 22); g.restore();
-  for (let k = 0; k < 3; k++) { g.fillStyle = "#111"; g.fillRect(262, 120 + k * 290, 66, 66); g.fillStyle = "#f05a12"; g.beginPath(); g.moveTo(295, 130 + k * 290); g.lineTo(318, 176 + k * 290); g.lineTo(272, 176 + k * 290); g.fill(); }
-  g.fillStyle = "#111"; g.beginPath(); g.moveTo(60, 20); g.lineTo(80, 40); g.lineTo(40, 40); g.fill(); g.beginPath(); g.moveTo(60, 1030); g.lineTo(80, 1010); g.lineTo(40, 1010); g.fill(); return g.getImageData(0, 0, 360, 1050); }
+  for (let k = 0; k < 3; k++) { g.fillStyle = "#111"; g.fillRect(262, 120 + k * 290, 66, 66); g.fillStyle = "#d1161b"; g.beginPath(); g.moveTo(295, 130 + k * 290); g.lineTo(318, 176 + k * 290); g.lineTo(272, 176 + k * 290); g.fill(); }
+  g.fillStyle = "#fff"; g.beginPath(); g.moveTo(60, 20); g.lineTo(80, 40); g.lineTo(40, 40); g.fill(); g.beginPath(); g.moveTo(60, 1030); g.lineTo(80, 1010); g.lineTo(40, 1010); g.fill(); return g.getImageData(0, 0, 360, 1050); }
 let LT = null; const FCACHE = {};
 function flareImg(o = {}) { const key = JSON.stringify(o); if (FCACHE[key]) return FCACHE[key]; if (!LT) LT = labTex();
   const W = FW * FS, H = FH * FS, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), id = g.createImageData(W, H), d = id.data;
   const L1 = nrm([-.6, -.4, .7]), L2 = nrm([.7, -.1, .7]), HV = nrm([L1[0], L1[1], L1[2] + 1]);
   for (let py = 0; py < H; py++) { const y = py / FS, r = fRad(y, o); if (r <= 0) continue; const dr = fRad(y + .5, o) - fRad(y - .5, o), m = fMat(y, o);
     for (let px = 0; px < W; px++) { const x = px / FS - FCX; if (Math.abs(x) >= r) continue; const sx = x / r, phi = Math.asin(sx), n = nrm([sx, -dr, Math.cos(phi)]);
-      let alb = [.9, .3, .05], spec = .35, gl = 40;
-      if (m === "cap") { alb = [.86, .24, .04]; spec = .5; gl = 60; if ((Math.floor((phi + 1.6) * 14)) % 2 === 0 && y > 12 && y < 50) alb = alb.map(a => a * .82); }
-      else if (m === "band") { alb = [.93, .9, .86]; if (y > 66) alb = [.85, .2, .05]; }
+      let alb = [.80, .07, .06], spec = .35, gl = 40;
+      if (m === "cap") { alb = [.80, .07, .06]; spec = .5; gl = 60; if ((Math.floor((phi + 1.6) * 14)) % 2 === 0 && y > 12 && y < 50) alb = alb.map(a => a * .82); }
+      else if (m === "band") { alb = [.96, .80, .10]; if (y > 66) alb = [.80, .07, .06]; }
       else if (m === "label") { if (Math.abs(phi) < 1.05) { const tx = Math.floor((phi / 1.05 * .5 + .5) * 359), ty = Math.floor((y - 72) / 262 * 1049), ti = (ty * 360 + tx) * 4; alb = [LT.data[ti] / 255, LT.data[ti + 1] / 255, LT.data[ti + 2] / 255]; spec = .25; gl = 30; } }
-      else if (m === "grip") { alb = [.92, .3, .05]; spec = .45; gl = 45; }
+      else if (m === "grip") { alb = [.78, .06, .05]; spec = .45; gl = 45; }
       else if (m === "striker") { alb = [.12, .12, .12]; spec = .2; } else if (m === "fuse") { alb = [.55, .5, .45]; spec = .1; }
       const d1 = Math.max(0, dt(n, L1)), d2 = Math.max(0, dt(n, L2)), sp = Math.pow(Math.max(0, dt(n, HV)), gl), rim = Math.pow(1 - n[2], 3);
       const k = (py * W + px) * 4; for (let ch = 0; ch < 3; ch++) d[k + ch] = Math.min(255, 255 * Math.pow(Math.max(0, alb[ch] * (.08 + .9 * d1 + .22 * d2) + spec * sp + .12 * rim), 1 / 1.3));
@@ -194,7 +194,7 @@ function sceneUse(c, t, dt) { const g = c.getContext("2d"), W = c.width, H = c.h
   g.fillStyle = "#cfe"; g.font = "bold 12px Arial"; g.textAlign = "left"; g.fillText("WIND", 20, 30); g.strokeStyle = "#cfe"; g.lineWidth = 2; g.beginPath(); g.moveTo(80, 26); g.lineTo(30 + 70, 26); g.moveTo(110, 26); g.lineTo(70, 26); g.lineTo(78, 21); g.moveTo(70, 26); g.lineTo(78, 31); g.stroke(); g.font = "11px Arial"; g.fillText("from the right: flare held on the LEE side (left)", 120, 30); }
 function sceneHand(c, t, dt) { const g = c.getContext("2d"), W = c.width, H = c.height; g.fillStyle = "#06090c"; g.fillRect(0, 0, W, H);
   const s = ST.fire; const img = sceneHand.img || (sceneHand.img = {}); const key = s >= 1 ? "off" : "on"; if (!img[key]) { img[key] = new Image(); img[key].src = flareImg({cap:s < 1}); }
-  g.save(); g.translate(W / 2 + 40, H / 2 + 40); g.rotate(s >= 4 ? -.6 : -.15); const sc = .62; if (img[key].complete) g.drawImage(img[key], -FCX * sc, -FH * sc * VSQ * .55, FW * sc, FH * sc * VSQ);
+  g.save(); g.translate(W / 2 + 40, H / 2 + 40); g.rotate(s >= 4 ? -.6 : -.15); const sc = .84; if (img[key].complete) g.drawImage(img[key], -FCX * sc, -FH * sc * VSQ * .55, FW * sc, FH * sc * VSQ);
   if (s >= 1 && s < 2) { const cap = flareImg({}); }
   if (s === 1 || s === 2) { g.fillStyle = "#cfe"; g.font = "12px Arial"; g.fillText(s === 1 ? "cap off: striker exposed" : "striker pulled / twisted", 30, -FH * sc * .55 + 20); }
   g.restore();
@@ -209,13 +209,13 @@ L.push({t:"1  What is a red hand flare", stage:() => `<div style="display:flex;g
  <p style="font-size:14px">SOLAS A pack: liferafts on ships on international voyages (most cargo ships). SOLAS B pack: allowed only for certain ships, e.g. on short international voyages.</p>
  <table class="cmp"><tr><th>Signal</th><th>LSA Code performance</th></tr><tr><td>Red hand flare</td><td>at least 15 000 cd, at least 1 min, burns after 10 s under 100 mm of water</td></tr><tr><td>Rocket parachute flare</td><td>reaches at least 300 m, at least 30 000 cd, at least 40 s</td></tr><tr><td>Buoyant smoke signal</td><td>orange smoke for at least 3 min, also in calm water</td></tr></table>
  <div class="key">Hand flare = short range, for the <b>final approach</b>. Rocket parachute flare = long range, goes up to 300 m. Orange smoke = daytime signal.</div>`});
-const PARTS = [[1, "Cap", "Protects the striker from moisture and accidental firing. Remove it only when you are ready to fire.", [75, 30], [190, 30]],
- [2, "Striker / ignition", "Under the cap. Depending on the maker: pull the tab, twist, or strike. This lights the flare.", [75, 48], [190, 80]],
- [3, "Flame end", "The top. The flame and hot drops come out here. Always point it away from you and the raft.", [40, 60], [-50, 60]],
- [4, "Instruction label", "Pictograms and short instructions. Read them in drills, not for the first time in the dark.", [75, 200], [190, 200]],
- [5, "Expiry date", "Usually about 3 to 4 years from manufacture. Expired flares must be replaced and disposed of safely.", [95, 300], [190, 300]],
- [6, "Handle / grip", "Ribbed grip for a firm hold with a wet hand. Hold only here, at arm's length.", [45, 460], [-50, 460]]];
-L.push({t:"2  The parts", stage:() => `<svg viewBox="-110 0 360 600" width="330" height="430" preserveAspectRatio="none"><image href="${flareImg({})}" width="${FW}" height="${FH}" preserveAspectRatio="none"/>${PARTS.map(([n, a, b, p, q]) => { const on = ST.hl === n, c = on ? "#f2c14e" : "#9fb2b8"; return `<g data-pp="${n}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${c}"/><line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${on ? 2 : 1.2}"/><circle cx="${q[0]}" cy="${q[1]}" r="10" fill="#05090b" stroke="${c}" stroke-width="1.5"/><text x="${q[0]}" y="${q[1] + 4}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="${c}">${n}</text></g>`; }).join("")}</svg>`,
+const PARTS = [[1, "Cap", "Protects the striker from moisture and accidental firing. Remove it only when you are ready to fire.", [75, 34], [190, 34]],
+ [2, "Striker / ignition", "Under the cap. Depending on the maker: pull the tab, twist, or strike. This lights the flare.", [75, 62], [190, 86]],
+ [3, "Flame end", "The top. The flame and hot drops come out here. Always point it away from you and the raft.", [50, 10], [-50, 44]],
+ [4, "Instruction label", "Pictograms and short instructions. Read them in drills, not for the first time in the dark.", [90, 260], [190, 200]],
+ [5, "Expiry date", "Usually about 3 to 4 years from manufacture. Expired flares must be replaced and disposed of safely.", [92, 336], [190, 336]],
+ [6, "Handle / grip", "Ribbed grip for a firm hold with a wet hand. Hold only here, at arm's length.", [52, 480], [-50, 480]]];
+L.push({t:"2  The parts", stage:() => `<svg viewBox="-110 0 360 600" width="330" height="430" preserveAspectRatio="none"><image href="../media/lsa/red-handflare.png?v=2" x="37" y="0" width="76" height="600" preserveAspectRatio="none"/>${PARTS.map(([n, a, b, p, q]) => { const on = ST.hl === n, c = on ? "#f2c14e" : "#9fb2b8"; return `<g data-pp="${n}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${c}"/><line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${on ? 2 : 1.2}"/><circle cx="${q[0]}" cy="${q[1]}" r="10" fill="#05090b" stroke="${c}" stroke-width="1.5"/><text x="${q[0]}" y="${q[1] + 4}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="${c}">${n}</text></g>`; }).join("")}</svg>`,
  text:() => `<h2>The parts of a hand flare</h2><div class="kick">Select each part (6 parts).</div>${PARTS.map(([n, a, b]) => `<div class="part ${ST.parts[n] ? "seen" : ""} ${ST.hl === n ? "on" : ""}" data-p="${n}"><i>${n}</i><div><b>${a}</b><br>${b}</div></div>`).join("")}`,
  bind:() => { const pick = n => { ST.hl = n; ST.parts[n] = true; if (Object.keys(ST.parts).length === PARTS.length) mark(); show(); }; document.querySelectorAll("[data-p]").forEach(p => p.onclick = () => pick(+p.dataset.p)); document.querySelectorAll("[data-pp]").forEach(p => p.onclick = () => pick(+p.dataset.pp)); }});
 const FIRE = ["Read the instructions on the flare (it is dark: practise in drills).", "Remove the cap.", "Pull / twist the striker as the label shows.", "Hold the flare firmly by the grip, at arm's length.", "Point it up and away, on the LEE side (wind behind you), outside the raft, and wait: it ignites in 1 to 2 seconds.", "Keep it pointing away and downwind. Do not look into the flame. Hot drops fall: keep them away from the raft and people."];
