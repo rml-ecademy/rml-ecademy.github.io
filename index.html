@@ -2651,7 +2651,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       if(!currentApp || !frame.src || frame.src === 'about:blank') return; window.open(frame.src, '_blank');
     });
     window.ecademyOpenApp = function(k, s){ return openApp(k, s); };
-    const COLREG_VER = '03341d06';   // changes whenever colreg.html changes, so the lesson window never shows an old copy
+    const COLREG_VER = '2b198076';   // changes whenever colreg.html changes, so the lesson window never shows an old copy
     function openApp(key, start){
       const app = APPS[key]; if(!app) return false;
       document.querySelector('.app-crumb .hide-sm').textContent = (app.crumb || 'Second Officer · Navigational Equipment ·').replace(/\s*·\s*$/, '');
@@ -2666,7 +2666,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         frame.removeAttribute('srcdoc');
         const hash = start ? '#' + encodeURI(start) : '';
         if(key === 'colrules') frame.src = 'colreg.html?v=' + COLREG_VER + (start ? '#r' + encodeURI(start) : '');
-        else if((window.ECADEMY_FREE || []).includes(key)) frame.src = 'apps/' + key + '.html?v=' + ({"flare": "75b76b77", "radardemo": "252f31cc", "kupx": "2f54b26c", "wxfront": "2b6ac560", "reviewer": "28a50ce3", "sailings": "d9102ac5", "naveq": "6adb9ce0"}[key] || '') + hash;
+        else if((window.ECADEMY_FREE || []).includes(key)) frame.src = 'apps/' + key + '.html?v=' + ({"flare": "c31030a2", "radardemo": "252f31cc", "kupx": "fc4feb92", "wxfront": "22e53496", "reviewer": "52d99273", "sailings": "fa674707", "naveq": "1423a3d8"}[key] || '') + hash;
         else {
           loading.textContent = 'Unlocking simulator…';
           window.ecademyOpenProtected(key).then(url => { if(currentApp === key) frame.src = url + hash; })

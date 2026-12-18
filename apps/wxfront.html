@@ -51,7 +51,17 @@ aside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto}
 .log div.now i{color:var(--acc)}
 .foot{text-align:center;padding:6px;color:#9b8a62;font-size:11px;background:#071d57;flex:none}
 .note{font-size:12.4px;color:#b9c5e2;margin:7px 0 0}
-</style></head><body>
+</style><style id="brand">
+@font-face{font-family:"Spectral";font-weight:500;src:url(../media/fonts/spectral-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-weight:600;src:url(../media/fonts/spectral-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:400;src:url(../media/fonts/albert-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:600;src:url(../media/fonts/albert-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:700;src:url(../media/fonts/albert-sans-latin-700-normal.woff2) format("woff2")}
+
+:root{--bg:#06143a;--panel:#0a2152;--panel2:#0a2152;--line:#213f80;--line2:#33539c;--tx:#eef2fa;--mut:#aebbd8;--acc:#9fc4ff;--hi:#e9c268;--blue:#9fc4ff;--sh:none}
+body{background:#06143a;font-family:"Albert Sans","Segoe UI",system-ui,sans-serif}header{background:#0a2a7a;border-bottom:0}header b{color:#fff}
+aside,.panel,.card{background:#0a2152;box-shadow:none}
+@media print{body{background:#fff!important;border-top:0!important}}</style></head><body>
 <header><b>ECADEMY</b><span class="sub">Front Passage Simulator · the weather a ship actually meets</span><span class="sp"></span>
 <button class="tab on" data-f="warm">WARM FRONT</button>
 <button class="tab" data-f="cold">COLD FRONT</button>

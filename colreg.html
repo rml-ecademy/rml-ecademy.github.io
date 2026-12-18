@@ -61,7 +61,29 @@ table.w{border-collapse:collapse;width:100%;font-size:15.5px}table.w th,table.w 
 <meta name="robots" content="noindex">
 <style>#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#eef1f5;color:#1b2430}#gate h1{font-size:19px;margin:0 0 8px;color:#14304f}#gate p{margin:0 0 10px;color:#5d6b7a}#gate a{color:#1f6fd1;font-weight:600}</style>
 <script src="/maint.js" defer></script>
-</head>
+<style id="brand">
+@font-face{font-family:"Spectral";font-weight:500;src:url(media/fonts/spectral-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-weight:600;src:url(media/fonts/spectral-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:400;src:url(media/fonts/albert-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:600;src:url(media/fonts/albert-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:700;src:url(media/fonts/albert-sans-latin-700-normal.woff2) format("woff2")}
+
+:root{--bg:#eef1f5;--line:#d6dbe2;--navy:#0a2a7a;--accent:#0a2a7a}
+body{font-family:"Albert Sans","Segoe UI",system-ui,sans-serif;color:#17212d}
+header.top{border-bottom:0;padding:11px 20px}
+#wrap{gap:28px;padding:22px 20px 60px}
+#side{border:0;border-radius:0;background:none;padding:0 4px 0 0}.part{color:#0a2a7a;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.rule:hover,.prov:hover{background:rgba(10,42,122,.07)}.prov.on{border-radius:3px}
+.card{border:0;border-radius:3px;padding:30px 38px 36px}
+h1{font:600 2rem/1.15 "Spectral",Georgia,serif;color:#0a2a7a;margin:6px 0 6px}.crumb{color:#9a7421;letter-spacing:.14em;font-size:11px}
+.tools button,.b{border-radius:3px;border-width:1px}
+details.s>summary{font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:18px 0 12px}details.s>summary .n{background:none;color:#9a7421;padding:0;font-size:12px}
+.orig{border:0;border-left:3px solid #17212d;background:#faf8f1;padding:18px 24px;font-family:"Spectral",Georgia,serif;font-size:19px;line-height:1.65}
+.simple{border-left:3px solid #0a2a7a;background:none;padding:2px 0 2px 20px;font-size:17.5px}
+.shots{gap:14px}.shots figure{border:0;border-radius:3px;background:#06112b}.shots figcaption{background:#06112b;color:#dfe6f3;padding:12px 16px 14px}
+.rem{border:0;border-left:3px solid #0a2a7a;border-radius:0;background:none;color:#0a2a7a}.ana div{border-radius:3px}
+@media(max-width:700px){.card{padding:20px 18px 26px}.orig{padding:14px 16px;font-size:17.5px}h1{font-size:1.6rem}#wrap{padding:12px 10px 50px}}
+@media print{body{background:#fff!important;border-top:0!important}}</style></head>
 <body>
 <header class="top"><button id="menuBtn">Rules</button><b>ECADEMY</b><span>COLREG &middot; International Regulations for Preventing Collisions at Sea</span><div class="sp"></div><small>FOR TRAINING AND EDUCATIONAL PURPOSES ONLY</small><a href="index.html">Back to ECADEMY</a></header>
 <div id="wrap"><nav id="side" aria-label="Rules and annexes"></nav><main><div class="card" id="main"></div></main></div>
