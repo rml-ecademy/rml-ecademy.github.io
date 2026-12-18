@@ -89,7 +89,7 @@ function flareImg(o = {}) { const key = JSON.stringify(o); if (FCACHE[key]) retu
       d[k + 3] = Math.abs(x) > r - .7 ? 255 * (r - Math.abs(x)) / .7 : 255; } }
   g.putImageData(id, 0, 0); FCACHE[key] = c.toDataURL(); return FCACHE[key]; }
 function nrm(v) { const l = Math.hypot(...v) || 1; return v.map(a => a / l); } function dt(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
-function flareSVG(o = {}) { const w = o.w || 100, h = Math.round(w * 4.4), wd = Math.round(h / 5.09); return `<img src="../media/lsa/red-handflare.png" alt="Red hand flare" width="${wd}" height="${h}" style="display:block;flex:none;height:${h}px;max-height:56vh;width:auto;aspect-ratio:216/1100">`; }
+function flareSVG(o = {}) { const w = o.w || 100, h = Math.round(w * 4.4), wd = Math.round(h / 5.09); return `<img src="../media/lsa/red-handflare.png" alt="Red hand flare" width="${wd}" height="${h}" style="display:block;flex:none;height:${h}px;max-height:50vh;width:auto;aspect-ratio:216/1100">`; }
 // ============ fire / smoke particle system ============
 const PS = []; let LAST = 0;
 function emit(x, y, wind, n) { for (let k = 0; k < n; k++) { const sm = Math.random() < .55; PS.push({x:x + (Math.random() - .5) * 4, y:y, vx:(Math.random() - .5) * 30 + wind * (sm ? 40 : 15), vy:-(sm ? 40 + Math.random() * 40 : 90 + Math.random() * 110), life:0, max:sm ? 2.6 + Math.random() * 2 : .25 + Math.random() * .35, sm, r:sm ? 6 + Math.random() * 6 : 3 + Math.random() * 4}); } }
