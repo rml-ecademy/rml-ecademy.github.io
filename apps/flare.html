@@ -35,7 +35,7 @@ nav{display:flex;gap:10px;justify-content:space-between;align-items:center;paddi
 .prog{flex:1;height:5px;background:#1d2a30;border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;background:#5ee6a8}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#0f2a1f;border:1px solid #3f9a6f;color:#d9ffe9;padding:8px 16px;border-radius:4px;font-weight:600;z-index:60;display:none;font-size:14px}
 .cap{position:absolute;left:12px;top:10px;font:600 12px Arial;color:#8fa6ad;letter-spacing:.06em}
-</style><script src="/maint.js" defer></script>
+.hf{display:block;flex:none;width:auto;aspect-ratio:195/1200;height:calc(var(--k)*66vh);max-height:calc(var(--k)*640px)}@media(max-width:900px){.hf{height:calc(var(--k)*400px);max-height:none}}</style><script src="/maint.js" defer></script>
 <style id="brand">
 @font-face{font-family:"Spectral";font-weight:500;src:url(../media/fonts/spectral-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Spectral";font-weight:600;src:url(../media/fonts/spectral-latin-600-normal.woff2) format("woff2")}
@@ -89,7 +89,7 @@ function flareImg(o = {}) { const key = JSON.stringify(o); if (FCACHE[key]) retu
       d[k + 3] = Math.abs(x) > r - .7 ? 255 * (r - Math.abs(x)) / .7 : 255; } }
   g.putImageData(id, 0, 0); FCACHE[key] = c.toDataURL(); return FCACHE[key]; }
 function nrm(v) { const l = Math.hypot(...v) || 1; return v.map(a => a / l); } function dt(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
-function flareSVG(o = {}) { const w = o.w || 100, h = Math.round(w * 4.4), wd = Math.round(h / 5.09); return `<img src="../media/lsa/red-handflare.png" alt="Red hand flare" width="${wd}" height="${h}" style="display:block;flex:none;height:${h}px;max-height:50vh;width:auto;aspect-ratio:216/1100">`; }
+function flareSVG(o = {}) { const k = ((o.w || 100) / 110).toFixed(3); return `<img class="hf" src="../media/lsa/red-handflare.png?v=2" alt="Red hand flare" style="--k:${k}">`; }
 // ============ fire / smoke particle system ============
 const PS = []; let LAST = 0;
 function emit(x, y, wind, n) { for (let k = 0; k < n; k++) { const sm = Math.random() < .55; PS.push({x:x + (Math.random() - .5) * 4, y:y, vx:(Math.random() - .5) * 30 + wind * (sm ? 40 : 15), vy:-(sm ? 40 + Math.random() * 40 : 90 + Math.random() * 110), life:0, max:sm ? 2.6 + Math.random() * 2 : .25 + Math.random() * .35, sm, r:sm ? 6 + Math.random() * 6 : 3 + Math.random() * 4}); } }
