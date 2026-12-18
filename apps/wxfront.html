@@ -1,19 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ECADEMY · Front Passage Simulator</title>
 <style>
-:root{--bg:#070d11;--panel:#101b21;--panel2:#0c161b;--line:#22343d;--line2:#2d4350;--tx:#e9f1f4;--mut:#93a9b3;
+:root{--bg:#071d57;--panel:#0a2a7a;--panel2:#09256b;--line:#2b4796;--line2:#3d5bb0;--tx:#e9f1f4;--mut:#b9c5e2;
  --acc:#45d9a0;--hi:#f2c14e;--red:#ff5a6a;--blue:#56b8e6;--r:12px;--sh:0 10px 28px rgba(0,0,0,.42)}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;color:var(--tx);display:flex;flex-direction:column;font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
- background:radial-gradient(1100px 620px at 18% -8%,#16303c 0%,transparent 62%),var(--bg);overflow:hidden}
-header{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;background:linear-gradient(180deg,#0a1217,#070d11);border-bottom:1px solid var(--line);flex:none}
+ background:radial-gradient(1100px 620px at 18% -8%,#12379a 0%,transparent 62%),var(--bg);overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap;background:linear-gradient(180deg,#0a2a7a,#071d57);border-bottom:1px solid var(--line);flex:none}
 header b{letter-spacing:.16em;color:var(--red)}
 header .sub{color:var(--mut);font-size:13px}
 header .sp{flex:1}
 .tab{background:none;border:1px solid var(--line2);color:var(--mut);border-radius:999px;font:700 11.5px Arial;
  letter-spacing:.09em;padding:6px 13px;cursor:pointer;transition:all .15s}
 .tab:hover{color:var(--tx);border-color:var(--blue)}
-.tab.on{color:#04212b;background:var(--blue);border-color:var(--blue)}
+.tab.on{color:#082466;background:var(--blue);border-color:var(--blue)}
 main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;padding:12px;min-height:0}
 @media(max-width:940px){main{grid-template-columns:1fr;overflow-y:auto}}
 .left{display:flex;flex-direction:column;gap:12px;min-height:0}
@@ -21,7 +21,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;padd
 .view canvas{display:block;width:100%;height:100%}
 .badge{position:absolute;left:12px;top:10px;background:rgba(5,14,19,.72);border:1px solid var(--line2);border-radius:8px;
  padding:6px 11px;font:700 11px Arial;letter-spacing:.12em;color:var(--hi);backdrop-filter:blur(3px)}
-.badge small{display:block;font:400 11px/1.4 Arial;letter-spacing:0;color:#9fb3bd;margin-top:2px}
+.badge small{display:block;font:400 11px/1.4 Arial;letter-spacing:0;color:#b9c5e2;margin-top:2px}
 .sect{height:168px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#f4f1e8;flex:none}
 .sect canvas{display:block;width:100%;height:100%}
 .ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);
@@ -31,7 +31,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px;padd
 .ctl input[type=range]{flex:1;min-width:150px;accent-color:var(--blue)}
 .clock{font:700 12.5px ui-monospace,Consolas,monospace;color:var(--hi);min-width:88px;text-align:right}
 .spd{background:none;border:1px solid var(--line2);color:var(--mut);border-radius:7px;font:700 11px Arial;padding:6px 9px;cursor:pointer}
-.spd.on{color:#04212b;background:var(--hi);border-color:var(--hi)}
+.spd.on{color:#082466;background:var(--hi);border-color:var(--hi)}
 aside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto}
 .card{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--panel),var(--panel2));padding:12px 13px}
 .card h4{margin:0 0 9px;font:800 10.5px Arial;letter-spacing:.16em;color:var(--blue)}
@@ -49,8 +49,8 @@ aside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto}
 .log i{flex:none;font:700 11px ui-monospace,Consolas,monospace;color:var(--hi);font-style:normal;min-width:48px}
 .log div.now{color:#fff}
 .log div.now i{color:var(--acc)}
-.foot{text-align:center;padding:6px;color:#9b8a62;font-size:11px;background:#070d11;flex:none}
-.note{font-size:12.4px;color:#9fb3bd;margin:7px 0 0}
+.foot{text-align:center;padding:6px;color:#9b8a62;font-size:11px;background:#071d57;flex:none}
+.note{font-size:12.4px;color:#b9c5e2;margin:7px 0 0}
 </style></head><body>
 <header><b>ECADEMY</b><span class="sub">Front Passage Simulator · the weather a ship actually meets</span><span class="sp"></span>
 <button class="tab on" data-f="warm">WARM FRONT</button>
