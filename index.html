@@ -2648,7 +2648,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
     document.getElementById('appTab').addEventListener('click', () => {
       if(!currentApp || !frame.src || frame.src === 'about:blank') return; window.open(frame.src, '_blank');
     });
-    const COLREG_VER = 'e23d3e21';   // changes whenever colreg.html changes, so the lesson window never shows an old copy
+    const COLREG_VER = '449c0b21';   // changes whenever colreg.html changes, so the lesson window never shows an old copy
     function openApp(key, start){
       const app = APPS[key]; if(!app) return false;
       document.querySelector('.app-crumb .hide-sm').textContent = (app.crumb || 'Second Officer · Navigational Equipment ·').replace(/\s*·\s*$/, '');
