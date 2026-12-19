@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><script>window.ECADEMY_START = window.ECADEMY_START || (location.hash.slice(1) || undefined);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<script type="importmap">{"imports":{"three":"../assets/three-0.160.0/three.module.min.js","three/addons/":"../assets/three-0.160.0/addons/"}}</script><script>window.ECADEMY_START = window.ECADEMY_START || (location.hash.slice(1) || undefined);</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ECADEMY Hand Flare Training</title>
 <style>
 :root{--bg:#071d57;--panel:#0a2a7a;--line:#2b4796;--tx:#e6eef0;--mut:#b9c5e2;--acc:#5ee6a8;--hi:#f2c14e}
@@ -35,7 +36,7 @@ nav{display:flex;gap:10px;justify-content:space-between;align-items:center;paddi
 .prog{flex:1;height:5px;background:#1d2a30;border-radius:3px;overflow:hidden;max-width:420px}.prog i{display:block;height:100%;background:#5ee6a8}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#0f2a1f;border:1px solid #3f9a6f;color:#d9ffe9;padding:8px 16px;border-radius:4px;font-weight:600;z-index:60;display:none;font-size:14px}
 .cap{position:absolute;left:12px;top:10px;font:600 12px Arial;color:#8fa6ad;letter-spacing:.06em}
-.stage{container-type:size}.hf{display:block;flex:none;width:auto;aspect-ratio:190/1000;-webkit-user-drag:none;user-select:none;touch-action:pan-y;height:calc(var(--k)*84cqh);max-height:calc(var(--k)*640px)}.hf[data-spin]{cursor:ew-resize}@media(max-width:900px){.hf{height:calc(var(--k)*400px);max-height:none}}.kit{display:flex;gap:24px;align-items:flex-end;justify-content:center;flex-wrap:wrap;padding:10px}.kit .row{display:flex;gap:14px;align-items:flex-end;justify-content:center}.kit p{margin:10px 0 0;text-align:center;font:600 13px/1.3 inherit;letter-spacing:.04em;color:#dfe6f3}.kit .hf{height:40cqh}.kit .sm{display:block;width:auto;aspect-ratio:406/640;height:21cqh}.kit .ls{display:block;width:auto;aspect-ratio:424/850;height:31cqh}.kit p small{display:block;font-weight:400;letter-spacing:0;color:#aebbd8;margin-top:2px}@media(max-width:900px){.kit{gap:14px 18px}.kit .row{gap:6px}.kit .hf{height:126px}.kit .sm{height:72px}.kit .ls{height:100px}.kit p{font-size:12px;margin-top:6px}}</style><script src="/maint.js" defer></script>
+.stage{container-type:size}.hf{display:block;flex:none;width:auto;aspect-ratio:190/1000;-webkit-user-drag:none;user-select:none;touch-action:pan-y;height:calc(var(--k)*84cqh);max-height:calc(var(--k)*640px)}.hf[data-spin]{cursor:ew-resize}@media(max-width:900px){.hf{height:calc(var(--k)*400px);max-height:none}}.kit{display:flex;gap:24px;align-items:flex-end;justify-content:center;flex-wrap:wrap;padding:10px}.kit .row{display:flex;gap:14px;align-items:flex-end;justify-content:center}.kit p{margin:10px 0 0;text-align:center;font:600 13px/1.3 inherit;letter-spacing:.04em;color:#dfe6f3}.kit .hf{height:40cqh}.kit .sm{display:block;width:auto;aspect-ratio:406/640;height:21cqh}.kit .ls{display:block;width:auto;aspect-ratio:424/850;height:31cqh}.kit p small{display:block;font-weight:400;letter-spacing:0;color:#aebbd8;margin-top:2px}@media(max-width:900px){.kit{gap:14px 18px}.kit .row{gap:6px}.kit .hf{height:126px}.kit .sm{height:72px}.kit .ls{height:100px}.kit p{font-size:12px;margin-top:6px}}.hf3{position:relative;flex:none;display:flex;justify-content:center;height:calc(var(--k)*84cqh);max-height:calc(var(--k)*640px);aspect-ratio:46/100}.hf3 .hf{height:100%;max-height:none}.hf3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}.hf3.on .hf{visibility:hidden}.hf3h{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;font:12px/1 inherit;color:#aebbd8;display:none}.hf3.on .hf3h{display:block}@media(max-width:900px){.hf3{height:calc(var(--k)*370px);max-height:none}.hf3h{white-space:normal;width:150px;text-align:center;font-size:11px;line-height:1.25;bottom:-30px}}</style><script src="/maint.js" defer></script>
 <style id="brand">
 @font-face{font-family:"Spectral";font-weight:500;src:url(../media/fonts/spectral-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Spectral";font-weight:600;src:url(../media/fonts/spectral-latin-600-normal.woff2) format("woff2")}
@@ -89,7 +90,7 @@ function flareImg(o = {}) { const key = JSON.stringify(o); if (FCACHE[key]) retu
       d[k + 3] = Math.abs(x) > r - .7 ? 255 * (r - Math.abs(x)) / .7 : 255; } }
   g.putImageData(id, 0, 0); FCACHE[key] = c.toDataURL(); return FCACHE[key]; }
 function nrm(v) { const l = Math.hypot(...v) || 1; return v.map(a => a / l); } function dt(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
-function flareSVG(o = {}) { const k = ((o.w || 100) / 110).toFixed(3), spin = (o.w || 100) >= 100; return `<img class="hf" src="../media/lsa/hf/${o.f || "00"}.webp" alt="Red hand flare" draggable="false" ${spin ? 'data-spin="0" title="Drag to turn the flare"' : ""} style="--k:${k}">`; }
+function flareSVG(o = {}) { const k = ((o.w || 100) / 110).toFixed(3), spin = (o.w || 100) >= 100; const img = `<img class="hf" src="../media/lsa/hf/${o.f || "00"}.webp" alt="Red hand flare" draggable="false" ${spin ? 'data-spin="0" title="Drag to turn the flare"' : ""} style="--k:${k}">`; return spin ? `<div class="hf3" style="--k:${k}">${img}<div class="hf3h">Drag to turn · scroll or pinch to zoom</div></div>` : img; }
 (() => { let el = null, x0 = 0, f0 = 0, pre = false; const N = 36, src = n => "../media/lsa/hf/" + String(((n % N) + N) % N).padStart(2, "0") + ".webp";
   addEventListener("pointerdown", e => { const t = e.target.closest && e.target.closest("img[data-spin]"); if (!t) return; el = t; x0 = e.clientX; f0 = +t.dataset.spin || 0; t.setPointerCapture && t.setPointerCapture(e.pointerId); e.preventDefault();
     if (!pre) { pre = true; for (let n = 0; n < N; n++) { const im = new Image(); im.src = src(n); } } });
@@ -272,4 +273,27 @@ function anim(now) { const dt = Math.min(.05, (now - LAST) / 1000); LAST = now; 
 show(); requestAnimationFrame(anim);
 window.HFT = {ST, go, L};
 
-</script></body></html>
+</script><script type="module">
+// The flare as a real 3D model. If 3D cannot start on this device, the turning picture stays in its place.
+let V = null, failed = false, raf = 0, host = null;
+async function make() {
+  const THREE = await import("three"), { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js"), { MeshoptDecoder } = await import("three/addons/libs/meshopt_decoder.module.js"),
+    { OrbitControls } = await import("three/addons/controls/OrbitControls.js"), { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+  const R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setClearColor(0, 0); R.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-2, 3, 4); scene.add(key);
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); const g = await loader.loadAsync("../media/lsa/3d/red-handflare.glb");
+  const obj = g.scene, bb = new THREE.Box3().setFromObject(obj), c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3()); obj.position.sub(c); scene.add(obj);
+  const cam = new THREE.PerspectiveCamera(22, 0.46, 0.05, 50), dist = (s.y / 2 * 1.06) / Math.tan(11 * Math.PI / 180); cam.position.set(0, 0, dist);
+  const ctl = new OrbitControls(cam, R.domElement); ctl.enablePan = false; ctl.enableDamping = true; ctl.minDistance = dist * 0.35; ctl.maxDistance = dist * 1.15; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.6;
+  ctl.addEventListener("start", () => { ctl.autoRotate = false; });
+  return { R, scene, cam, ctl };
+}
+function loop() { raf = 0; if (!V || !host || !host.isConnected) { host = null; return; } const w = host.clientWidth, h = host.clientHeight; if (w && h) { const c = V.R.domElement; if (c.width !== Math.round(w * V.R.getPixelRatio()) || c.height !== Math.round(h * V.R.getPixelRatio())) { V.R.setSize(w, h, false); V.cam.aspect = w / h; V.cam.updateProjectionMatrix(); } V.ctl.update(); V.R.render(V.scene, V.cam); } raf = requestAnimationFrame(loop); }
+async function attach() { const box = document.querySelector("#stage .hf3"); if (!box || failed || box === host) return;
+  try { if (!V) V = await make(); } catch (e) { failed = true; return; }
+  const now = document.querySelector("#stage .hf3"); if (!now) return; host = now; now.insertBefore(V.R.domElement, now.firstChild); now.classList.add("on"); if (!raf) raf = requestAnimationFrame(loop); }
+new MutationObserver(attach).observe(document.getElementById("stage"), { childList: true, subtree: true }); attach();
+window.HF3D = () => ({ on: !!host, failed });
+</script>
+</body></html>
