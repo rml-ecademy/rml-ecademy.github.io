@@ -282,7 +282,7 @@ async function make() {
   const R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setClearColor(0, 0); R.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
   const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-2, 3, 4); scene.add(key);
-  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); const g = await loader.loadAsync("../media/lsa/3d/red-handflare.glb");
+  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); const g = await loader.loadAsync("../media/lsa/3d/red-handflare-2.glb");
   const obj = g.scene, bb = new THREE.Box3().setFromObject(obj), c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3()); obj.position.sub(c); scene.add(obj);
   const cam = new THREE.PerspectiveCamera(22, 0.46, 0.05, 50), dist = (s.y / 2 * 1.06) / Math.tan(11 * Math.PI / 180); cam.position.set(0, 0, dist);
   const ctl = new OrbitControls(cam, R.domElement); ctl.enablePan = false; ctl.enableDamping = true; ctl.minDistance = dist * 0.35; ctl.maxDistance = dist * 1.15; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.6;
