@@ -2665,7 +2665,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         frame.removeAttribute('srcdoc');
         const hash = start ? '#' + encodeURI(start) : '';
         if(key === 'colrules') frame.src = 'colreg.html?v=' + COLREG_VER + (start ? '#r' + encodeURI(start) : '');
-        else if((window.ECADEMY_FREE || []).includes(key)) frame.src = 'apps/' + key + '.html?v=' + ({"flare": "741f6195", "radardemo": "252f31cc", "kupx": "f0f1e37b", "wxfront": "22e53496", "reviewer": "52d99273", "sailings": "5f83dbbe", "naveq": "aa85ecb6"}[key] || '') + hash;
+        else if((window.ECADEMY_FREE || []).includes(key)) frame.src = 'apps/' + key + '.html?v=' + ({"flare": "741f6195", "radardemo": "252f31cc", "kupx": "f0f1e37b", "wxfront": "22e53496", "reviewer": "52d99273", "sailings": "e346d87c", "naveq": "0ebd95b8"}[key] || '') + hash;
         else {
           loading.textContent = 'Unlocking simulator…';
           window.ecademyOpenProtected(key).then(url => { if(currentApp === key) frame.src = url + hash; })
