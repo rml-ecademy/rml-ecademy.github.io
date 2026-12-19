@@ -2785,6 +2785,7 @@ h1.hero-logo{padding-right:90px}h1.hero-logo img{width:100%!important;max-width:
 <button class="topic-btn has-sim" data-app="nav6" data-start="monitor" data-rank="Third Officer"><span class="cd-l">Monitoring on a Validated Route</span> <span class="sim-tag">▶ LESSON</span></button>
 <div class="cd-topic cd-assess cd-ins"><span>Course outcome assessments</span><small>24 h practical</small></div>
 <div class="cd-topic cd-more"><span>More on ECADEMY for this course</span></div>
+<button class="topic-btn has-sim" data-app="naveq" data-start="ecdis" data-rank="Second Officer"><span class="cd-l">ECDIS · Equipment Guide: Charts, Safety Settings and Monitoring</span> <span class="sim-tag">▶ LESSON</span></button>
 <button class="topic-btn has-sim" data-app="worldocean" data-rank="Second Officer"><span class="cd-l">World Ocean · Weekly Updates &amp; USB to the ECDIS</span> <span class="sim-tag">▶ LIVE SIM</span></button>
 </div>
 </details>
@@ -3094,7 +3095,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         frame.removeAttribute('srcdoc');
         const hash = start ? '#' + encodeURI(start) : '';
         if(key === 'colrules') frame.src = 'colreg.html?v=' + COLREG_VER + (start ? '#r' + encodeURI(start) : '');
-        else if((window.ECADEMY_FREE || []).includes(key)) frame.src = 'apps/' + key + '.html?v=' + ({"flare": "741f6195", "radardemo": "252f31cc", "kupx": "f0f1e37b", "wxfront": "22e53496", "reviewer": "52d99273", "sailings": "1dd5701a", "naveq": "cec7488d", "nav2": "8bb72445", "nav3": "adc9faa6", "nav4": "cd67b7dc", "seam2": "f1e0efbd", "seam3": "160a53e1", "colregs": "1e383a0f", "seam6": "feef0bba", "nav6": "7564411f", "nav7": "0fea0f43", "seam5": "be68f2e7", "seam4": "f4c05369", "dwatch": "0c020d8d", "meto": "dffa200d", "marcom": "0349a13c", "marenv": "73029ad3", "marpower": "a95b6b86", "ict": "e167c21e", "mgmt": "52525022", "marlaw": "4a71cc1d", "seam1": "4984c57e"}[key] || '') + hash;
+        else if((window.ECADEMY_FREE || []).includes(key)) frame.src = 'apps/' + key + '.html?v=' + ({"flare": "741f6195", "radardemo": "252f31cc", "kupx": "f0f1e37b", "wxfront": "22e53496", "reviewer": "52d99273", "sailings": "1dd5701a", "naveq": "71d27c88", "nav2": "8bb72445", "nav3": "adc9faa6", "nav4": "cd67b7dc", "seam2": "f1e0efbd", "seam3": "160a53e1", "colregs": "1e383a0f", "seam6": "feef0bba", "nav6": "7564411f", "nav7": "0fea0f43", "seam5": "be68f2e7", "seam4": "f4c05369", "dwatch": "0c020d8d", "meto": "dffa200d", "marcom": "0349a13c", "marenv": "73029ad3", "marpower": "a95b6b86", "ict": "e167c21e", "mgmt": "52525022", "marlaw": "4a71cc1d", "seam1": "4984c57e"}[key] || '') + hash;
         else {
           loading.textContent = 'Unlocking simulator…';
           window.ecademyOpenProtected(key).then(url => { if(currentApp === key) frame.src = url + hash; })
