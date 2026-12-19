@@ -37,7 +37,17 @@ nav{display:flex;gap:10px;justify-content:space-between;align-items:center;paddi
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#0f2a1f;border:1px solid #3f9a6f;color:#d9ffe9;padding:8px 16px;border-radius:4px;font-weight:600;z-index:60;display:none;font-size:14px}
 .cap{position:absolute;left:12px;top:10px;font:600 12px Arial;color:#8fa6ad;letter-spacing:.06em}
 .stage{container-type:size}.hf{display:block;flex:none;width:auto;aspect-ratio:190/1000;-webkit-user-drag:none;user-select:none;touch-action:pan-y;height:calc(var(--k)*84cqh);max-height:calc(var(--k)*640px)}.hf[data-spin]{cursor:ew-resize}@media(max-width:900px){.hf{height:calc(var(--k)*400px);max-height:none}}.kit{display:flex;gap:24px;align-items:flex-end;justify-content:center;flex-wrap:wrap;padding:10px}.kit .row{display:flex;gap:14px;align-items:flex-end;justify-content:center}.kit p{margin:10px 0 0;text-align:center;font:600 13px/1.3 inherit;letter-spacing:.04em;color:#dfe6f3}.kit .hf{height:40cqh}.kit .sm{display:block;width:auto;aspect-ratio:406/640;height:21cqh}.kit .ls{display:block;width:auto;aspect-ratio:424/850;height:31cqh}.kit p small{display:block;font-weight:400;letter-spacing:0;color:#aebbd8;margin-top:2px}@media(max-width:900px){.kit{gap:14px 18px}.kit .row{gap:6px}.kit .hf{height:126px}.kit .sm{height:72px}.kit .ls{height:100px}.kit p{font-size:12px;margin-top:6px}}.hf3{position:relative;flex:none;display:flex;justify-content:center;height:calc(var(--k)*84cqh);max-height:calc(var(--k)*640px);aspect-ratio:46/100}.hf3 .hf{height:100%;max-height:none}.hf3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}.hf3.on .hf{visibility:hidden}.hf3h{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;font:12px/1 inherit;color:#aebbd8;display:none}.hf3.on .hf3h{display:block}@media(max-width:900px){.hf3{height:calc(var(--k)*370px);max-height:none}.hf3h{white-space:normal;width:150px;text-align:center;font-size:11px;line-height:1.25;bottom:-30px}}</style><script src="/maint.js" defer></script>
-<style id="paper">:root{--bg:#f1f3f6;--bg2:#f1f3f6;--panel:#f1f3f6;--panel2:#f1f3f6;--line:#d5dae3;--line2:#b9c2d3;--tx:#1c2433;--mut:#5a6578;--acc:#0a2a7a;--acc2:#0a2a7a;--hi:#9a7421;--red:#b3261e;--blue:#0a2a7a;--sh:none}
+<style id="brand">
+@font-face{font-family:"Spectral";font-weight:500;src:url(../media/fonts/spectral-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-weight:600;src:url(../media/fonts/spectral-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:400;src:url(../media/fonts/albert-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:600;src:url(../media/fonts/albert-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:700;src:url(../media/fonts/albert-sans-latin-700-normal.woff2) format("woff2")}
+
+:root{--bg:#06143a;--panel:#0a2152;--panel2:#0a2152;--line:#213f80;--line2:#33539c;--tx:#eef2fa;--mut:#aebbd8;--acc:#9fc4ff;--hi:#e9c268;--blue:#9fc4ff;--sh:none}
+body{background:#06143a;font-family:"Albert Sans","Segoe UI",system-ui,sans-serif}header{background:#0a2a7a;border-bottom:0}header b{color:#fff}
+aside,.panel,.card{background:#0a2152;box-shadow:none}.next,.btn.go,button.go{background:#e9c268;color:#06143a;border-color:#e9c268}
+@media print{body{background:#fff!important;border-top:0!important}}</style><style id="paper">:root{--bg:#f1f3f6;--bg2:#f1f3f6;--panel:#f1f3f6;--panel2:#f1f3f6;--line:#d5dae3;--line2:#b9c2d3;--tx:#1c2433;--mut:#5a6578;--acc:#0a2a7a;--acc2:#0a2a7a;--hi:#9a7421;--red:#b3261e;--blue:#0a2a7a;--sh:none}
 body{background:#f1f3f6;color:#1c2433}
 header{background:none;border-bottom:1px solid #0a2a7a;box-shadow:none;padding:14px 22px 12px}
 header b{color:#0a2a7a}header #ttl{font:600 21px "Spectral",Georgia,serif;color:#0a2a7a;letter-spacing:0}header .sub{color:#5a6578}
@@ -94,17 +104,7 @@ header>span:not(.sub):not(.sp){font:600 21px "Spectral",Georgia,serif;color:#0a2
 .text table:not(.cmp){border-collapse:collapse;border:0!important}
 .text table:not(.cmp) td,.text table:not(.cmp) th{border:0!important;border-bottom:1px solid #d5dae3!important;padding:7px 10px 7px 0!important;text-align:left}
 .text table:not(.cmp) tr:first-child td,.text table:not(.cmp) th{border-bottom:2px solid #0a2a7a!important;color:#0a2a7a;font-weight:600}
-</style><style id="brand">
-@font-face{font-family:"Spectral";font-weight:500;src:url(../media/fonts/spectral-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Spectral";font-weight:600;src:url(../media/fonts/spectral-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Albert Sans";font-weight:400;src:url(../media/fonts/albert-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Albert Sans";font-weight:600;src:url(../media/fonts/albert-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Albert Sans";font-weight:700;src:url(../media/fonts/albert-sans-latin-700-normal.woff2) format("woff2")}
-
-:root{--bg:#06143a;--panel:#0a2152;--panel2:#0a2152;--line:#213f80;--line2:#33539c;--tx:#eef2fa;--mut:#aebbd8;--acc:#9fc4ff;--hi:#e9c268;--blue:#9fc4ff;--sh:none}
-body{background:#06143a;font-family:"Albert Sans","Segoe UI",system-ui,sans-serif}header{background:#0a2a7a;border-bottom:0}header b{color:#fff}
-aside,.panel,.card{background:#0a2152;box-shadow:none}.next,.btn.go,button.go{background:#e9c268;color:#06143a;border-color:#e9c268}
-@media print{body{background:#fff!important;border-top:0!important}}</style></head><body>
+</style></head><body>
 <header><b>ECADEMY</b><span>RED HAND FLARE TRAINING</span><span class="sub">Pyrotechnic distress signal · basic course</span><span class="sp"></span><span class="sub" id="pct"></span><button class="btn" id="reset">START AGAIN</button></header>
 <div class="steps" id="steps"></div>
 <main><div class="stage" id="stage"></div><div class="text" id="text"></div></main>
