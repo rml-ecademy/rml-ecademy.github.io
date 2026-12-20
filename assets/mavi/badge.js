@@ -156,6 +156,14 @@
       try { await tts.generate('Ready.', { voice: 'bm_lewis', speed: 1 }); } catch (_) {}
       voiceMode = gpu ? 'fast (graphics chip)' : 'slow (processor only)'; voiceState = 'ready'; vstat('MAVI voice ready · ' + voiceMode);
     } catch (e){ voiceState = 'failed'; vstat('MAVI voice could not load here'); } })(); }
+  // the voice engine is big and uses the graphics chip: load it only when the page is quiet, so it never slows a training
+  // or a piece of equipment that is opening (it loads at once if MAVI has to speak before then)
+  function laterVoice(){ if (voiceReady) return; var quiet = 0, tries = 0;
+    var tick = function(){ if (voiceReady) return; tries++;
+      var ld = $('appLoading'), busyNow = (ld && ld.style.display !== 'none' && $('appOverlay') && $('appOverlay').classList.contains('open')) || document.hidden;
+      quiet = busyNow ? 0 : quiet + 1;
+      if (quiet >= 4 || tries > 40) (window.requestIdleCallback || setTimeout)(function(){ warmVoice(); }, { timeout: 3000 }); else setTimeout(tick, 1500); };
+    setTimeout(tick, 1500); }
   function stopVoice(){ speakId++; try { audio && audio.pause(); } catch (_) {} if (SS) SS.cancel(); }
   async function say(text){ if (muted || !text) return; var id = ++speakId;
     if (voiceState !== 'failed' && !tts){ vstat('Loading MAVI voice…'); await warmVoice(); if (id !== speakId) return; }
@@ -206,7 +214,7 @@
   function toggle(show){ if (!known) return; if (!panel) build(); if (show === undefined) show = panel.hidden;
     panel.hidden = !show; document.body.classList.toggle('mavi-open', show); sessionStorage.setItem('mavi.open', show ? '1' : '0');
     if (location.hash === '#mavi') history.replaceState(null, '', location.pathname + location.search);
-    if (show){ $('maviHeadIcon').innerHTML = robot(30, online); var hs = $('maviHeadState'); if (hs) hs.textContent = online ? 'online · AI senior officer' : 'offline'; warmVoice(); begin(); $('maviTxt').focus(); }
+    if (show){ $('maviHeadIcon').innerHTML = robot(30, online); var hs = $('maviHeadState'); if (hs) hs.textContent = online ? 'online · AI senior officer' : 'offline'; laterVoice(); begin(); $('maviTxt').focus(); }
     else { stopVoice(); if (rec && listening) rec.stop(); } }
 
   function start(){ check(); setInterval(check, 60000); window.addEventListener('online', check); window.addEventListener('offline', function(){ if (known) draw(false, 'no internet'); }); }
