@@ -280,13 +280,13 @@ async function warmVoice(){if(voiceState!=='idle')return;voiceState='loading';$(
   const {KokoroTTS}=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js');
   tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total)$('vstat').textContent='Loading MAVI voice… '+Math.round(p.loaded/p.total*100)+'%'}});
   voiceState='ready';$('vstat').textContent='MAVI voice ready'}
- catch(e){voiceState='failed';$('vstat').textContent='Using this device\'s voice'}}
+ catch(e){console.warn('MAVI voice load',e);voiceState='failed';$('vstat').textContent='Using this device\'s voice ('+String(e&&e.message||e).slice(0,60)+')'}}
 const sentences=t=>t.match(/[^.!?]+[.!?]*\s*/g)||[t];
 function stopVoice(){speakId++;try{audio&&audio.pause()}catch(_){}SS?.cancel()}
 async function say(text){if(muted||!text)return;const id=++speakId;
  if(tts){const parts=sentences(text).map(s=>s.trim()).filter(Boolean);let next=tts.generate(parts[0],{voice:'bm_lewis',speed:1});
-  for(let i=0;i<parts.length;i++){let a;try{a=await next}catch(_){break}if(id!==speakId)return;if(i+1<parts.length)next=tts.generate(parts[i+1],{voice:'bm_lewis',speed:1});
-   await new Promise(res=>{audio=new Audio(URL.createObjectURL(a.toBlob()));audio.onended=audio.onerror=res;audio.play().catch(res)});if(id!==speakId)return}
+  let ok=0;for(let i=0;i<parts.length;i++){let a;try{a=await next}catch(e){console.warn('MAVI voice',e);$('vstat').textContent='Voice error: '+String(e&&e.message||e).slice(0,80);if(!ok){tts=null;voiceState='failed';return say(text)}break}if(id!==speakId)return;ok++;if(i+1<parts.length)next=tts.generate(parts[i+1],{voice:'bm_lewis',speed:1});
+   await new Promise(res=>{audio=new Audio(URL.createObjectURL(a.toBlob()));audio.onended=audio.onerror=res;audio.play().catch(e=>{$('vstat').textContent='Tap anywhere, then try again (audio blocked)';res()})});if(id!==speakId)return}
   return}
  if(!SS)return;const v=SS.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(/en-PH/i.test(b.lang)-/en-PH/i.test(a.lang))||(/male|james|david|george|daniel/i.test(b.name)-/male|james|david|george|daniel/i.test(a.name)))[0];
  await new Promise(res=>{const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}u.pitch=.9;u.onend=u.onerror=res;SS.speak(u)})}
@@ -307,7 +307,8 @@ $('hands').onclick=()=>{hands=!hands;$('hands').setAttribute('aria-pressed',hand
 $('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;scen=b.dataset.s;$('scen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));stopVoice();if(started)start()});
 
 /* ---------- owner check ---------- */
-(async()=>{const {data:{session}}=await sb.auth.getSession();
+if(location.search.includes('voicetest')){$('mic').disabled=false;$('mic').onclick=async()=>{await warmVoice();$('vstat').textContent+=' · speaking';const t0=performance.now();await say('Good evening, Officer. I am MAVI.');$('vstat').textContent+=' · done in '+Math.round(performance.now()-t0)+' ms'};}
+else (async()=>{const {data:{session}}=await sb.auth.getSession();
  if(!session){status('Please sign in to ECADEMY first.');$('mic').disabled=true;return}
  const {data}=await sb.rpc('my_status');if(!data||!data.admin){status('MAVI is not open to students yet.');$('mic').disabled=true;return}
  allowed=true;status('Press ▶ to start, then talk to MAVI.');warmVoice()})();
