@@ -146,8 +146,8 @@
   /* ---------- listening ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false, heard = '';
   // the browser often mishears the name MAVI: put it right before MAVI reads it
-  var NAME = /\b(labby|labbie|laby|lavi|lavvy|lobby(?= ,|,| what| can| please| open| how| is| are| do| i )|mabby|mabbie|mabi|maby|mavvy|mavy|mavie|mahvi|marvy|marvi|mobby|movie(?=,))\b/gi;
-  function fixName(t){ return t.replace(NAME, 'MAVI'); }
+  var NAME = /\b(labby|labbie|laby|lavi|lavvy|mabby|mabbie|mabi|maby|mavvy|mavy|mavie|mahvi|marvy|marvi|mobby|movie(?=,))\b/gi;
+  function fixName(t){ return t.replace(NAME, 'MAVI').replace(/^(\s*(?:hey|hi|okay|ok|hello)?\s*)lobby\b/i, '$1MAVI'); }   // "lobby" only when it opens the sentence
   var quiet = null, FILLER = /^(uh+|um+|ah+|eh+|hmm+|mm+|oh|ha|huh|ok|okay|yeah|ya|the|a|i)$/i;
   function finish(){ clearTimeout(quiet); if (rec && listening){ try { rec.stop(); } catch (_) {} } }
   function listen(){ if (!SR){ $('maviTxt').focus(); status('Voice input works in Chrome, Edge and Android. You can type instead.'); return; }
