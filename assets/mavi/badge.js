@@ -87,10 +87,28 @@
       if (f && $('appOverlay') && $('appOverlay').classList.contains('open')) docsIn(f.contentWindow, 0, docs); else docsIn(window, 3, docs);
       if (!docs.length) return { __blocks: [{ type: 'text', text: 'The screen cannot be read right now.' }] };
       var inner = docs[docs.length - 1], text = (inner.body.innerText || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 3000);
-      var best = null, area = 0; docs.forEach(function(d){ d.querySelectorAll('canvas').forEach(function(c){ var a = c.width * c.height; if (a > area && c.offsetWidth > 80){ area = a; best = c; } }); });
-      var out = [{ type: 'text', text: (trainingTitle() ? 'Training on screen: ' + trainingTitle() + '\n' : '') + 'Visible text:\n' + (text || '(none)') }];
-      if (best){ try { var s = Math.min(1, 800 / Math.max(best.width, best.height)), cv = document.createElement('canvas'); cv.width = Math.round(best.width * s); cv.height = Math.round(best.height * s); var x = cv.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(best, 0, 0, cv.width, cv.height); out.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: cv.toDataURL('image/jpeg', 0.6).split(',')[1] } }); } catch (_) {} }
-      return { __blocks: out }; }
+      var out = [{ type: 'text', text: (trainingTitle() ? 'Training on screen: ' + trainingTitle() + ' (it is already open; this is exactly what the student sees now)\n' : '') + 'Visible text:\n' + (text || '(none)') }];
+      // picture of what the student sees: every visible canvas, placed where it is on screen, taken right after the
+      // training draws its next frame (3D views clear their picture after each frame, so timing matters)
+      var top = docs[0], w = top.defaultView || window;
+      return new Promise(function(done){
+        var shot = function(){
+          try {
+            var vw = w.innerWidth, vh = w.innerHeight, s = Math.min(1, 900 / Math.max(vw, vh)), cv = document.createElement('canvas');
+            cv.width = Math.round(vw * s); cv.height = Math.round(vh * s); var x = cv.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height);
+            var n = 0;
+            docs.forEach(function(d){ var off = { x: 0, y: 0 }; try { var fe = d.defaultView.frameElement; while (fe && fe.ownerDocument !== top){ var r0 = fe.getBoundingClientRect(); off.x += r0.left; off.y += r0.top; fe = fe.ownerDocument.defaultView.frameElement; } if (fe){ var r1 = fe.getBoundingClientRect(); off.x += r1.left; off.y += r1.top; } } catch (_) {}
+              if (d === top) off = { x: 0, y: 0 };
+              d.querySelectorAll('canvas, img, video').forEach(function(c){ var r = c.getBoundingClientRect(); var cs = d.defaultView.getComputedStyle(c);
+                if (r.width < 60 || r.height < 40 || cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return;
+                try { x.drawImage(c, (r.left + off.x) * s, (r.top + off.y) * s, r.width * s, r.height * s); n++; } catch (_) {} }); });
+            if (n) out.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: cv.toDataURL('image/jpeg', 0.65).split(',')[1] } });
+          } catch (_) {}
+          done({ __blocks: out });
+        };
+        var fw = (inner.defaultView || w); var t = setTimeout(shot, 400);
+        try { fw.requestAnimationFrame(function(){ clearTimeout(t); shot(); }); } catch (_) {}
+      }); }
   };
   function brain(){
     var tk = token(); if (!tk) return Promise.reject(new Error('Your sign-in has expired. Open the ECADEMY home page to sign in again.'));
@@ -106,7 +124,7 @@
         var text = blocks.filter(function(b){ return b.type === 'text'; }).map(function(b){ return b.text; }).join(' ').trim();
         if (text){ said += (said ? ' ' : '') + text; bubble('assistant', text); if (d.sources && d.sources.length){ var src = document.createElement('div'); src.className = 'mavi-src'; src.textContent = 'From ECADEMY: ' + d.sources.join(' · '); $('maviLog').append(src); } }
         var uses = blocks.filter(function(b){ return b.type === 'tool_use'; }); if (!uses.length || d.stop_reason !== 'tool_use') break;
-        hist.push({ role: 'user', content: uses.map(function(u){ var out; try { var r = EXEC[u.name] ? EXEC[u.name](u.input || {}) : { error: 'That is not available here.' }; out = r && r.__blocks ? r.__blocks : JSON.stringify(r); } catch (e) { out = JSON.stringify({ error: String(e.message || e) }); } return { type: 'tool_result', tool_use_id: u.id, content: out }; }) });
+        hist.push({ role: 'user', content: await Promise.all(uses.map(async function(u){ var out; try { var r = EXEC[u.name] ? await EXEC[u.name](u.input || {}) : { error: 'That is not available here.' }; out = r && r.__blocks ? r.__blocks : JSON.stringify(r); } catch (e) { out = JSON.stringify({ error: String(e.message || e) }); } return { type: 'tool_result', tool_use_id: u.id, content: out }; })) });
       }
       save(); tThink = performance.now() - t0; if (said){ status(muted ? 'Your turn.' : 'MAVI is speaking…'); await say(said); }
       status((hands ? 'Listening for you…' : 'Your turn.') + ' (thinking ' + (tThink / 1000).toFixed(1) + ' s' + (lastVoiceMs ? ' · voice start ' + (lastVoiceMs / 1000).toFixed(1) + ' s' : '') + ')');
