@@ -72,8 +72,8 @@
   function status(t){ var s = $('maviStat'); if (s) s.textContent = t; }
   function bubble(role, text){ var d = document.createElement('div'); d.className = 'mavi-m ' + (role === 'assistant' ? 'a' : 'u');
     var s = document.createElement('small'); s.textContent = role === 'assistant' ? 'MAVI' : 'You'; d.append(s, document.createTextNode(text)); $('maviLog').append(d); $('maviLog').scrollTop = 1e9; }
-  function replay(){ $('maviLog').textContent = ''; hist.forEach(function(t){ if (typeof t.content === 'string'){ if (!t.hidden) bubble(t.role, t.content); } else t.content.forEach(function(b){ if (b.type === 'text' && t.role === 'assistant') bubble('assistant', b.text); }); }); }
-  function slim(h){ var last = h.length - 1; return h.map(function(t, i){ return i === last || !Array.isArray(t.content) ? t : { role: t.role, hidden: t.hidden, content: t.content.map(function(b){ return b.type === 'tool_result' && Array.isArray(b.content) ? Object.assign({}, b, { content: b.content.map(function(c){ return c.type === 'image' ? { type: 'text', text: '[earlier screen picture removed]' } : c; }) }) : b; }) }; }); }
+  function replay(){ $('maviLog').textContent = ''; hist.forEach(function(t){ if (typeof t.content === 'string'){ if (!t.hidden) bubble(t.role, t.show || t.content); } else t.content.forEach(function(b){ if (b.type === 'text' && t.role === 'assistant') bubble('assistant', b.text); }); }); }
+  function slim(h){ var last = h.length - 1; return h.map(function(t, i){ return i === last || !Array.isArray(t.content) ? t : { role: t.role, hidden: t.hidden, show: t.show, content: t.content.map(function(b){ return b.type === 'tool_result' && Array.isArray(b.content) ? Object.assign({}, b, { content: b.content.map(function(c){ return c.type === 'image' ? { type: 'text', text: '[earlier screen picture removed]' } : c; }) }) : b; }) }; }); }
   function trainingTitle(){ var ov = $('appOverlay'); return ov && ov.classList.contains('open') && $('appTitle') ? $('appTitle').textContent : ''; }
   function context(){ var t = trainingTitle(); return 'Page: ' + document.title + (t ? '. Training open on screen: ' + t : '. No training is open.'); }
 
@@ -113,10 +113,12 @@
     } catch (e){ bubble('assistant', e.message); status('Try again.'); hist.length = Math.max(1, base - (typeof (hist[base - 1] || {}).content === 'string' && base > 1 ? 1 : 0)); }
     busy = false; if (hands && !muted && panel && !panel.hidden) listen();
   }
-  function send(text){ text = (text || '').trim(); if (!text || busy) return; $('maviTxt').value = ''; stopVoice(); bubble('user', text); hist.push({ role: 'user', content: text }); save(); ask(); }
-  function begin(){ if (hist.length){ replay(); status('Your turn. Just talk, or type.'); if (hands && !muted) listen(); return; }
-    hist = [{ role: 'user', hidden: true, content: '(The student just opened MAVI while in ECADEMY. Greet them warmly in one or two short sentences, introduce yourself as MAVI, ask their name if you do not know it and what they want to work on. Do not start a test yet.)' }];
-    $('maviLog').textContent = ''; ask(); }
+  function send(text){ text = (text || '').trim(); if (!text || busy) return; $('maviTxt').value = ''; stopVoice(); bubble('user', text);
+    if (!hist.length) hist.push({ role: 'user', show: text, content: '(The student opened MAVI inside ECADEMY and is speaking to you for the first time. Answer what they say; a very short greeting is fine. Never speak unless the student speaks to you.) ' + text });
+    else hist.push({ role: 'user', content: text });
+    save(); ask(); }
+  function begin(){ if (hist.length) replay(); else { $('maviLog').textContent = ''; var h = document.createElement('div'); h.className = 'mavi-m a'; h.style.opacity = '.75'; h.textContent = 'I am here. Talk to me anytime, or type below.'; $('maviLog').append(h); }   // silent: MAVI speaks only when spoken to
+    status(hands ? 'Listening for you…' : 'Your turn. Tap the mic or type.'); if (hands && !muted) listen(); }
 
   /* ---------- voice: MAVI voice (Lewis 60 + George 40) on this device ---------- */
   var lastVoiceMs = 0, voiceMode = '', tts = null, voiceState = 'idle', voiceReady = null, audio = null, speakId = 0, SS = window.speechSynthesis;
