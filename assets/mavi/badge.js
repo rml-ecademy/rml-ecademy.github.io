@@ -86,7 +86,7 @@
       var f = $('appFrame'), docs = [];
       if (f && $('appOverlay') && $('appOverlay').classList.contains('open')) docsIn(f.contentWindow, 0, docs); else docsIn(window, 3, docs);
       if (!docs.length) return { __blocks: [{ type: 'text', text: 'The screen cannot be read right now.' }] };
-      var inner = docs[docs.length - 1], text = (inner.body.innerText || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 3000);
+      var inner = docs[0], text = (inner.body.innerText || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 3500);   // the training itself, not a small panel nested inside it
       var out = [{ type: 'text', text: (trainingTitle() ? 'Training on screen: ' + trainingTitle() + ' (it is already open; this is exactly what the student sees now)\n' : '') + 'Visible text:\n' + (text || '(none)') }];
       // picture of what the student sees: every visible canvas, placed where it is on screen, taken right after the
       // training draws its next frame (3D views clear their picture after each frame, so timing matters)
@@ -94,15 +94,20 @@
       return new Promise(function(done){
         var shot = function(){
           try {
-            var vw = w.innerWidth, vh = w.innerHeight, s = Math.min(1, 900 / Math.max(vw, vh)), cv = document.createElement('canvas');
-            cv.width = Math.round(vw * s); cv.height = Math.round(vh * s); var x = cv.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height);
+            var vw = w.innerWidth, vh = w.innerHeight, s = Math.min(1, 720 / Math.max(vw, vh)), cv = document.createElement('canvas');
+            cv.width = Math.round(vw * s); cv.height = Math.round(vh * s); var x = cv.getContext('2d'), seen = []; x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height);
             var n = 0;
             docs.forEach(function(d){ var off = { x: 0, y: 0 }; try { var fe = d.defaultView.frameElement; while (fe && fe.ownerDocument !== top){ var r0 = fe.getBoundingClientRect(); off.x += r0.left; off.y += r0.top; fe = fe.ownerDocument.defaultView.frameElement; } if (fe){ var r1 = fe.getBoundingClientRect(); off.x += r1.left; off.y += r1.top; } } catch (_) {}
               if (d === top) off = { x: 0, y: 0 };
               d.querySelectorAll('canvas, img, video').forEach(function(c){ var r = c.getBoundingClientRect(); var cs = d.defaultView.getComputedStyle(c);
                 if (r.width < 60 || r.height < 40 || cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return;
+                // only what is really in front: skip pictures covered by another panel (for example the radar under the binocular view)
+                var hit = null; try { hit = d.elementFromPoint(Math.min(Math.max(r.left + r.width / 2, 0), d.defaultView.innerWidth - 1), Math.min(Math.max(r.top + r.height / 2, 0), d.defaultView.innerHeight - 1)); } catch (_) {}
+                if (hit && hit !== c && !c.contains(hit) && !(hit.tagName === 'IFRAME')) { var p = hit; while (p && p !== c.parentElement) p = p.parentElement; if (!p) return; }
+                var lab = c.getAttribute('aria-label') || c.getAttribute('alt') || ''; if (lab) seen.push(lab.slice(0, 120));
                 try { x.drawImage(c, (r.left + off.x) * s, (r.top + off.y) * s, r.width * s, r.height * s); n++; } catch (_) {} }); });
-            if (n) out.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: cv.toDataURL('image/jpeg', 0.65).split(',')[1] } });
+            if (seen.length) out[0].text = 'Showing in front now: ' + seen.join(' | ') + '\n' + out[0].text;
+            if (n) out.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: cv.toDataURL('image/jpeg', 0.6).split(',')[1] } });
           } catch (_) {}
           done({ __blocks: out });
         };
