@@ -87,6 +87,7 @@ select{font:15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--pan
     <div class="opts">
       <button id="hands" aria-pressed="false">Hands-free</button>
       <button id="mute" aria-pressed="false">Mute voice</button>
+      <button id="vsw">Voice: MAVI</button>
       <span id="vstat"></span>
       <a href="index.html" style="color:var(--acc);margin-left:auto">Back to ECADEMY</a>
     </div>
@@ -278,14 +279,15 @@ async function warmVoice(){if(voiceState!=='idle')return;voiceState='loading';$(
  try{const mv=await fetch('assets/mavi/mavi_voice.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});   // Lewis 60% + George 40%
   try{const c=await caches.open('kokoro-voices');await c.put(LEWIS,new Response(mv,{headers:{'Content-Type':'application/octet-stream'}}))}catch(_){}
   const {KokoroTTS}=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js');
-  tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total)$('vstat').textContent='Loading MAVI voice… '+Math.round(p.loaded/p.total*100)+'%'}});
-  voiceState='ready';$('vstat').textContent='MAVI voice ready'}
+  const gpu=!!navigator.gpu&&!!(await navigator.gpu.requestAdapter().catch(()=>null));tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:gpu?'fp32':'q8',device:gpu?'webgpu':'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total)$('vstat').textContent='Loading MAVI voice… '+Math.round(p.loaded/p.total*100)+'%'}});
+  voiceState='ready';$('vstat').textContent='MAVI voice ready'+(gpu?' (fast mode)':'')}
  catch(e){console.warn('MAVI voice load',e);voiceState='failed';$('vstat').textContent='Using this device\'s voice ('+String(e&&e.message||e).slice(0,60)+')'}}
 const sentences=t=>t.match(/[^.!?]+[.!?]*\s*/g)||[t];
 function stopVoice(){speakId++;try{audio&&audio.pause()}catch(_){}SS?.cancel()}
+let fastVoice=false;
 async function say(text){if(muted||!text)return;const id=++speakId;
- if(tts){const parts=sentences(text).map(s=>s.trim()).filter(Boolean);let next=tts.generate(parts[0],{voice:'bm_lewis',speed:1});
-  let ok=0;for(let i=0;i<parts.length;i++){let a;try{a=await next}catch(e){console.warn('MAVI voice',e);$('vstat').textContent='Voice error: '+String(e&&e.message||e).slice(0,80);if(!ok){tts=null;voiceState='failed';return say(text)}break}if(id!==speakId)return;ok++;if(i+1<parts.length)next=tts.generate(parts[i+1],{voice:'bm_lewis',speed:1});
+ if(tts&&!fastVoice){const parts=sentences(text).map(s=>s.trim()).filter(Boolean);let next=tts.generate(parts[0],{voice:'bm_lewis',speed:1});
+  let ok=0;for(let i=0;i<parts.length;i++){let a;const t0=performance.now();try{a=await next}catch(e){console.warn('MAVI voice',e);$('vstat').textContent='Voice error: '+String(e&&e.message||e).slice(0,80);if(!ok){tts=null;voiceState='failed';return say(text)}break}if(id!==speakId)return;ok++;if(i===0&&performance.now()-t0>3500){fastVoice=true;$('vstat').textContent='This device is slow for the MAVI voice: using the fast voice';$('vsw').textContent='Voice: fast';}if(i+1<parts.length)next=tts.generate(parts[i+1],{voice:'bm_lewis',speed:1});
    await new Promise(res=>{audio=new Audio(URL.createObjectURL(a.toBlob()));audio.onended=audio.onerror=res;audio.play().catch(e=>{$('vstat').textContent='Tap anywhere, then try again (audio blocked)';res()})});if(id!==speakId)return}
   return}
  if(!SS)return;const v=SS.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(/en-PH/i.test(b.lang)-/en-PH/i.test(a.lang))||(/male|james|david|george|daniel/i.test(b.name)-/male|james|david|george|daniel/i.test(a.name)))[0];
@@ -302,6 +304,7 @@ function listen(){if(!SR){$('txt').focus();status('Voice input works in Chrome, 
 $('mic').onclick=()=>{if(!started){start();return}if(listening){rec?.stop();return}listen()};
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!/^(INPUT|SELECT|BUTTON|TEXTAREA|A)$/.test(document.activeElement?.tagName||'')){e.preventDefault();$('mic').click()}});
 $('txt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!started){start();return}send($('txt').value)}});
+$('vsw').onclick=()=>{fastVoice=!fastVoice;$('vsw').textContent=fastVoice?'Voice: fast':'Voice: MAVI'};
 $('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);if(muted)stopVoice()};
 $('hands').onclick=()=>{hands=!hands;$('hands').setAttribute('aria-pressed',hands);if(hands&&started&&!busy)listen()};
 $('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;scen=b.dataset.s;$('scen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));stopVoice();if(started)start()});
