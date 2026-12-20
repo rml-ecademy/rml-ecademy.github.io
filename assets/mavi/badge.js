@@ -114,7 +114,7 @@
     busy = false; if (hands && !muted && panel && !panel.hidden) listen();
   }
   function send(text){ text = (text || '').trim(); if (!text || busy) return; $('maviTxt').value = ''; stopVoice(); bubble('user', text);
-    if (!hist.length) hist.push({ role: 'user', show: text, content: '(The student opened MAVI inside ECADEMY and is speaking to you for the first time. Answer what they say; a very short greeting is fine. Never speak unless the student speaks to you.) ' + text });
+    if (!hist.length) hist.push({ role: 'user', show: text, content: '(The student opened MAVI inside ECADEMY and is speaking to you for the first time. Answer what they say; a very short greeting is fine. Never speak unless the student speaks to you. Speech-to-text often mishears your name MAVI as Labby, Mabby, Lobby or Navy: treat those as your name.) ' + text });
     else hist.push({ role: 'user', content: text });
     save(); ask(); }
   function begin(){ if (hist.length) replay(); else { $('maviLog').textContent = ''; var h = document.createElement('div'); h.className = 'mavi-m a'; h.style.opacity = '.75'; h.textContent = 'I am here. Talk to me anytime, or type below.'; $('maviLog').append(h); }   // silent: MAVI speaks only when spoken to
@@ -145,6 +145,9 @@
 
   /* ---------- listening ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false, heard = '';
+  // the browser often mishears the name MAVI: put it right before MAVI reads it
+  var NAME = /\b(labby|labbie|laby|lavi|lavvy|lobby(?= ,|,| what| can| please| open| how| is| are| do| i )|mabby|mabbie|mabi|maby|mavvy|mavy|mavie|mahvi|marvy|marvi|mobby|movie(?=,))\b/gi;
+  function fixName(t){ return t.replace(NAME, 'MAVI'); }
   var quiet = null, FILLER = /^(uh+|um+|ah+|eh+|hmm+|mm+|oh|ha|huh|ok|okay|yeah|ya|the|a|i)$/i;
   function finish(){ clearTimeout(quiet); if (rec && listening){ try { rec.stop(); } catch (_) {} } }
   function listen(){ if (!SR){ $('maviTxt').focus(); status('Voice input works in Chrome, Edge and Android. You can type instead.'); return; }
@@ -152,7 +155,7 @@
     rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
     rec.onresult = function(e){ var fin = '', part = '';
       for (var k = 0; k < e.results.length; k++){ var r = e.results[k], t = r[0].transcript; if (r.isFinal){ if (r[0].confidence === 0 || r[0].confidence > 0.35) fin += t; } else part += t; }
-      heard = fin.trim(); $('maviTxt').value = (fin + ' ' + part).trim();
+      heard = fixName(fin.trim()); $('maviTxt').value = fixName((fin + ' ' + part).trim());
       clearTimeout(quiet); quiet = setTimeout(finish, 1700); };   // wait for a real pause (1.7 s) so a sentence is not cut in half
     rec.onerror = function(e){ if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){ hands = false; $('maviHands').setAttribute('aria-pressed', false); status('Microphone not allowed. You can type instead.'); } };
     rec.onend = function(){ clearTimeout(quiet); listening = false; $('maviMic').classList.remove('on');
