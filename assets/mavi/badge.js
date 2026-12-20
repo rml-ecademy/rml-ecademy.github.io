@@ -23,7 +23,7 @@
 
   function css(){ if ($('maviCss')) return; var s = document.createElement('style'); s.id = 'maviCss'; s.textContent =
     '@keyframes maviPulse{0%,100%{opacity:1}50%{opacity:.35}}.mavi-pulse{animation:maviPulse 1.6s ease-in-out infinite}' +
-    '#maviPanel{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100vw;z-index:2147483001;background:#061629;color:#e6f0f8;display:flex;flex-direction:column;border-left:1px solid #1c3a5e;font:15px/1.5 system-ui,sans-serif;box-shadow:-6px 0 24px rgba(0,0,0,.35)}' +
+    '#maviPanel{position:fixed;right:14px;bottom:14px;width:340px;max-width:calc(100vw - 28px);height:min(460px,60vh);z-index:2147483001;background:rgba(6,22,41,.96);color:#e6f0f8;display:flex;flex-direction:column;border:1px solid #1c3a5e;border-radius:16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.45);overflow:hidden}' +
     '#maviPanel[hidden]{display:none}#maviPanel header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #1c3a5e}' +
     '#maviPanel header b{font-size:18px}#maviPanel header small{color:#9fb6cc;display:block;font-size:12px}' +
     '#maviPanel button{font:500 14px system-ui,sans-serif;color:#e6f0f8;background:#0b2340;border:1px solid #1c3a5e;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}' +
@@ -34,8 +34,8 @@
     '#maviBar{display:flex;gap:8px;padding:10px 12px}#maviTxt{flex:1;font:15px system-ui,sans-serif;color:#e6f0f8;background:#0b2340;border:1px solid #1c3a5e;border-radius:10px;min-height:44px;padding:0 10px}' +
     '#maviMic{min-width:52px;border-radius:26px!important;background:#4fd3de!important;color:#04212a!important;border:0!important;font-size:20px!important}#maviMic.on{background:#e2564a!important;color:#fff!important}' +
     '#maviOpts{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 12px;align-items:center;font-size:12px;color:#9fb6cc}' +
-    'body.mavi-open .app-overlay{right:380px}body.mavi-open{margin-right:380px}body.mavi-open #maviFab{display:none!important}' +
-    '@media(max-width:760px){#maviPanel{width:100vw;top:auto;height:62vh;border-left:0;border-top:1px solid #1c3a5e}body.mavi-open .app-overlay{right:0;bottom:62vh}body.mavi-open{margin-right:0}}' +
+    'body.mavi-open #maviFab{display:none!important}#maviPanel header{padding:8px 10px}#maviPanel button{min-height:36px;padding:0 10px}' +
+    '@media(max-width:600px){#maviPanel{right:8px;left:8px;bottom:8px;width:auto;max-width:none;height:45vh}}' +
     '@media (prefers-reduced-motion:reduce){.mavi-pulse{animation:none}}'; document.head.appendChild(s); }
 
   /* ---------- status ---------- */
@@ -150,7 +150,7 @@
 
   /* ---------- panel ---------- */
   function build(){ css(); panel = document.createElement('aside'); panel.id = 'maviPanel'; panel.setAttribute('aria-label', 'MAVI, AI senior officer'); panel.hidden = true;
-    panel.innerHTML = '<header><span id="maviHeadIcon"></span><div style="flex:1"><b>MAVI</b><small id="maviHeadState"></small></div><button type="button" id="maviNew" title="Start a new conversation">New</button><button type="button" id="maviClose" aria-label="Close MAVI">✕</button></header>' +
+    panel.innerHTML = '<header><span id="maviHeadIcon"></span><div style="flex:1"><b>MAVI</b><small id="maviHeadState"></small></div><button type="button" id="maviNew" title="Start a new conversation">New</button><button type="button" id="maviClose" aria-label="Minimise MAVI" title="Minimise">—</button></header>' +
       '<div id="maviLog" aria-live="polite"></div><div id="maviStat" aria-live="polite"></div>' +
       '<div id="maviBar"><button type="button" id="maviMic" aria-label="Talk to MAVI">🎙</button><input id="maviTxt" placeholder="Talk, or type and press Enter" autocomplete="off"></div>' +
       '<div id="maviOpts"><button type="button" id="maviHands" aria-pressed="false">Hands-free</button><button type="button" id="maviMute" aria-pressed="false">Mute</button><span id="maviVoice"></span><span style="flex-basis:100%">For training only, never for navigation.</span></div>';
