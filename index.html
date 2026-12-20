@@ -4180,6 +4180,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
   (async function boot(){
     await refresh();
     if(location.hash === '#radar-demo' && !pkg){ history.replaceState(null, '', location.pathname); setTimeout(() => { if(demoLeft() > 0) window.ecademyOpenApp && window.ecademyOpenApp('radardemo'); else showEnroll('Second Officer'); }, 300); }
+    if(location.hash.startsWith('#app=')){ const k = decodeURIComponent(location.hash.slice(5)).replace(/[^a-z0-9_]/g, ''); history.replaceState(null, '', location.pathname); if(pkg && k) setTimeout(() => window.ecademyOpenApp && window.ecademyOpenApp(k), 400); }   // opened by MAVI
     if(location.hash === '#get-access'){ history.replaceState(null, '', location.pathname); if(!pkg) getAccess('A'); }
     if(linkError){ openLogin('That link is no longer valid (' + linkError + '). Ask ECADEMY for a new one.'); history.replaceState(null, '', location.pathname); }
     else if(session && (linkType === 'invite' || linkType === 'recovery') && !FROM_LINK) openSetPw(linkType);
