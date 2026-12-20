@@ -1,51 +1,173 @@
-/* MAVI status: a small robot icon in the corner of ECADEMY pages and on the Master deck's "Talk to MAVI" button.
-   Antenna light green = MAVI is online and can talk, grey = offline. Shown only to accounts that may use MAVI (owner for now).
-   It reads the existing login and never refreshes it, so it cannot disturb the page's own sign-in. */
+/* MAVI, ECADEMY's AI senior officer, as a tutor beside any ECADEMY page.
+   - A small robot icon sits in the corner. Antenna light green = MAVI online, grey = offline.
+   - Tapping it (or "Talk to MAVI" in the Master deck) opens MAVI in a side panel. The page stays usable.
+   - MAVI uses only ECADEMY's own trainings: he opens them in the hub's training window and looks at them when asked.
+   - Brain: the "mavi" server function (Claude). Voice: MAVI voice (Lewis 60 + George 40) made on this device.
+   - Shown only to accounts that may use MAVI (owner for now). Reads the existing login, never refreshes it.
+   FOR TRAINING ONLY, never for navigation. */
 (function(){
   var inFrame = true; try { inFrame = window.top !== window; } catch (_) {}
-  if (inFrame || window.__maviBadge || /mavi\.html$/.test(location.pathname)) return; window.__maviBadge = 1;
+  if (inFrame || window.__maviBadge) return; window.__maviBadge = 1;
   var FN = 'https://eazrfhrbhftskcrffjun.supabase.co/functions/v1/mavi';
-  var KEY = 'sb_publishable_i1yPRozADgoCxDsU676f_A_bISeo-4I';   // publishable key: safe in the browser
+  var PUB = 'sb_publishable_i1yPRozADgoCxDsU676f_A_bISeo-4I';   // publishable key: safe in the browser
   var STORE = 'sb-eazrfhrbhftskcrffjun-auth-token';
-  var known = false;
+  var known = false, online = false, fab = null, panel = null;
+  var $ = function(id){ return document.getElementById(id); };
+
   function token(){ try { var s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s && s.access_token && (!s.expires_at || s.expires_at * 1000 > Date.now() + 5000)) return s.access_token; } catch (_) {} return null; }
-  // a small robot head: the antenna light shows MAVI's state (green online, grey offline)
-  function robot(size, on){ var c = on ? '#2bd96b' : '#8a96a3';
-    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 48 48" aria-hidden="true">' +
-      '<line x1="24" y1="6" x2="24" y2="13" stroke="#cfe8ff" stroke-width="2.5"/>' +
-      '<circle cx="24" cy="6" r="4" fill="'+c+'"'+(on?' class="mavi-pulse"':'')+'/>' +
-      '<rect x="9" y="13" width="30" height="24" rx="7" fill="#0b2340" stroke="#4fd3de" stroke-width="2.5"/>' +
+  function robot(size, on){ var c = on ? '#2bd96b' : '#8a96a3', e = on ? '#4fd3de' : '#5b6875';
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 48 48" aria-hidden="true"><line x1="24" y1="6" x2="24" y2="13" stroke="#cfe8ff" stroke-width="2.5"/>' +
+      '<circle cx="24" cy="6" r="4" fill="'+c+'"'+(on?' class="mavi-pulse"':'')+'/><rect x="9" y="13" width="30" height="24" rx="7" fill="#0b2340" stroke="#4fd3de" stroke-width="2.5"/>' +
       '<rect x="4" y="21" width="5" height="9" rx="2" fill="#4fd3de"/><rect x="39" y="21" width="5" height="9" rx="2" fill="#4fd3de"/>' +
-      '<circle cx="18" cy="24" r="3.4" fill="'+(on?'#4fd3de':'#5b6875')+'"/><circle cx="30" cy="24" r="3.4" fill="'+(on?'#4fd3de':'#5b6875')+'"/>' +
-      '<rect x="17" y="30" width="14" height="3" rx="1.5" fill="'+(on?'#4fd3de':'#5b6875')+'"/></svg>'; }
-  var fab = null;
-  function draw(online, why){
-    var t = online ? 'MAVI is online. Tap to talk.' : 'MAVI is offline' + (why ? ' (' + why + ')' : '') + '.';
-    var dot = document.getElementById('maviDot'), st = document.getElementById('maviState'), link = document.getElementById('maviLink');
-    if (dot) { dot.style.background = 'none'; dot.style.width = dot.style.height = '28px'; dot.innerHTML = robot(28, online); }
-    if (st) st.textContent = online ? 'online' : 'offline' + (why ? ' · ' + why : '');
+      '<circle cx="18" cy="24" r="3.4" fill="'+e+'"/><circle cx="30" cy="24" r="3.4" fill="'+e+'"/><rect x="17" y="30" width="14" height="3" rx="1.5" fill="'+e+'"/></svg>'; }
+
+  function css(){ if ($('maviCss')) return; var s = document.createElement('style'); s.id = 'maviCss'; s.textContent =
+    '@keyframes maviPulse{0%,100%{opacity:1}50%{opacity:.35}}.mavi-pulse{animation:maviPulse 1.6s ease-in-out infinite}' +
+    '#maviPanel{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100vw;z-index:2147483001;background:#061629;color:#e6f0f8;display:flex;flex-direction:column;border-left:1px solid #1c3a5e;font:15px/1.5 system-ui,sans-serif;box-shadow:-6px 0 24px rgba(0,0,0,.35)}' +
+    '#maviPanel[hidden]{display:none}#maviPanel header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #1c3a5e}' +
+    '#maviPanel header b{font-size:18px}#maviPanel header small{color:#9fb6cc;display:block;font-size:12px}' +
+    '#maviPanel button{font:500 14px system-ui,sans-serif;color:#e6f0f8;background:#0b2340;border:1px solid #1c3a5e;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}' +
+    '#maviPanel button[aria-pressed=true]{border-color:#4fd3de;color:#4fd3de}#maviPanel button:focus-visible,#maviPanel input:focus-visible{outline:2px solid #4fd3de;outline-offset:2px}' +
+    '#maviLog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}' +
+    '.mavi-m{max-width:90%;padding:8px 11px;border-radius:12px;white-space:pre-wrap}.mavi-m.a{background:#123257;align-self:flex-start}.mavi-m.u{background:#1d4a3f;align-self:flex-end}' +
+    '.mavi-m small{display:block;color:#9fb6cc;font-size:12px}#maviStat{font-size:13px;color:#9fb6cc;padding:0 12px;min-height:18px}' +
+    '#maviBar{display:flex;gap:8px;padding:10px 12px}#maviTxt{flex:1;font:15px system-ui,sans-serif;color:#e6f0f8;background:#0b2340;border:1px solid #1c3a5e;border-radius:10px;min-height:44px;padding:0 10px}' +
+    '#maviMic{min-width:52px;border-radius:26px!important;background:#4fd3de!important;color:#04212a!important;border:0!important;font-size:20px!important}#maviMic.on{background:#e2564a!important;color:#fff!important}' +
+    '#maviOpts{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 12px;align-items:center;font-size:12px;color:#9fb6cc}' +
+    'body.mavi-open .app-overlay{right:380px}body.mavi-open{margin-right:380px}body.mavi-open #maviFab{display:none!important}' +
+    '@media(max-width:760px){#maviPanel{width:100vw;top:auto;height:62vh;border-left:0;border-top:1px solid #1c3a5e}body.mavi-open .app-overlay{right:0;bottom:62vh}body.mavi-open{margin-right:0}}' +
+    '@media (prefers-reduced-motion:reduce){.mavi-pulse{animation:none}}'; document.head.appendChild(s); }
+
+  /* ---------- status ---------- */
+  function draw(on, why){
+    online = on; var t = on ? 'MAVI is online. Tap to talk.' : 'MAVI is offline' + (why ? ' (' + why + ')' : '') + '.';
+    var dot = $('maviDot'), st = $('maviState'), link = $('maviLink');
+    if (dot){ dot.style.background = 'none'; dot.style.width = dot.style.height = '28px'; dot.innerHTML = robot(28, on); }
+    if (st) st.textContent = on ? 'online' : 'offline' + (why ? ' · ' + why : '');
     if (link) link.title = t;
-    if (!fab){
-      if (!document.getElementById('maviPulseCss')){ var css = document.createElement('style'); css.id = 'maviPulseCss';
-        css.textContent = '@keyframes maviPulse{0%,100%{opacity:1}50%{opacity:.35}}.mavi-pulse{animation:maviPulse 1.6s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.mavi-pulse{animation:none}}'; document.head.appendChild(css); }
-      fab = document.createElement('a'); fab.href = 'mavi'; fab.id = 'maviFab';
-      fab.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:2147483000;width:52px;height:52px;border-radius:50%;background:rgba(6,22,41,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)';
-      document.body.appendChild(fab);
-    }
-    fab.innerHTML = robot(40, online); fab.title = t; fab.setAttribute('aria-label', t);
+    css();
+    if (!fab){ fab = document.createElement('button'); fab.type = 'button'; fab.id = 'maviFab';
+      fab.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:2147483000;width:52px;height:52px;border-radius:50%;border:0;padding:0;background:rgba(6,22,41,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)';
+      fab.onclick = function(){ toggle(); }; document.body.appendChild(fab); }
+    fab.innerHTML = robot(40, on); fab.title = t; fab.setAttribute('aria-label', t);
+    var hs = $('maviHeadState'); if (hs) hs.textContent = on ? 'online · AI senior officer' : 'offline' + (why ? ' · ' + why : '');
+    if (link && !link.__mavi){ link.__mavi = 1; link.addEventListener('click', function(e){ e.preventDefault(); toggle(true); }); }
   }
   function check(){
     var tk = token();
     if (!tk){ if (known) draw(false, 'signed out'); return; }
-    fetch(FN, { method: 'POST', headers: { 'Authorization': 'Bearer ' + tk, 'apikey': KEY, 'Content-Type': 'application/json' }, body: '{"ping":1}' })
+    fetch(FN, { method: 'POST', headers: { 'Authorization': 'Bearer ' + tk, 'apikey': PUB, 'Content-Type': 'application/json' }, body: '{"ping":1}' })
       .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); })
-      .then(function(x){
-        if (x.s === 200 && x.j && x.j.ok){ known = true; draw(!!x.j.brain, x.j.brain ? '' : 'brain not connected'); }
-        else if (known) draw(false, 'not available');
-        else draw(false, 'not available')
-      })
+      .then(function(x){ if (x.s === 200 && x.j && x.j.ok){ var first = !known; known = true; draw(!!x.j.brain, x.j.brain ? '' : 'brain not connected');
+          if (first && (sessionStorage.getItem('mavi.open') === '1' || location.hash === '#mavi')) toggle(true); }
+        else if (known) draw(false, 'not available'); })
       .catch(function(){ if (known) draw(false, 'no connection'); });
   }
+
+  /* ---------- conversation ---------- */
+  var hist = [], busy = false, muted = false, hands = false;
+  try { hist = JSON.parse(sessionStorage.getItem('mavi.hist') || '[]'); } catch (_) { hist = []; }
+  function save(){ try { sessionStorage.setItem('mavi.hist', JSON.stringify(slim(hist).slice(-40))); } catch (_) {} }
+  function status(t){ var s = $('maviStat'); if (s) s.textContent = t; }
+  function bubble(role, text){ var d = document.createElement('div'); d.className = 'mavi-m ' + (role === 'assistant' ? 'a' : 'u');
+    var s = document.createElement('small'); s.textContent = role === 'assistant' ? 'MAVI' : 'You'; d.append(s, document.createTextNode(text)); $('maviLog').append(d); $('maviLog').scrollTop = 1e9; }
+  function replay(){ $('maviLog').textContent = ''; hist.forEach(function(t){ if (typeof t.content === 'string'){ if (!t.hidden) bubble(t.role, t.content); } else t.content.forEach(function(b){ if (b.type === 'text' && t.role === 'assistant') bubble('assistant', b.text); }); }); }
+  function slim(h){ var last = h.length - 1; return h.map(function(t, i){ return i === last || !Array.isArray(t.content) ? t : { role: t.role, hidden: t.hidden, content: t.content.map(function(b){ return b.type === 'tool_result' && Array.isArray(b.content) ? Object.assign({}, b, { content: b.content.map(function(c){ return c.type === 'image' ? { type: 'text', text: '[earlier screen picture removed]' } : c; }) }) : b; }) }; }); }
+  function trainingTitle(){ var ov = $('appOverlay'); return ov && ov.classList.contains('open') && $('appTitle') ? $('appTitle').textContent : ''; }
+  function context(){ var t = trainingTitle(); return 'Page: ' + document.title + (t ? '. Training open on screen: ' + t : '. No training is open.'); }
+
+  function docsIn(w, depth, out){ try { var d = w.document; if (!d || !d.body) return; out.push(d); if (depth < 3) d.querySelectorAll('iframe').forEach(function(f){ try { if (f.contentWindow && f.offsetWidth > 40) docsIn(f.contentWindow, depth + 1, out); } catch (_) {} }); } catch (_) {} }
+  var EXEC = {
+    open_ecademy: function(i){ var k = String(i.app || '').replace(/[^a-z0-9_]/g, '');
+      if (window.ecademyOpenApp){ if (!window.ecademyOpenApp(k)) throw new Error('That training is not available on this account.'); return { opened: true, note: 'It is open on the student screen beside you. Say one short line and wait for questions.' }; }
+      sessionStorage.setItem('mavi.open', '1'); save(); location.href = 'index.html#app=' + encodeURIComponent(k); return { opened: true, note: 'Opening on the ECADEMY home page.' }; },
+    look_at_screen: function(){
+      var f = $('appFrame'), docs = [];
+      if (f && $('appOverlay') && $('appOverlay').classList.contains('open')) docsIn(f.contentWindow, 0, docs); else docsIn(window, 3, docs);
+      if (!docs.length) return { __blocks: [{ type: 'text', text: 'The screen cannot be read right now.' }] };
+      var inner = docs[docs.length - 1], text = (inner.body.innerText || '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 3000);
+      var best = null, area = 0; docs.forEach(function(d){ d.querySelectorAll('canvas').forEach(function(c){ var a = c.width * c.height; if (a > area && c.offsetWidth > 80){ area = a; best = c; } }); });
+      var out = [{ type: 'text', text: (trainingTitle() ? 'Training on screen: ' + trainingTitle() + '\n' : '') + 'Visible text:\n' + (text || '(none)') }];
+      if (best){ try { var s = Math.min(1, 800 / Math.max(best.width, best.height)), cv = document.createElement('canvas'); cv.width = Math.round(best.width * s); cv.height = Math.round(best.height * s); var x = cv.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(best, 0, 0, cv.width, cv.height); out.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: cv.toDataURL('image/jpeg', 0.6).split(',')[1] } }); } catch (_) {} }
+      return { __blocks: out }; }
+  };
+  function brain(){
+    var tk = token(); if (!tk) return Promise.reject(new Error('Your sign-in has expired. Open the ECADEMY home page to sign in again.'));
+    return fetch(FN, { method: 'POST', headers: { 'Authorization': 'Bearer ' + tk, 'apikey': PUB, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scen: 'tutor', where: 'panel', context: context(), messages: slim(hist.slice(-40)).map(function(t){ return { role: t.role, content: t.content }; }) }) })
+      .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.message || 'MAVI could not answer just now.'); return j; }); });
+  }
+  async function ask(){
+    var base = hist.length; busy = true; status('MAVI is thinking…'); var said = '';
+    try {
+      for (var loop = 0; loop < 5; loop++){
+        var d = await brain(), blocks = d.content || []; hist.push({ role: 'assistant', content: blocks });
+        var text = blocks.filter(function(b){ return b.type === 'text'; }).map(function(b){ return b.text; }).join(' ').trim();
+        if (text){ said += (said ? ' ' : '') + text; bubble('assistant', text); }
+        var uses = blocks.filter(function(b){ return b.type === 'tool_use'; }); if (!uses.length || d.stop_reason !== 'tool_use') break;
+        hist.push({ role: 'user', content: uses.map(function(u){ var out; try { var r = EXEC[u.name] ? EXEC[u.name](u.input || {}) : { error: 'That is not available here.' }; out = r && r.__blocks ? r.__blocks : JSON.stringify(r); } catch (e) { out = JSON.stringify({ error: String(e.message || e) }); } return { type: 'tool_result', tool_use_id: u.id, content: out }; }) });
+      }
+      save(); if (said){ status(muted ? 'Your turn.' : 'MAVI is speaking…'); await say(said); }
+      status('Your turn. Tap the mic or type.');
+    } catch (e){ bubble('assistant', e.message); status('Try again.'); hist.length = Math.max(1, base - (typeof (hist[base - 1] || {}).content === 'string' && base > 1 ? 1 : 0)); }
+    busy = false; if (hands && !muted && panel && !panel.hidden) listen();
+  }
+  function send(text){ text = (text || '').trim(); if (!text || busy) return; $('maviTxt').value = ''; stopVoice(); bubble('user', text); hist.push({ role: 'user', content: text }); save(); ask(); }
+  function begin(){ if (hist.length){ replay(); status('Your turn. Tap the mic or type.'); return; }
+    hist = [{ role: 'user', hidden: true, content: '(The student just opened MAVI while in ECADEMY. Greet them warmly in one or two short sentences, introduce yourself as MAVI, ask their name if you do not know it and what they want to work on. Do not start a test yet.)' }];
+    $('maviLog').textContent = ''; ask(); }
+
+  /* ---------- voice: MAVI voice (Lewis 60 + George 40) on this device ---------- */
+  var tts = null, voiceState = 'idle', voiceReady = null, audio = null, speakId = 0, SS = window.speechSynthesis;
+  var LEWIS = 'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/bm_lewis.bin';
+  function vstat(t){ var v = $('maviVoice'); if (v) v.textContent = t; }
+  function warmVoice(){ if (voiceReady) return voiceReady; return voiceReady = (async function(){ voiceState = 'loading'; vstat('Loading MAVI voice…');
+    try { var mv = await fetch('assets/mavi/mavi_voice.bin').then(function(r){ if (!r.ok) throw new Error('voice file'); return r.arrayBuffer(); });
+      try { var c = await caches.open('kokoro-voices'); await c.put(LEWIS, new Response(mv, { headers: { 'Content-Type': 'application/octet-stream' } })); } catch (_) {}
+      var mod = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js');
+      var gpu = !!navigator.gpu && !!(await navigator.gpu.requestAdapter().catch(function(){ return null; }));
+      tts = await mod.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: gpu ? 'fp32' : 'q8', device: gpu ? 'webgpu' : 'wasm', progress_callback: function(p){ if (p.status === 'progress' && p.total) vstat('Loading MAVI voice… ' + Math.round(p.loaded / p.total * 100) + '%'); } });
+      try { await tts.generate('Ready.', { voice: 'bm_lewis', speed: 1 }); } catch (_) {}
+      voiceState = 'ready'; vstat('MAVI voice ready');
+    } catch (e){ voiceState = 'failed'; vstat('MAVI voice could not load here'); } })(); }
+  function stopVoice(){ speakId++; try { audio && audio.pause(); } catch (_) {} if (SS) SS.cancel(); }
+  async function say(text){ if (muted || !text) return; var id = ++speakId;
+    if (voiceState !== 'failed' && !tts){ vstat('Loading MAVI voice…'); await warmVoice(); if (id !== speakId) return; }
+    if (tts){ var parts = (text.match(/[^.!?]+[.!?]*\s*/g) || [text]).map(function(s){ return s.trim(); }).filter(Boolean), next = tts.generate(parts[0], { voice: 'bm_lewis', speed: 1 });
+      for (var i = 0; i < parts.length; i++){ var a; try { a = await next; } catch (_) { break; } if (id !== speakId) return; if (i + 1 < parts.length) next = tts.generate(parts[i + 1], { voice: 'bm_lewis', speed: 1 });
+        await new Promise(function(res){ audio = new Audio(URL.createObjectURL(a.toBlob())); audio.onended = audio.onerror = res; audio.play().catch(res); }); if (id !== speakId) return; }
+      return; }
+    if (!SS) return; await new Promise(function(res){ var u = new SpeechSynthesisUtterance(text); u.onend = u.onerror = res; SS.speak(u); }); }
+
+  /* ---------- listening ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false, heard = '';
+  function listen(){ if (!SR){ $('maviTxt').focus(); status('Voice input works in Chrome, Edge and Android. You can type instead.'); return; }
+    if (listening || busy) return; stopVoice(); heard = ''; $('maviTxt').value = ''; rec = new SR(); rec.lang = 'en-PH'; rec.interimResults = true; rec.continuous = false;
+    rec.onresult = function(e){ var fin = '', part = ''; for (var k = 0; k < e.results.length; k++){ var r = e.results[k]; if (r.isFinal) fin += r[0].transcript; else part += r[0].transcript; } heard = fin; $('maviTxt').value = (fin + ' ' + part).trim(); };
+    rec.onerror = function(e){ if (e.error === 'not-allowed'){ hands = false; $('maviHands').setAttribute('aria-pressed', false); status('Microphone not allowed. You can type instead.'); } };
+    rec.onend = function(){ listening = false; $('maviMic').classList.remove('on'); var t = ($('maviTxt').value || heard).trim(); if (t) send(t); };
+    try { rec.start(); listening = true; $('maviMic').classList.add('on'); status('Listening… just pause when you are done.'); } catch (_) {} }
+
+  /* ---------- panel ---------- */
+  function build(){ css(); panel = document.createElement('aside'); panel.id = 'maviPanel'; panel.setAttribute('aria-label', 'MAVI, AI senior officer'); panel.hidden = true;
+    panel.innerHTML = '<header><span id="maviHeadIcon"></span><div style="flex:1"><b>MAVI</b><small id="maviHeadState"></small></div><button type="button" id="maviNew" title="Start a new conversation">New</button><button type="button" id="maviClose" aria-label="Close MAVI">✕</button></header>' +
+      '<div id="maviLog" aria-live="polite"></div><div id="maviStat" aria-live="polite"></div>' +
+      '<div id="maviBar"><button type="button" id="maviMic" aria-label="Talk to MAVI">🎙</button><input id="maviTxt" placeholder="Talk, or type and press Enter" autocomplete="off"></div>' +
+      '<div id="maviOpts"><button type="button" id="maviHands" aria-pressed="false">Hands-free</button><button type="button" id="maviMute" aria-pressed="false">Mute</button><span id="maviVoice"></span><span style="flex-basis:100%">For training only, never for navigation.</span></div>';
+    document.body.appendChild(panel);
+    $('maviClose').onclick = function(){ toggle(false); };
+    $('maviNew').onclick = function(){ stopVoice(); hist = []; save(); begin(); };
+    $('maviMic').onclick = function(){ if (listening){ rec && rec.stop(); return; } listen(); };
+    $('maviTxt').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); send($('maviTxt').value); } });
+    $('maviHands').onclick = function(){ hands = !hands; this.setAttribute('aria-pressed', hands); if (hands && !busy) listen(); };
+    $('maviMute').onclick = function(){ muted = !muted; this.setAttribute('aria-pressed', muted); if (muted) stopVoice(); };
+  }
+  function toggle(show){ if (!known) return; if (!panel) build(); if (show === undefined) show = panel.hidden;
+    panel.hidden = !show; document.body.classList.toggle('mavi-open', show); sessionStorage.setItem('mavi.open', show ? '1' : '0');
+    if (location.hash === '#mavi') history.replaceState(null, '', location.pathname + location.search);
+    if (show){ $('maviHeadIcon').innerHTML = robot(30, online); var hs = $('maviHeadState'); if (hs) hs.textContent = online ? 'online · AI senior officer' : 'offline'; warmVoice(); begin(); $('maviTxt').focus(); }
+    else { stopVoice(); if (rec && listening) rec.stop(); } }
+
   function start(){ check(); setInterval(check, 60000); window.addEventListener('online', check); window.addEventListener('offline', function(){ if (known) draw(false, 'no internet'); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
