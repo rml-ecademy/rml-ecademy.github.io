@@ -29,7 +29,7 @@
     '#maviPanel button{font:500 14px system-ui,sans-serif;color:#e6f0f8;background:#0b2340;border:1px solid #1c3a5e;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}' +
     '#maviPanel button[aria-pressed=true]{border-color:#4fd3de;color:#4fd3de}#maviPanel button:focus-visible,#maviPanel input:focus-visible{outline:2px solid #4fd3de;outline-offset:2px}' +
     '#maviLog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}' +
-    '.mavi-m{max-width:90%;padding:8px 11px;border-radius:12px;white-space:pre-wrap}.mavi-m.a{background:#123257;align-self:flex-start}.mavi-m.u{background:#1d4a3f;align-self:flex-end}' +
+    '.mavi-m{max-width:90%;padding:8px 11px;border-radius:12px;white-space:pre-wrap}.mavi-m.a{background:#123257;align-self:flex-start}.mavi-m.u{background:#1d4a3f;align-self:flex-end}.mavi-src{align-self:flex-start;font-size:10.5px;opacity:.6;margin:-4px 0 2px 4px}' +
     '.mavi-m small{display:block;color:#9fb6cc;font-size:12px}#maviStat{font-size:13px;color:#9fb6cc;padding:0 12px;min-height:18px}' +
     '#maviBar{display:flex;gap:8px;padding:10px 12px}#maviTxt{flex:1;font:15px system-ui,sans-serif;color:#e6f0f8;background:#0b2340;border:1px solid #1c3a5e;border-radius:10px;min-height:44px;padding:0 10px}' +
     '#maviMic{min-width:52px;border-radius:26px!important;background:#4fd3de!important;color:#04212a!important;border:0!important;font-size:20px!important}#maviMic.on{background:#e2564a!important;color:#fff!important}' +
@@ -95,7 +95,7 @@
   function brain(){
     var tk = token(); if (!tk) return Promise.reject(new Error('Your sign-in has expired. Open the ECADEMY home page to sign in again.'));
     return fetch(FN, { method: 'POST', headers: { 'Authorization': 'Bearer ' + tk, 'apikey': PUB, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ scen: 'tutor', where: 'panel', context: context(), messages: slim(hist.slice(-40)).map(function(t){ return { role: t.role, content: t.content }; }) }) })
+      body: JSON.stringify({ scen: 'tutor', where: 'panel', context: context(), app: trainingTitle() ? (window.ecademyCurrentApp || '') : '', messages: slim(hist.slice(-40)).map(function(t){ return { role: t.role, content: t.content }; }) }) })
       .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.message || 'MAVI could not answer just now.'); return j; }); });
   }
   async function ask(){
@@ -104,7 +104,7 @@
       for (var loop = 0; loop < 5; loop++){
         var d = await brain(), blocks = d.content || []; hist.push({ role: 'assistant', content: blocks });
         var text = blocks.filter(function(b){ return b.type === 'text'; }).map(function(b){ return b.text; }).join(' ').trim();
-        if (text){ said += (said ? ' ' : '') + text; bubble('assistant', text); }
+        if (text){ said += (said ? ' ' : '') + text; bubble('assistant', text); if (d.sources && d.sources.length){ var src = document.createElement('div'); src.className = 'mavi-src'; src.textContent = 'From ECADEMY: ' + d.sources.join(' · '); $('maviLog').append(src); } }
         var uses = blocks.filter(function(b){ return b.type === 'tool_use'; }); if (!uses.length || d.stop_reason !== 'tool_use') break;
         hist.push({ role: 'user', content: uses.map(function(u){ var out; try { var r = EXEC[u.name] ? EXEC[u.name](u.input || {}) : { error: 'That is not available here.' }; out = r && r.__blocks ? r.__blocks : JSON.stringify(r); } catch (e) { out = JSON.stringify({ error: String(e.message || e) }); } return { type: 'tool_result', tool_use_id: u.id, content: out }; }) });
       }

@@ -3096,7 +3096,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       overlay.classList.add('open'); document.body.style.overflow = 'hidden';
       loading.style.display = 'grid'; loading.textContent = 'Loading simulator…';
       try{
-        currentApp = key; try{ helpUI.set(key); }catch(_){}
+        currentApp = key; window.ecademyCurrentApp = key; try{ helpUI.set(key); }catch(_){}
         frame.onload = () => { loading.style.display = 'none'; try{ appTone.apply(); frame.contentWindow.focus(); }catch(_){} };
         frame.removeAttribute('srcdoc');
         const hash = start ? '#' + encodeURI(start) : '';
