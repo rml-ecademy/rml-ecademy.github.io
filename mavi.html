@@ -56,13 +56,7 @@ select{font:15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--pan
 </style>
 <header>
   <div><h1>MAVI</h1><p>Maritime Assistant Virtual Intelligence · ECADEMY · owner preview</p></div>
-  <div class="chips" id="scen">
-    <button data-s="casual" aria-pressed="true">Casual</button>
-    <button data-s="night" aria-pressed="false">Night watch</button>
-    <button data-s="free" aria-pressed="false">Ask me anything</button>
-    <button data-s="buys" aria-pressed="false">Buys Ballot's law</button>
-    <button data-s="radar" aria-pressed="false">Radar CPA/TCPA</button>
-  </div>
+  <div id="scen" hidden></div>
 </header>
 <div class="wrap">
   <section class="scene" aria-label="Lookout and radar">
@@ -242,7 +236,7 @@ const SB_URL='https://eazrfhrbhftskcrffjun.supabase.co';
 const SB_KEY='sb_publishable_i1yPRozADgoCxDsU676f_A_bISeo-4I';   // publishable key: safe in the browser
 const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const SCEN_VIEW={night:'night',casual:'night',free:'night',buys:'night',radar:'night'};
-let scen='casual',hist=[],started=false,busy=false,muted=false,allowed=false;
+let scen='free',hist=[],started=false,busy=false,muted=false,allowed=false;
 const log=$('log'),status=s=>$('status').textContent=s;
 function bubble(role,text){const d=document.createElement('div');d.className='m '+(role==='assistant'?'a':'u');
  const s=document.createElement('small');s.textContent=role==='assistant'?'MAVI':'You';d.append(s,document.createTextNode(text));log.append(d);log.scrollTop=log.scrollHeight;return d}
