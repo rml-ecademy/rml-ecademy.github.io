@@ -2,7 +2,8 @@
    Green dot = MAVI is online, grey = offline. Shown only to accounts that may use MAVI (owner for now).
    It reads the existing login and never refreshes it, so it cannot disturb the page's own sign-in. */
 (function(){
-  if (window.__maviBadge || /mavi\.html$/.test(location.pathname)) return; window.__maviBadge = 1;
+  var inFrame = true; try { inFrame = window.top !== window; } catch (_) {}
+  if (inFrame || window.__maviBadge || /mavi\.html$/.test(location.pathname)) return; window.__maviBadge = 1;
   var FN = 'https://eazrfhrbhftskcrffjun.supabase.co/functions/v1/mavi';
   var KEY = 'sb_publishable_i1yPRozADgoCxDsU676f_A_bISeo-4I';   // publishable key: safe in the browser
   var STORE = 'sb-eazrfhrbhftskcrffjun-auth-token';
