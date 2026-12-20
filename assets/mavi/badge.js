@@ -65,7 +65,8 @@
   }
 
   /* ---------- conversation ---------- */
-  var hist = [], busy = false, muted = false, hands = false;
+  var hist = [], busy = false, muted = false, hands = true;
+  try { hands = localStorage.getItem('mavi.hands') !== '0'; } catch (_) {}
   try { hist = JSON.parse(sessionStorage.getItem('mavi.hist') || '[]'); } catch (_) { hist = []; }
   function save(){ try { sessionStorage.setItem('mavi.hist', JSON.stringify(slim(hist).slice(-40))); } catch (_) {} }
   function status(t){ var s = $('maviStat'); if (s) s.textContent = t; }
@@ -108,12 +109,12 @@
         hist.push({ role: 'user', content: uses.map(function(u){ var out; try { var r = EXEC[u.name] ? EXEC[u.name](u.input || {}) : { error: 'That is not available here.' }; out = r && r.__blocks ? r.__blocks : JSON.stringify(r); } catch (e) { out = JSON.stringify({ error: String(e.message || e) }); } return { type: 'tool_result', tool_use_id: u.id, content: out }; }) });
       }
       save(); if (said){ status(muted ? 'Your turn.' : 'MAVI is speaking…'); await say(said); }
-      status('Your turn. Tap the mic or type.');
+      status(hands ? 'Listening for you…' : 'Your turn. Tap the mic or type.');
     } catch (e){ bubble('assistant', e.message); status('Try again.'); hist.length = Math.max(1, base - (typeof (hist[base - 1] || {}).content === 'string' && base > 1 ? 1 : 0)); }
     busy = false; if (hands && !muted && panel && !panel.hidden) listen();
   }
   function send(text){ text = (text || '').trim(); if (!text || busy) return; $('maviTxt').value = ''; stopVoice(); bubble('user', text); hist.push({ role: 'user', content: text }); save(); ask(); }
-  function begin(){ if (hist.length){ replay(); status('Your turn. Tap the mic or type.'); return; }
+  function begin(){ if (hist.length){ replay(); status('Your turn. Just talk, or type.'); if (hands && !muted) listen(); return; }
     hist = [{ role: 'user', hidden: true, content: '(The student just opened MAVI while in ECADEMY. Greet them warmly in one or two short sentences, introduce yourself as MAVI, ask their name if you do not know it and what they want to work on. Do not start a test yet.)' }];
     $('maviLog').textContent = ''; ask(); }
 
@@ -144,8 +145,8 @@
   function listen(){ if (!SR){ $('maviTxt').focus(); status('Voice input works in Chrome, Edge and Android. You can type instead.'); return; }
     if (listening || busy) return; stopVoice(); heard = ''; $('maviTxt').value = ''; rec = new SR(); rec.lang = 'en-PH'; rec.interimResults = true; rec.continuous = false;
     rec.onresult = function(e){ var fin = '', part = ''; for (var k = 0; k < e.results.length; k++){ var r = e.results[k]; if (r.isFinal) fin += r[0].transcript; else part += r[0].transcript; } heard = fin; $('maviTxt').value = (fin + ' ' + part).trim(); };
-    rec.onerror = function(e){ if (e.error === 'not-allowed'){ hands = false; $('maviHands').setAttribute('aria-pressed', false); status('Microphone not allowed. You can type instead.'); } };
-    rec.onend = function(){ listening = false; $('maviMic').classList.remove('on'); var t = ($('maviTxt').value || heard).trim(); if (t) send(t); };
+    rec.onerror = function(e){ if (e.error === 'not-allowed' || e.error === 'service-not-allowed'){ hands = false; $('maviHands').setAttribute('aria-pressed', false); status('Microphone not allowed. You can type instead.'); } };
+    rec.onend = function(){ listening = false; $('maviMic').classList.remove('on'); var t = ($('maviTxt').value || heard).trim(); if (t) send(t); else if (hands && panel && !panel.hidden && !busy) setTimeout(function(){ if (!listening && !busy && panel && !panel.hidden) listen(); }, 400); };
     try { rec.start(); listening = true; $('maviMic').classList.add('on'); status('Listening… just pause when you are done.'); } catch (_) {} }
 
   /* ---------- panel ---------- */
@@ -159,7 +160,8 @@
     $('maviNew').onclick = function(){ stopVoice(); hist = []; save(); begin(); };
     $('maviMic').onclick = function(){ if (listening){ rec && rec.stop(); return; } listen(); };
     $('maviTxt').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); send($('maviTxt').value); } });
-    $('maviHands').onclick = function(){ hands = !hands; this.setAttribute('aria-pressed', hands); if (hands && !busy) listen(); };
+    $('maviHands').setAttribute('aria-pressed', hands);
+    $('maviHands').onclick = function(){ hands = !hands; try { localStorage.setItem('mavi.hands', hands ? '1' : '0'); } catch (_) {} this.setAttribute('aria-pressed', hands); if (hands && !busy) listen(); };
     $('maviMute').onclick = function(){ muted = !muted; this.setAttribute('aria-pressed', muted); if (muted) stopVoice(); };
   }
   function toggle(show){ if (!known) return; if (!panel) build(); if (show === undefined) show = panel.hidden;
