@@ -99,7 +99,7 @@
       .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.message || 'MAVI could not answer just now.'); return j; }); });
   }
   async function ask(){
-    var base = hist.length; busy = true; status('MAVI is thinking…'); var said = '';
+    var base = hist.length; busy = true; status('MAVI is thinking…'); var said = '', t0 = performance.now(), tThink = 0;
     try {
       for (var loop = 0; loop < 5; loop++){
         var d = await brain(), blocks = d.content || []; hist.push({ role: 'assistant', content: blocks });
@@ -108,8 +108,8 @@
         var uses = blocks.filter(function(b){ return b.type === 'tool_use'; }); if (!uses.length || d.stop_reason !== 'tool_use') break;
         hist.push({ role: 'user', content: uses.map(function(u){ var out; try { var r = EXEC[u.name] ? EXEC[u.name](u.input || {}) : { error: 'That is not available here.' }; out = r && r.__blocks ? r.__blocks : JSON.stringify(r); } catch (e) { out = JSON.stringify({ error: String(e.message || e) }); } return { type: 'tool_result', tool_use_id: u.id, content: out }; }) });
       }
-      save(); if (said){ status(muted ? 'Your turn.' : 'MAVI is speaking…'); await say(said); }
-      status(hands ? 'Listening for you…' : 'Your turn. Tap the mic or type.');
+      save(); tThink = performance.now() - t0; if (said){ status(muted ? 'Your turn.' : 'MAVI is speaking…'); await say(said); }
+      status((hands ? 'Listening for you…' : 'Your turn.') + ' (thinking ' + (tThink / 1000).toFixed(1) + ' s' + (lastVoiceMs ? ' · voice start ' + (lastVoiceMs / 1000).toFixed(1) + ' s' : '') + ')');
     } catch (e){ bubble('assistant', e.message); status('Try again.'); hist.length = Math.max(1, base - (typeof (hist[base - 1] || {}).content === 'string' && base > 1 ? 1 : 0)); }
     busy = false; if (hands && !muted && panel && !panel.hidden) listen();
   }
@@ -119,7 +119,7 @@
     $('maviLog').textContent = ''; ask(); }
 
   /* ---------- voice: MAVI voice (Lewis 60 + George 40) on this device ---------- */
-  var tts = null, voiceState = 'idle', voiceReady = null, audio = null, speakId = 0, SS = window.speechSynthesis;
+  var lastVoiceMs = 0, voiceMode = '', tts = null, voiceState = 'idle', voiceReady = null, audio = null, speakId = 0, SS = window.speechSynthesis;
   var LEWIS = 'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/bm_lewis.bin';
   function vstat(t){ var v = $('maviVoice'); if (v) v.textContent = t; }
   function warmVoice(){ if (voiceReady) return voiceReady; return voiceReady = (async function(){ voiceState = 'loading'; vstat('Loading MAVI voice…');
@@ -129,14 +129,15 @@
       var gpu = !!navigator.gpu && !!(await navigator.gpu.requestAdapter().catch(function(){ return null; }));
       tts = await mod.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: gpu ? 'fp32' : 'q8', device: gpu ? 'webgpu' : 'wasm', progress_callback: function(p){ if (p.status === 'progress' && p.total) vstat('Loading MAVI voice… ' + Math.round(p.loaded / p.total * 100) + '%'); } });
       try { await tts.generate('Ready.', { voice: 'bm_lewis', speed: 1 }); } catch (_) {}
-      voiceState = 'ready'; vstat('MAVI voice ready');
+      voiceMode = gpu ? 'fast (graphics chip)' : 'slow (processor only)'; voiceState = 'ready'; vstat('MAVI voice ready · ' + voiceMode);
     } catch (e){ voiceState = 'failed'; vstat('MAVI voice could not load here'); } })(); }
   function stopVoice(){ speakId++; try { audio && audio.pause(); } catch (_) {} if (SS) SS.cancel(); }
   async function say(text){ if (muted || !text) return; var id = ++speakId;
     if (voiceState !== 'failed' && !tts){ vstat('Loading MAVI voice…'); await warmVoice(); if (id !== speakId) return; }
-    if (tts){ var parts = (text.match(/[^.!?]+[.!?]*\s*/g) || [text]).map(function(s){ return s.trim(); }).filter(Boolean), next = tts.generate(parts[0], { voice: 'bm_lewis', speed: 1 });
+    if (tts){ var parts = []; (text.match(/[^.!?]+[.!?]*\s*/g) || [text]).forEach(function(s){ s = s.trim(); if (!s) return; if (s.length > 70 && s.indexOf(',') > 15){ var c = s.indexOf(','); parts.push(s.slice(0, c + 1)); parts.push(s.slice(c + 1).trim()); } else parts.push(s); });
+      var tv = performance.now(), first = true, next = tts.generate(parts[0], { voice: 'bm_lewis', speed: 1 });
       for (var i = 0; i < parts.length; i++){ var a; try { a = await next; } catch (_) { break; } if (id !== speakId) return; if (i + 1 < parts.length) next = tts.generate(parts[i + 1], { voice: 'bm_lewis', speed: 1 });
-        await new Promise(function(res){ audio = new Audio(URL.createObjectURL(a.toBlob())); audio.onended = audio.onerror = res; audio.play().catch(res); }); if (id !== speakId) return; }
+        if (first){ first = false; lastVoiceMs = performance.now() - tv; } await new Promise(function(res){ audio = new Audio(URL.createObjectURL(a.toBlob())); audio.onended = audio.onerror = res; audio.play().catch(res); }); if (id !== speakId) return; }
       return; }
     if (!SS) return; await new Promise(function(res){ var u = new SpeechSynthesisUtterance(text); u.onend = u.onerror = res; SS.speak(u); }); }
 
