@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAVI · ECADEMY</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#061629;--pan:#0b2340;--line:#1c3a5e;--ink:#e6f0f8;--mut:#9fb6cc;--acc:#4fd3de;--mavi:#123257}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1{font:700 34px/1.05 "Red Hat Display",sans-serif;margin:0}
+button{font:500 15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;padding:16px 20px 24px;max-width:1240px;margin:0 auto}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.scene{align-self:start;background:#02060d;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.cap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--pan)}
+.cap b{font-weight:500}.cap span{color:var(--mut);font-size:14px}
+.tabs{padding:8px 10px;background:var(--pan);border-bottom:1px solid var(--line)}
+#radar{padding:10px;background:#020b14}
+#ppi{display:block;width:100%;max-width:560px;margin:0 auto;height:auto;cursor:crosshair}
+.rctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:8px;font-size:14px}
+#own{color:var(--acc);min-width:180px;text-align:center}
+#tgt{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+#tgt th,#tgt td{padding:5px 6px;text-align:left;border-bottom:1px solid var(--line)}
+#tgt th{color:var(--mut);font-weight:500}
+.side{display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#log{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:300px;max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 13px;border-radius:12px;white-space:pre-wrap}
+.m.a{background:var(--mavi);align-self:flex-start}
+.m.u{background:#1d4a3f;align-self:flex-end}
+.m small{display:block;color:var(--mut);font-size:13px;margin-bottom:2px}
+.m a{color:var(--acc)}
+.bar{display:flex;gap:8px;align-items:center}
+#txt{flex:1;font:16px "Red Hat Text",sans-serif;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:10px;min-height:48px;padding:0 12px}
+#mic{min-width:64px;min-height:56px;border-radius:28px;font-size:22px;background:var(--acc);color:#04212a;border:0}
+#mic.on{background:#e2564a;color:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#status{font-size:14px;color:var(--mut);min-height:20px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+select{font:15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 8px}
+.note{font-size:13px;color:var(--mut);margin:0}
+</style>
+<header>
+  <div><h1>MAVI</h1><p>Maritime Assistant Virtual Intelligence · ECADEMY · owner preview</p></div>
+  <div class="chips" id="scen">
+    <button data-s="casual" aria-pressed="true">Casual</button>
+    <button data-s="night" aria-pressed="false">Night watch</button>
+    <button data-s="free" aria-pressed="false">Ask me anything</button>
+    <button data-s="buys" aria-pressed="false">Buys Ballot's law</button>
+    <button data-s="radar" aria-pressed="false">Radar CPA/TCPA</button>
+  </div>
+</header>
+<div class="wrap">
+  <section class="scene" aria-label="Lookout and radar">
+    <div class="chips tabs"><button id="tLook" aria-pressed="true">Lookout</button><button id="tRad" aria-pressed="false">Radar</button></div>
+    <div id="radar" hidden>
+      <canvas id="ppi" width="560" height="560" role="img" aria-label="Radar display"></canvas>
+      <div class="rctl"><button id="cP" aria-label="Alter 10 degrees to port">◀ 10°</button><span id="own">Own ship 000° · 10.0 kn</span><button id="cS" aria-label="Alter 10 degrees to starboard">10° ▶</button><button id="spD" aria-label="Reduce speed">− kn</button><button id="spU" aria-label="Increase speed">+ kn</button></div>
+      <p class="note" style="text-align:center;margin-top:6px">Tap an echo to acquire it. North up, relative motion, 6 mile range, trails 6 min, simulation runs 6× real time.</p>
+      <table id="tgt"><thead><tr><th>Target</th><th>BRG</th><th>RNG</th><th>CPA</th><th>TCPA</th><th>COG</th><th>SOG</th></tr></thead><tbody></tbody></table>
+    </div>
+    <svg id="sv" viewBox="0 0 600 400" role="img" aria-label="Night sea with a white light dead ahead"></svg>
+    <div class="cap" id="capBox"><b id="capN">Light dead ahead · about 3 miles</b><span id="capC">What is it?</span>
+      <span class="chips"><button id="vDay" aria-pressed="false">Day</button><button id="vNight" aria-pressed="true">Night</button></span></div>
+  </section>
+  <section class="side">
+    <div id="log" aria-live="polite"></div>
+    <div id="status" aria-live="polite" aria-atomic="true">Press Start, then talk to MAVI.</div>
+    <div class="bar">
+      <button id="mic" aria-label="Start the session">▶</button>
+      <input id="txt" placeholder="Tap the mic or press the space bar, or type and press Enter" autocomplete="off">
+    </div>
+    <div class="opts">
+      <button id="hands" aria-pressed="false">Hands-free</button>
+      <button id="mute" aria-pressed="false">Mute voice</button>
+      <span id="vstat"></span>
+      <a href="index.html" style="color:var(--acc);margin-left:auto">Back to ECADEMY</a>
+    </div>
+    <p class="note">For training only, never for navigation. MAVI speaks English and understands Tagalog. Owner preview: students cannot open MAVI yet.</p>
+  </section>
+</div>
+<script src="assets/supabase-2.117.2.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const rep=(n,on,off)=>{const a=[];for(let k=0;k<n;k++)a.push(on,off);return a};
+const last=(a,v)=>{a[a.length-1]=v;return a};
+const B='#141414',Y='#f2c200',R='#c8202a',G='#14874a',W='#f4f4f4';
+const MARKS={
+ north:{n:'North cardinal mark',c:'Q (continuous quick flashing white)',bands:[B,Y],top:'uu',col:'#fff',seq:[.3,.7]},
+ east:{n:'East cardinal mark',c:'Q(3) 10s white',bands:[B,Y,B],top:'ud',col:'#fff',seq:last(rep(3,.3,.7),7.7)},
+ south:{n:'South cardinal mark',c:'Q(6) + LFl 15s white',bands:[Y,B],top:'dd',col:'#fff',seq:[...rep(6,.3,.7),2,7]},
+ west:{n:'West cardinal mark',c:'Q(9) 15s white',bands:[Y,B,Y],top:'du',col:'#fff',seq:last(rep(9,.3,.7),6.7)},
+ isolated_danger:{n:'Isolated danger mark',c:'Fl(2) 5s white',bands:[B,R,B],top:'ss',col:'#fff',seq:[.5,.5,.5,3.5]},
+ safe_water:{n:'Safe water mark',c:'LFl 10s white',bands:'stripes',top:'rs',col:'#fff',seq:[2,8]},
+ special:{n:'Special mark',c:'Fl Y 5s',bands:[Y],top:'x',col:'#ffd21f',seq:[.5,4.5]},
+ port_lateral:{n:'Port lateral mark',c:'Fl R 4s (Region A)',bands:[R],top:'can',col:'#ff3b30',seq:[.5,3.5],shape:'can'},
+ starboard_lateral:{n:'Starboard lateral mark',c:'Fl G 4s (Region A)',bands:[G],top:'cone',col:'#2bd96b',seq:[.5,3.5]}
+};
+let cur={mark:'east',view:'night',region:'A',reveal:false},timer=null;
+function markData(){const m={...MARKS[cur.mark]};
+ if(cur.region==='B'&&(cur.mark==='port_lateral'||cur.mark==='starboard_lateral')){const port=cur.mark==='port_lateral';m.bands=[port?G:R];m.col=port?'#2bd96b':'#ff3b30';m.c=(port?'Fl G 4s':'Fl R 4s')+' (Region B)'}
+ return m}
+function cone(y,up,f){return up?`<polygon points="286,${y+24} 314,${y+24} 300,${y}" fill="${f}"/>`:`<polygon points="286,${y} 314,${y} 300,${y+24}" fill="${f}"/>`}
+function topmark(t,f){
+ if(t==='uu')return cone(88,1,f)+cone(116,1,f);
+ if(t==='dd')return cone(88,0,f)+cone(116,0,f);
+ if(t==='ud')return cone(88,1,f)+cone(114,0,f);
+ if(t==='du')return cone(88,0,f)+cone(114,1,f);
+ if(t==='ss')return `<circle cx="300" cy="98" r="11" fill="${f}"/><circle cx="300" cy="126" r="11" fill="${f}"/>`;
+ if(t==='rs')return `<circle cx="300" cy="118" r="13" fill="${cur.view==='day'?R:f}"/>`;
+ if(t==='x')return `<g stroke="${cur.view==='day'?Y:f}" stroke-width="7"><line x1="288" y1="100" x2="312" y2="132"/><line x1="312" y1="100" x2="288" y2="132"/></g>`;
+ if(t==='can')return `<rect x="288" y="104" width="24" height="30" fill="${cur.view==='day'?markData().bands[0]:f}"/>`;
+ return cone(106,1,cur.view==='day'?markData().bands[0]:f)}
+function draw(){if(cur.kind==='vessel')drawVessel();else drawMark()}
+function drawMark(){
+ const m=markData(),day=cur.view==='day',dim=day?1:.18;
+ const sky=day?'#9fc8e6':'#02060d',sea=day?'#2d6a93':'#03101e';
+ let body='';const x=272,w=56,y0=150,h=136;
+ if(m.bands==='stripes'){for(let i=0;i<4;i++)body+=`<rect x="${x+i*w/4}" y="${y0}" width="${w/4}" height="${h}" fill="${i%2?W:R}"/>`}
+ else{const bh=h/m.bands.length;m.bands.forEach((c,i)=>body+=`<rect x="${x}" y="${y0+i*bh}" width="${w}" height="${bh+.5}" fill="${c}"/>`)}
+ const tf=day?B:'#1a1f26';
+ const waves=Array.from({length:14},(_,i)=>`<path d="M${i*46-10} ${300+(i%3)*22} q12 -5 24 0 t24 0" stroke="${day?'#9cc4dd':'#0e2a44'}" stroke-width="2" fill="none" opacity=".7"/>`).join('');
+ $('sv').innerHTML=`<rect width="600" height="400" fill="${sky}"/>${day?'':'<g fill="#fff" opacity=".55"><circle cx="70" cy="40" r="1"/><circle cx="160" cy="80" r="1.2"/><circle cx="460" cy="50" r="1"/><circle cx="540" cy="110" r="1.1"/><circle cx="380" cy="30" r="1"/></g>'}
+ <rect y="250" width="600" height="150" fill="${sea}"/><line x1="0" y1="250" x2="600" y2="250" stroke="${day?'#6f9fbf':'#0b223a'}"/>${waves}
+ <g opacity="${dim}"><ellipse cx="300" cy="292" rx="70" ry="13" fill="${day?'#3a3a3a':'#10161d'}"/><rect x="252" y="278" width="96" height="16" rx="6" fill="${day?'#4a4a4a':'#141b23'}"/>${body}
+ <rect x="297" y="136" width="6" height="16" fill="${tf}"/>${topmark(m.top,tf)}</g>
+ <circle id="glow" cx="300" cy="146" r="${day?7:26}" fill="${m.col}" opacity="0"/><circle id="lamp" cx="300" cy="146" r="${day?4:6}" fill="${m.col}" opacity="0"/>`;
+ $('sv').setAttribute('aria-label',(cur.reveal?m.n:'Unidentified mark')+', '+(day?'daytime':'night')+' view'+(cur.reveal?', light '+m.c:''));
+ $('capN').textContent=cur.reveal?m.n:(day?'Mark dead ahead':'Light dead ahead · about 3 miles');
+ $('capC').textContent=cur.reveal?m.c:'What is it?';
+ $('vDay').setAttribute('aria-pressed',day);$('vNight').setAttribute('aria-pressed',!day);
+ flash(m.seq)}
+
+const VES={
+ power:{n:'Power-driven vessel underway',r:'Rule 23',L:['mhF','mhA','side','stern'],S:[],c:'Two masthead lights (aft one higher), sidelights, sternlight',sh:'No day shape'},
+ sailing:{n:'Sailing vessel underway',r:'Rule 25',L:['side','stern'],S:[],c:'Sidelights and sternlight, no masthead light',sh:'No day shape'},
+ trawling:{n:'Vessel engaged in trawling',r:'Rule 26(b)',L:['mhA','ar:G,W'],mw:['side','stern'],S:['cd','cu'],c:'All-round green over white, masthead light abaft and higher; sidelights and sternlight when making way',sh:'Two cones, apexes together'},
+ fishing:{n:'Vessel engaged in fishing, not trawling',r:'Rule 26(c)',L:['ar:R,W'],mw:['side','stern'],S:['cd','cu'],c:'All-round red over white; sidelights and sternlight when making way',sh:'Two cones, apexes together'},
+ nuc:{n:'Vessel not under command',r:'Rule 27(a)',L:['ar:R,R'],mw:['side','stern'],S:['b','b'],c:'Two all-round red; sidelights and sternlight only when making way',sh:'Two balls'},
+ ram:{n:'Vessel restricted in her ability to manoeuvre',r:'Rule 27(b)',L:['ar:R,W,R'],mw:['mhF','mhA','side','stern'],S:['b','d','b'],c:'All-round red, white, red; masthead lights, sidelights and sternlight when making way',sh:'Ball, diamond, ball'},
+ cbd:{n:'Vessel constrained by her draught',r:'Rule 28',L:['mhF','mhA','side','stern','ar:R,R,R'],S:['cyl'],c:'Power-driven lights plus three all-round red',sh:'A cylinder'},
+ pilot:{n:'Pilot vessel on duty',r:'Rule 29',L:['ar:W,R'],mw:['side','stern'],S:[],c:'All-round white over red; sidelights and sternlight when underway',sh:'No shape (flag H by day)'},
+ towing:{n:'Power-driven vessel towing, tow 200 m or less',r:'Rule 24(a)',L:['mhF','mhF2','mhA','side','stern','tow'],S:[],c:'Two masthead lights in a vertical line forward, sidelights, sternlight, yellow towing light above it',sh:'No shape (a diamond only if the tow is over 200 m)'},
+ anchored:{n:'Vessel at anchor',r:'Rule 30(a)',L:['anF','anA'],S:['bF'],c:'All-round white forward, a lower all-round white aft',sh:'One ball in the fore part'},
+ aground:{n:'Vessel aground',r:'Rule 30(d)',L:['anF','anA','ar:R,R'],S:['b','b','b'],c:'Anchor lights plus two all-round red',sh:'Three balls'}
+};
+const LC={R:'#ff3b30',G:'#2bd96b',W:'#ffffff',Y:'#ffcc33'};
+const VIS={mhF:['ahead','starboard','port'],mhF2:['ahead','starboard','port'],mhA:['ahead','starboard','port'],stern:['astern'],tow:['astern']};
+function drawVessel(){
+ const v=VES[cur.vessel],day=cur.view==='day',asp=cur.aspect,dir=asp==='port'?-1:1,side=asp==='starboard'||asp==='port';
+ const P=(u,y)=>side?[300+u*200*dir,y]:[asp==='ahead'?300:300,y];
+ const sky=day?'#9fc8e6':'#02060d',sea=day?'#2d6a93':'#03101e',hull=day?'#3b4652':'#0c1218',sup=day?'#d9dde2':'#121a22',mast=day?'#2a2f35':'#1b242e';
+ let g=`<rect width="600" height="400" fill="${sky}"/><rect y="250" width="600" height="150" fill="${sea}"/><line x1="0" y1="250" x2="600" y2="250" stroke="${day?'#6f9fbf':'#0b223a'}"/>`;
+ if(side){const pt=a=>a.map(([u,y])=>P(u,y).join(',')).join(' ');
+  g+=`<polygon points="${pt([[-1,258],[1,250],[0.9,290],[-0.97,290]])}" fill="${hull}"/>`;
+  const [x1]=P(-0.85,0),[x2]=P(-0.55,0);g+=`<rect x="${Math.min(x1,x2)}" y="205" width="${Math.abs(x2-x1)}" height="53" fill="${sup}"/>`;
+  [[0.55,255,175],[-0.68,205,140],[-0.45,205,165]].forEach(([u,a,b])=>{const x=P(u,0)[0];g+=`<line x1="${x}" y1="${a}" x2="${x}" y2="${b}" stroke="${mast}" stroke-width="3"/>`})}
+ else{g+=`<polygon points="262,255 338,255 318,290 282,290" fill="${hull}"/><rect x="268" y="205" width="64" height="50" fill="${sup}"/><line x1="300" y1="205" x2="300" y2="140" stroke="${mast}" stroke-width="3"/><line x1="322" y1="205" x2="322" y2="165" stroke="${mast}" stroke-width="3"/>`}
+ const sig=side?P(-0.45,0)[0]:322;
+ const lights=[];let L=[...v.L];if(cur.making_way!==false&&v.mw)L=L.concat(v.mw.filter(k=>!L.includes(k)));
+ const at={mhF:side?P(0.55,178):[300,178],mhF2:side?P(0.55,164):[300,164],mhA:side?P(-0.68,142):[300,142],stern:[side?P(-0.98,0)[0]:300,250],tow:[side?P(-0.98,0)[0]:300,236],anF:side?P(0.95,236):[300,230],anA:side?P(-0.98,244):[300,244]};
+ L.forEach(k=>{
+  if(k.startsWith('ar:')){k.slice(3).split(',').forEach((c,i)=>lights.push([sig,172+i*15,LC[c]]));return}
+  if(k==='side'){if(asp==='ahead'){lights.push([270,226,LC.G],[330,226,LC.R])}else if(asp==='starboard')lights.push([...P(-0.62,226),LC.G]);else if(asp==='port')lights.push([...P(-0.62,226),LC.R]);return}
+  if(k==='anF'||k==='anA'){lights.push([...at[k],LC.W]);return}
+  if(VIS[k]&&!VIS[k].includes(asp))return;
+  lights.push([...at[k],k==='tow'?LC.Y:LC.W])});
+ if(day){(v.S||[]).forEach((t,i)=>{const x=t==='bF'?(side?P(0.75,0)[0]:300):sig,y=t==='bF'?200:174+i*22,f='#111';
+   g+=t==='b'||t==='bF'?`<circle cx="${x}" cy="${y}" r="9" fill="${f}"/>`:t==='d'?`<polygon points="${x},${y-11} ${x+9},${y} ${x},${y+11} ${x-9},${y}" fill="${f}"/>`:t==='cu'?`<polygon points="${x-9},${y+9} ${x+9},${y+9} ${x},${y-9}" fill="${f}"/>`:t==='cd'?`<polygon points="${x-9},${y-9} ${x+9},${y-9} ${x},${y+9}" fill="${f}"/>`:`<rect x="${x-7}" y="${y-11}" width="14" height="22" fill="${f}"/>`})}
+ else lights.forEach(([x,y,c])=>g+=`<circle cx="${x}" cy="${y}" r="12" fill="${c}" opacity=".28"/><circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`);
+ $('sv').innerHTML=g;clearTimeout(timer);
+ const aspTxt={ahead:'seen from ahead',starboard:'showing her starboard side',port:'showing her port side',astern:'seen from astern'}[asp];
+ $('capN').textContent=cur.reveal?v.n+' · '+v.r:(day?'Vessel ':'Lights ')+aspTxt;
+ $('capC').textContent=cur.reveal?(day?v.sh:v.c):'What is she?';
+ $('sv').setAttribute('aria-label',(cur.reveal?v.n:'Unidentified vessel')+', '+aspTxt+', '+(day?'day':'night'));
+ $('vDay').setAttribute('aria-pressed',day);$('vNight').setAttribute('aria-pressed',!day)}
+const RD={own:{c:0,s:10},tg:[],range:6,fac:6,last:0,acc:0};
+const vel=o=>{const a=o.c*Math.PI/180;return{x:o.s*Math.sin(a),y:o.s*Math.cos(a)}};
+function mkT(id,brg,rng,cpa,tmin,sd,still){const b=brg*Math.PI/180,p={x:rng*Math.sin(b),y:rng*Math.cos(b)};
+ if(still)return{id,x:p.x,y:p.y,vx:0,vy:0,trail:[],acq:false};
+ const u={x:p.x/rng,y:p.y/rng},q={x:u.y*sd*cpa,y:-u.x*sd*cpa},T=tmin/60,o=vel(RD.own);
+ return{id,x:p.x,y:p.y,vx:(q.x-p.x)/T+o.x,vy:(q.y-p.y)/T+o.y,trail:[],acq:false}}
+const r1=x=>Math.round(x*10)/10,b3=d=>String(Math.round(((d%360)+360)%360)).padStart(3,'0');
+function tdata(t){const o=vel(RD.own),rx=t.vx-o.x,ry=t.vy-o.y,v2=rx*rx+ry*ry,rng=Math.hypot(t.x,t.y);
+ let tc=v2?-(t.x*rx+t.y*ry)/v2:0;const cpa=tc>0?Math.hypot(t.x+rx*tc,t.y+ry*tc):rng;
+ const sog=Math.hypot(t.vx,t.vy);return{id:t.id,bearing:b3(Math.atan2(t.x,t.y)*180/Math.PI),range_nm:r1(rng),cpa_nm:r1(cpa),tcpa_min:tc>0?Math.round(tc*60):'passed',cog:sog<0.2?'---':b3(Math.atan2(t.vx,t.vy)*180/Math.PI),sog_kn:r1(sog),acquired:t.acq}}
+function radarSet(sc){RD.own={c:0,s:10};
+ RD.tg=sc==='radar'?[mkT('A',30,6,0.3,14,1),mkT('B',300,5,3.5,30,-1)]:[mkT('1',0,3,0,0,1,true),mkT('A',330,5,0.8,20,1)];paintTable()}
+function step(dt){const o=vel(RD.own);RD.tg.forEach(t=>{t.x+=(t.vx-o.x)*dt;t.y+=(t.vy-o.y)*dt});RD.acc+=dt;
+ if(RD.acc>=0.5/60){RD.acc=0;RD.tg.forEach(t=>{t.trail.push([t.x,t.y]);if(t.trail.length>12)t.trail.shift()})}}
+function paintPPI(){const c=$('ppi'),x=c.getContext('2d'),W=c.width,cx=W/2,cy=W/2,pr=W/2-24,k=pr/RD.range,S=(a,b)=>[cx+a*k,cy-b*k];
+ x.fillStyle='#020b14';x.fillRect(0,0,W,W);x.fillStyle='#04121f';x.beginPath();x.arc(cx,cy,pr,0,6.283);x.fill();
+ x.strokeStyle='#1d4d6e';x.lineWidth=1;x.setLineDash([3,5]);for(let r=2;r<RD.range;r+=2){x.beginPath();x.arc(cx,cy,r*k,0,6.283);x.stroke()}x.setLineDash([]);
+ x.beginPath();x.arc(cx,cy,pr,0,6.283);x.stroke();x.fillStyle='#7fb0d0';x.font='12px sans-serif';x.textAlign='center';x.textBaseline='middle';
+ for(let d=0;d<360;d+=10){const a=d*Math.PI/180,l=d%30?5:10;x.beginPath();x.moveTo(cx+Math.sin(a)*pr,cy-Math.cos(a)*pr);x.lineTo(cx+Math.sin(a)*(pr-l),cy-Math.cos(a)*(pr-l));x.stroke();if(!(d%30))x.fillText(b3(d),cx+Math.sin(a)*(pr+13),cy-Math.cos(a)*(pr+13))}
+ const ha=RD.own.c*Math.PI/180;x.strokeStyle='#cfe8ff';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.sin(ha)*pr,cy-Math.cos(ha)*pr);x.stroke();
+ const ov=vel(RD.own);x.strokeStyle='#4fd3de';x.lineWidth=2;x.beginPath();x.moveTo(cx,cy);x.lineTo(...S(ov.x*0.1,ov.y*0.1));x.stroke();
+ RD.tg.forEach(t=>{const n=t.trail.length;t.trail.forEach(([a,b],i)=>{const f=(i+1)/n,[px,py]=S(a,b);x.fillStyle=`rgba(${Math.round(80+175*f)},${Math.round(130+125*f)},255,${0.25+0.6*f})`;x.beginPath();x.arc(px,py,1.5+f*1.5,0,6.283);x.fill()});
+  const [px,py]=S(t.x,t.y);if(Math.hypot(t.x,t.y)>RD.range)return;x.fillStyle='#ffd21f';x.beginPath();x.ellipse(px,py,5,3.5,0,0,6.283);x.fill();
+  if(t.acq){x.strokeStyle='#ffffff';x.lineWidth=1.5;x.beginPath();x.arc(px,py,10,0,6.283);x.stroke();x.beginPath();x.moveTo(px,py);x.lineTo(...S(t.x+(t.vx-0)*0.1-0,t.y+t.vy*0.1));x.stroke();x.fillStyle='#ffffff';x.textAlign='left';x.fillText(t.id,px+12,py-10);x.textAlign='center'}});
+ x.fillStyle='#4fd3de';x.beginPath();x.arc(cx,cy,3,0,6.283);x.fill();
+ const ac=RD.tg.filter(t=>t.acq).map(tdata);c.setAttribute('aria-label','Radar, 6 mile range, '+RD.tg.length+' echoes'+(ac.length?'. '+ac.map(d=>'Target '+d.id+' bearing '+d.bearing+', '+d.range_nm+' miles, CPA '+d.cpa_nm):''))}
+function paintTable(){const tb=$('tgt').tBodies[0];tb.textContent='';RD.tg.filter(t=>t.acq).map(tdata).forEach(d=>{const tr=tb.insertRow();[d.id,d.bearing+'°',d.range_nm,d.cpa_nm,d.tcpa_min,d.cog,d.sog_kn].forEach(v=>tr.insertCell().textContent=v)});
+ if(!tb.rows.length){const tr=tb.insertRow(),td=tr.insertCell();td.colSpan=7;td.textContent='No target acquired';td.style.color='var(--mut)'}
+ $('own').textContent='Own ship '+b3(RD.own.c)+'° · '+RD.own.s.toFixed(1)+' kn'}
+let tick=0;function loop(ts){const dt=RD.last?Math.min(0.25,(ts-RD.last)/1000):0;RD.last=ts;step(dt*RD.fac/3600);if(!$('radar').hidden)paintPPI();if((tick+=dt)>0.5){tick=0;if(!$('radar').hidden)paintTable()}requestAnimationFrame(loop)}
+function view(r){$('radar').hidden=!r;$('sv').hidden=r;$('capBox').hidden=r;$('tLook').setAttribute('aria-pressed',!r);$('tRad').setAttribute('aria-pressed',r);if(r){paintPPI();paintTable()}}
+$('tLook').onclick=()=>view(false);$('tRad').onclick=()=>view(true);
+$('cP').onclick=()=>{RD.own.c=(RD.own.c+350)%360;paintTable()};$('cS').onclick=()=>{RD.own.c=(RD.own.c+10)%360;paintTable()};
+$('spD').onclick=()=>{RD.own.s=Math.max(0,RD.own.s-2);paintTable()};$('spU').onclick=()=>{RD.own.s=Math.min(16,RD.own.s+2);paintTable()};
+$('ppi').addEventListener('click',e=>{const c=$('ppi'),r=c.getBoundingClientRect(),W=c.width,k=(W/2-24)/RD.range,mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*W/r.height;
+ let best=null,bd=18;RD.tg.forEach(t=>{const d=Math.hypot(W/2+t.x*k-mx,W/2-t.y*k-my);if(d<bd){bd=d;best=t}});if(best){best.acq=!best.acq;paintTable();paintPPI()}});
+radarSet('night');requestAnimationFrame(loop);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flash(seq){clearTimeout(timer);let i=0;
+ const set=o=>{const g=$('glow'),l=$('lamp');if(!g)return;l.setAttribute('opacity',o?1:0);g.setAttribute('opacity',o?(cur.view==='day'?.5:.35):0)};
+ if(still){set(1);return}
+ const step=()=>{set(i%2===0);timer=setTimeout(()=>{i=(i+1)%seq.length;step()},seq[i]*1000)};step()}
+$('vDay').onclick=()=>{cur.view='day';draw()};$('vNight').onclick=()=>{cur.view='night';draw()};
+draw();
+
+
+/* ---------- MAVI conversation (ECADEMY). Brain: Supabase function "mavi" (Claude Haiku). Voice: Kokoro, Lewis 60 + George 40, on this device. ---------- */
+const SB_URL='https://eazrfhrbhftskcrffjun.supabase.co';
+const SB_KEY='sb_publishable_i1yPRozADgoCxDsU676f_A_bISeo-4I';   // publishable key: safe in the browser
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const SCEN_VIEW={night:'night',casual:'night',free:'night',buys:'night',radar:'night'};
+let scen='casual',hist=[],started=false,busy=false,muted=false,allowed=false;
+const log=$('log'),status=s=>$('status').textContent=s;
+function bubble(role,text){const d=document.createElement('div');d.className='m '+(role==='assistant'?'a':'u');
+ const s=document.createElement('small');s.textContent=role==='assistant'?'MAVI':'You';d.append(s,document.createTextNode(text));log.append(d);log.scrollTop=log.scrollHeight;return d}
+
+/* tools MAVI may use on this screen */
+const EXEC={
+ show_mark:i=>{if(!MARKS[i.mark])throw new Error('unknown mark');view(false);cur={kind:'mark',mark:i.mark,view:i.view==='day'?'day':'night',region:i.region==='B'?'B':'A',reveal:true};draw();const m=markData();return{shown:m.n,light:m.c,view:cur.view}},
+ show_vessel:i=>{if(!VES[i.vessel])throw new Error('unknown vessel');view(false);cur={kind:'vessel',vessel:i.vessel,aspect:['ahead','starboard','port','astern'].includes(i.aspect)?i.aspect:'starboard',view:i.view==='day'?'day':'night',making_way:i.making_way!==false,reveal:i.reveal!==false};draw();const v=VES[i.vessel];return{shown:v.n,rule:v.r,lights:v.c,shapes:v.sh,aspect:cur.aspect,revealed:cur.reveal}},
+ get_radar:()=>({own_course:b3(RD.own.c),own_speed_kn:RD.own.s,range_scale_nm:RD.range,display:'north up, relative motion',targets:RD.tg.map(tdata)}),
+ show_radar:()=>{view(true);return{ok:true}},
+ acquire_target:i=>{const t=RD.tg.find(t=>t.id===String(i.id));if(!t)throw new Error('no such target');t.acq=true;view(true);return tdata(t)}
+};
+
+async function brain(){const r=await sb.functions.invoke('mavi',{body:{scen,messages:hist.slice(-40).map(({role,content})=>({role,content}))}});
+ if(r.error){let m='MAVI could not be reached. Check your connection.';try{const j=await r.error.context.json();if(j.message)m=j.message}catch(_){}throw new Error(m)}
+ return r.data}
+async function ask(){const base=hist.length;busy=true;status('MAVI is thinking…');let said='';
+ try{for(let loop=0;loop<5;loop++){
+   const d=await brain();const blocks=d.content||[];hist.push({role:'assistant',content:blocks});
+   const text=blocks.filter(b=>b.type==='text').map(b=>b.text).join(' ').trim();if(text){said+=(said?' ':'')+text;bubble('assistant',text)}
+   const uses=blocks.filter(b=>b.type==='tool_use');if(!uses.length||d.stop_reason!=='tool_use')break;
+   hist.push({role:'user',content:uses.map(u=>{let out;try{out=JSON.stringify(EXEC[u.name]?EXEC[u.name](u.input||{}):{error:'unknown tool'})}catch(e){out=JSON.stringify({error:String(e.message||e)})}return{type:'tool_result',tool_use_id:u.id,content:out}})})}
+  if(said){status(muted?'Your turn.':'MAVI is speaking…');await say(said)}
+  status('Your turn. Tap the mic or press the space bar.')}
+ catch(e){bubble('assistant',e.message);status('Try again.');hist.length=Math.max(1,base-(typeof hist[base-1]?.content==='string'&&base>1?1:0))}
+ busy=false;if(hands&&started&&!muted)listen()}
+async function send(text){text=(text||'').trim();if(!text||busy)return;$('txt').value='';stopVoice();bubble('user',text);hist.push({role:'user',content:text});await ask()}
+async function start(){if(!allowed)return;started=true;hist=[{role:'user',content:'(The student has just come up to the bridge. Greet them warmly in one or two short sentences, introduce yourself as MAVI, and ask their name and how they are doing. Do not start the scenario or ask any test question yet. Over the next one or two turns, chat briefly, ask if they are ready, and only start the scenario when they say they are.)'}];log.textContent='';
+ radarSet(scen);view(scen==='radar');cur={kind:'mark',mark:'east',view:SCEN_VIEW[scen],region:'A',reveal:false};draw();$('mic').textContent='🎙';$('mic').setAttribute('aria-label','Talk to MAVI');warmVoice();await ask()}
+
+/* ---------- voice: Kokoro on this device, with the device voice as a stand-in ---------- */
+let tts=null,voiceState='idle',audio=null,speakId=0;const SS=window.speechSynthesis;
+const LEWIS='https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/bm_lewis.bin';
+async function warmVoice(){if(voiceState!=='idle')return;voiceState='loading';$('vstat').textContent='Loading MAVI voice…';
+ try{const mv=await fetch('assets/mavi/mavi_voice.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});   // Lewis 60% + George 40%
+  try{const c=await caches.open('kokoro-voices');await c.put(LEWIS,new Response(mv,{headers:{'Content-Type':'application/octet-stream'}}))}catch(_){}
+  const {KokoroTTS}=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js');
+  tts=await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p.status==='progress'&&p.total)$('vstat').textContent='Loading MAVI voice… '+Math.round(p.loaded/p.total*100)+'%'}});
+  voiceState='ready';$('vstat').textContent='MAVI voice ready'}
+ catch(e){voiceState='failed';$('vstat').textContent='Using this device\'s voice'}}
+const sentences=t=>t.match(/[^.!?]+[.!?]*\s*/g)||[t];
+function stopVoice(){speakId++;try{audio&&audio.pause()}catch(_){}SS?.cancel()}
+async function say(text){if(muted||!text)return;const id=++speakId;
+ if(tts){const parts=sentences(text).map(s=>s.trim()).filter(Boolean);let next=tts.generate(parts[0],{voice:'bm_lewis',speed:1});
+  for(let i=0;i<parts.length;i++){let a;try{a=await next}catch(_){break}if(id!==speakId)return;if(i+1<parts.length)next=tts.generate(parts[i+1],{voice:'bm_lewis',speed:1});
+   await new Promise(res=>{audio=new Audio(URL.createObjectURL(a.toBlob()));audio.onended=audio.onerror=res;audio.play().catch(res)});if(id!==speakId)return}
+  return}
+ if(!SS)return;const v=SS.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(/en-PH/i.test(b.lang)-/en-PH/i.test(a.lang))||(/male|james|david|george|daniel/i.test(b.name)-/male|james|david|george|daniel/i.test(a.name)))[0];
+ await new Promise(res=>{const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}u.pitch=.9;u.onend=u.onerror=res;SS.speak(u)})}
+
+/* ---------- listening: the browser's own speech recognition ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false,hands=false,heard='';
+function listen(){if(!SR){$('txt').focus();status('Voice input works in Chrome, Edge and Android. You can type instead.');return}
+ if(listening)return;stopVoice();heard='';$('txt').value='';rec=new SR();rec.lang='en-PH';rec.interimResults=true;rec.continuous=false;
+ rec.onresult=e=>{let fin='',part='';for(const r of e.results)(r.isFinal?(fin+=r[0].transcript):(part+=r[0].transcript));heard=fin;$('txt').value=(fin+' '+part).trim()};
+ rec.onerror=e=>{if(e.error==='not-allowed'){hands=false;$('hands').setAttribute('aria-pressed',false);status('Microphone not allowed. You can type instead.')}};
+ rec.onend=()=>{listening=false;$('mic').classList.remove('on');const t=($('txt').value||heard).trim();if(t)send(t);else if(hands&&!busy)status('Hands-free: say something, or tap the mic.')};
+ try{rec.start();listening=true;$('mic').classList.add('on');status('Listening… just pause when you are done.')}catch(_){}}
+$('mic').onclick=()=>{if(!started){start();return}if(listening){rec?.stop();return}listen()};
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!/^(INPUT|SELECT|BUTTON|TEXTAREA|A)$/.test(document.activeElement?.tagName||'')){e.preventDefault();$('mic').click()}});
+$('txt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!started){start();return}send($('txt').value)}});
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);if(muted)stopVoice()};
+$('hands').onclick=()=>{hands=!hands;$('hands').setAttribute('aria-pressed',hands);if(hands&&started&&!busy)listen()};
+$('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;scen=b.dataset.s;$('scen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));stopVoice();if(started)start()});
+
+/* ---------- owner check ---------- */
+(async()=>{const {data:{session}}=await sb.auth.getSession();
+ if(!session){status('Please sign in to ECADEMY first.');$('mic').disabled=true;return}
+ const {data}=await sb.rpc('my_status');if(!data||!data.admin){status('MAVI is not open to students yet.');$('mic').disabled=true;return}
+ allowed=true;status('Press ▶ to start, then talk to MAVI.');warmVoice()})();
+
+}
+</script>
+</body>
+</html>
