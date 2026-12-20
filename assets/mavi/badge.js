@@ -11,7 +11,7 @@
   function token(){ try { var s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s && s.access_token && (!s.expires_at || s.expires_at * 1000 > Date.now() + 5000)) return s.access_token; } catch (_) {} return null; }
   function draw(online, why){
     if (!el){
-      el = document.createElement('a'); el.href = 'mavi.html'; el.id = 'maviBadge';
+      el = document.createElement('a'); el.href = 'mavi'; el.id = 'maviBadge';
       el.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483000;width:56px;height:56px;border-radius:50%;background:#0b2340;border:2px solid #4fd3de;color:#e6f0f8;display:flex;align-items:center;justify-content:center;font:700 15px/1 system-ui,sans-serif;letter-spacing:.5px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)';
       el.innerHTML = 'MAVI<span style="position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;border:2px solid #0b2340"></span>';
       document.body.appendChild(el);
