@@ -3090,7 +3090,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       if(!currentApp || !frame.src || frame.src === 'about:blank') return; window.open(frame.src, '_blank');
     });
     window.ecademyOpenApp = function(k, s){ return openApp(k, s); };
-    const COLREG_VER = '2b198076';   // changes whenever colreg.html changes, so the lesson window never shows an old copy
+    const COLREG_VER = '7cf296de';   // changes whenever colreg.html changes, so the lesson window never shows an old copy
     function openApp(key, start){
       const app = APPS[key]; if(!app) return false;
       document.querySelector('.app-crumb .hide-sm').textContent = (app.crumb || 'Second Officer · Navigational Equipment ·').replace(/\s*·\s*$/, '');
