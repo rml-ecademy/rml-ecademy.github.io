@@ -1,0 +1,417 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ECADEMY · Aneroid Barometer</title>
+<style>
+:root{--ink:#10233a;--ink2:#2a3d55;--mute:#5b6e84;--rule:#d3deea;--tint:#eef3f8;--ok:#0f7a4d;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbeceb;--navy:#0a2a7a;--dark:#0c1520;--dark2:#152232}
+*{box-sizing:border-box}html,body{margin:0}body{background:#fff;color:var(--ink);font:16.5px/1.6 "Albert Sans","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:20px 20px 70px}
+header.top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}header.top h1{font-size:1.45rem;margin:0;letter-spacing:-.02em}header.top span{color:var(--mute);font-size:.92rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}.tabs button{font:inherit;font-size:.86rem;font-weight:600;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px 7px 8px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.tabs button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--tint);font-size:.76rem}.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}.tabs button.on b{background:#fff;color:var(--navy)}
+h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 2px}h2 span{display:block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:4px}
+.sub{color:var(--ink2);font-size:1.05rem;margin:0 0 18px}h3{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:22px}li{margin-bottom:5px}.mute{color:var(--mute);font-size:.9rem}
+figure{margin:16px 0 6px;border:1px solid var(--rule);border-radius:12px;padding:12px;background:#fff}figure svg,figure img{display:block;width:100%;height:auto;border-radius:8px}figcaption{font-size:.88rem;color:var(--mute);margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+.fx{background:var(--tint);border-left:3px solid var(--ink);padding:12px 16px;font-weight:600}.fx div{padding:3px 0}.fx div+div{border-top:1px dashed #c5d2e0}
+table{border-collapse:collapse;margin:8px 0 14px;font-size:.95rem;width:100%}th,td{border:1px solid var(--rule);padding:6px 12px;text-align:left;vertical-align:top}th{background:var(--tint)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.like{background:#fff8e6;border-left:3px solid #c98a00;padding:12px 16px;margin:10px 0}.like p{margin:0}
+.warn{background:var(--badbg);border-left:3px solid var(--bad);padding:12px 16px;margin:10px 0}
+.good{background:var(--okbg);border-left:3px solid var(--ok);padding:12px 16px;margin:10px 0}
+.scene{background:var(--dark);color:#dfe8f3;border-radius:12px;padding:18px 20px;margin:0 0 16px}.scene b{color:#fff}.scene .t{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#8fa6bf;font-weight:700;margin-bottom:6px}
+.wd{margin:0;display:grid;grid-template-columns:minmax(130px,max-content) 1fr;gap:8px 16px}.wd dt{font-weight:800}.wd dd{margin:0}
+.nav2{display:flex;gap:8px;margin-top:26px}.nav2 button,.btn{font:inherit;font-weight:700;font-size:.92rem;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:8px 16px;cursor:pointer}.nav2 button:first-child,.btn.ghost{background:#fff;color:var(--navy)}
+.src{font-size:.92rem}.src li{margin-bottom:8px}
+/* simulator box: dark, like the equipment trainers */
+.sim{background:var(--dark);border-radius:14px;padding:14px;color:#dfe8f3;margin:10px 0 18px}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.simgrid{grid-template-columns:1fr}}
+.dialbox{background:radial-gradient(ellipse at 50% 30%,#2a2219 0%,#17120d 70%);border-radius:10px;display:grid;place-items:center;padding:8px;position:relative}
+#baro{width:100%;max-width:470px;aspect-ratio:1/1;touch-action:none;cursor:grab}
+.ctrl{background:var(--dark2);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.ctrl label{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#8fa6bf;font-weight:700;margin:10px 0 4px}
+.ctrl select,.ctrl input[type=number]{font:inherit;width:100%;background:#0c1520;color:#fff;border:1px solid #33465c;border-radius:7px;padding:7px 9px}
+.row{display:flex;gap:6px;flex-wrap:wrap}.sbtn{font:inherit;font-size:.86rem;font-weight:700;border:1px solid #3a5372;background:#1d3048;color:#e7f0fa;border-radius:7px;padding:7px 11px;cursor:pointer}.sbtn:hover{background:#26405f}.sbtn.pri{background:#c9a24a;border-color:#c9a24a;color:#1a1206}
+.clock{font:700 1.5rem/1 ui-monospace,Consolas,monospace;color:#fff;letter-spacing:.04em}.clock small{font:600 .75rem system-ui;color:#8fa6bf;letter-spacing:.08em;display:block;margin-top:4px}
+#bgraph{width:100%;height:150px;display:block;background:#f3efe3;border-radius:6px;margin-top:6px}
+.hint{font-size:.84rem;color:#9fb3c8;margin-top:8px}
+.task{background:#fff;color:var(--ink);border-radius:10px;padding:14px 16px;margin-top:14px}
+.task h4{margin:0 0 6px;font-size:1rem}.task .q{margin:0 0 8px}
+.task input[type=number]{font:inherit;width:130px;border:1px solid var(--rule);border-radius:7px;padding:6px 8px}
+.task .fb{margin-top:8px;font-weight:700}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.steps span{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#e3e9f1;color:#41536a}.steps span.on{background:var(--navy);color:#fff}.steps span.done{background:var(--ok);color:#fff}
+.opts label{display:block;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;margin:5px 0;cursor:pointer}.opts input{margin-right:8px}
+.score{font-size:1.5rem;font-weight:800}
+@media print{.noprint,.sim .ctrl,.tabs{display:none!important}section.lesson{display:block!important}.sim{background:#fff;color:#000}}
+</style></head><body><div class="wrap">
+<header class="top"><h1>Aneroid Barometer</h1><span>Lesson, then Simulator · reading, setting hand, corrections, pressure tendency</span></header>
+<nav class="tabs noprint" id="tabs"><button data-l="scene"><b>1</b>The situation</button><button data-l="what"><b>2</b>What and why</button><button data-l="how"><b>3</b>How it works</button><button data-l="read"><b>4</b>Reading it</button><button data-l="corr"><b>5</b>Corrections</button><button data-l="trend"><b>6</b>Pressure tendency</button><button data-l="sim"><b>7</b>Simulator and graded exercise</button><button data-l="mist"><b>8</b>Mistakes and a real accident</button><button data-l="src"><b>9</b>Sources</button></nav>
+
+<!-- 1 -->
+<section class="lesson" id="L-scene" hidden><h2><span>Topic 1 of 9</span>The Situation</h2><p class="sub">Why one small brass instrument still matters on a modern bridge</p>
+<div class="scene"><div class="t">On watch · 0400–0800 · South China Sea, August</div>
+<p>You take over the morning watch. The weather looks fine. The weather fax from yesterday shows no warning near you.</p>
+<p>At 0400 you tap the barometer and read <b>1004.0 hPa</b>. You set the brass setting hand over the pointer.</p>
+<p>At 0700 you tap it again. The black pointer is now <b>4.5 hPa below</b> the setting hand. In the same three hours, the pressure should normally have <b>risen</b>, because in the tropics it rises every morning towards about 1000 local time.</p>
+<p><b>What does this tell you, and what do you do?</b> By the end of this lesson you will know.</p></div>
+<p>The barometer is the only instrument on board that measures the weather <b>right where your ship is, right now</b>. A forecast can be hours old. The barometer is not.</p>
+<div class="like"><p><b>Think of it like this:</b> the forecast is a letter from the weather office. It was written some hours ago. The barometer is your own eyes. When the two do not agree, believe your own eyes and find out why.</p></div>
+</section>
+
+<!-- 2 -->
+<section class="lesson" id="L-what" hidden><h2><span>Topic 2 of 9</span>What It Is and Why It Is Needed</h2><p class="sub">Definition, use on board and limitations</p>
+<figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/German_Schatz_compensated_precision_marine_barometer_second_half_of_the_20th_century.jpg/960px-German_Schatz_compensated_precision_marine_barometer_second_half_of_the_20th_century.jpg" alt="A brass marine precision aneroid barometer with a setting hand" loading="lazy"><figcaption><b>A ship’s compensated precision aneroid barometer.</b> Brass case, white dial, black pointer, and a brass setting hand turned by the knob in the centre of the glass. <span>Photo: R. Henrik Nilsson, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span></figcaption></figure>
+<h3>Definition</h3>
+<p>An <b>aneroid barometer</b> measures the pressure of the air. “Aneroid” means <b>without liquid</b>: it has no mercury. Inside is a thin metal box (a <b>capsule</b>) with most of the air taken out. When the air pressure goes up, the capsule is squeezed. When it goes down, the capsule opens a little. Levers make this tiny movement big enough to turn a pointer on the dial.</p>
+<p>Air pressure is given in <b>hectopascals (hPa)</b>. One hectopascal is the same as one <b>millibar (mb)</b>. Many old dials also have a scale in millimetres or inches of mercury.</p>
+<h3>Why it is needed on a ship</h3>
+<ul><li><b>To see bad weather coming.</b> A falling barometer means low pressure is coming nearer: more wind, more sea, maybe rain.</li>
+<li><b>To check the forecast.</b> If the forecast says “fine” but the barometer keeps falling, the forecast may be old or wrong.</li>
+<li><b>For tropical revolving storms (typhoons, hurricanes).</b> An unusual fall in pressure is one of the first warnings.</li>
+<li><b>For the deck log and weather reports.</b> Pressure is written in the log every watch. Ships in the Voluntary Observing Ship (VOS) scheme send it to weather offices, which use it to make the forecasts.</li></ul>
+<p class="mute">The WMO guide lists a precision aneroid, dial aneroid or digital barometer as standard weather equipment for observing ships.</p>
+<h3>Where it is fitted</h3>
+<ul><li>In the wheelhouse or chart room, screwed firmly to a bulkhead.</li>
+<li>Where vibration and the ship’s movement affect it least, as near the ship’s centre of flotation as possible.</li>
+<li>Away from heaters, sun through the windows and air-conditioning outlets. Wind blowing through an open door can also change the reading for a moment.</li></ul>
+<h3>Limitations</h3>
+<dl class="wd"><dt>Index error</dt><dd>The capsule is not perfectly elastic, so with time the barometer reads a little high or low. It must be compared with a standard and a correction written on a card.</dd>
+<dt>Sticking</dt><dd>The levers have a little friction, so the pointer can stop a little before the true value. A gentle tap frees it.</dd>
+<dt>Height</dt><dd>It shows the pressure at the bridge, not at sea level. The bridge is high up, where the pressure is lower. A correction is needed.</dd>
+<dt>Ship’s motion</dt><dd>Rolling, pitching and gusts make the pointer move up and down. Take the average.</dd>
+<dt>One number is not enough</dt><dd>A single reading tells you little. The <b>change over time</b> (the tendency) is what warns you.</dd></dl>
+</section>
+
+<!-- 3 -->
+<section class="lesson" id="L-how" hidden><h2><span>Topic 3 of 9</span>How It Works Inside</h2><p class="sub">From a squeezed capsule to a moving pointer</p>
+<figure><svg viewBox="0 0 900 430" role="img" aria-label="Inside an aneroid barometer: vacuum capsule stack, spring, lever, chain, pointer" font-family="Arial,Helvetica,sans-serif">
+<defs><linearGradient id="cap" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9dde2"/><stop offset=".5" stop-color="#a9b0b8"/><stop offset="1" stop-color="#7d858e"/></linearGradient><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".5" stop-color="#d9b866"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient></defs>
+<rect width="900" height="430" fill="#f6f8fb"/>
+<rect x="70" y="370" width="420" height="16" fill="url(#br)"/><text x="280" y="408" font-size="13" text-anchor="middle" fill="#3d4f63">Base plate (fixed to the case)</text>
+<g id="stack"><rect x="160" y="330" width="240" height="40" rx="6" fill="url(#cap)" stroke="#555"/><path d="M160 340 h240 M160 350 h240 M160 360 h240" stroke="#6b737c" stroke-width="1.2"/>
+<rect x="160" y="285" width="240" height="40" rx="6" fill="url(#cap)" stroke="#555"/><path d="M160 295 h240 M160 305 h240 M160 315 h240" stroke="#6b737c" stroke-width="1.2"/></g>
+<rect x="270" y="250" width="20" height="36" fill="#666"/>
+<path d="M280 250 C 280 230, 280 225, 300 220 L 560 170" stroke="#333" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M560 110 v120" stroke="#888" stroke-width="5"/><circle cx="560" cy="170" r="9" fill="#333"/>
+<path d="M300 220 Q 230 170 290 120 Q 350 70 300 40" stroke="#b07a2a" stroke-width="6" fill="none"/>
+<path d="M560 170 L 640 150" stroke="#333" stroke-width="5"/><path d="M640 150 C 680 150, 700 120, 700 100" stroke="#555" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+<circle cx="720" cy="100" r="22" fill="#dfe3e8" stroke="#555" stroke-width="2"/><circle cx="720" cy="100" r="5" fill="#333"/>
+<path d="M720 100 L 720 22" stroke="#111" stroke-width="4"/><path d="M714 30 L720 14 L726 30z" fill="#111"/>
+<path d="M742 100 C 760 90, 760 120, 740 116" stroke="#555" stroke-width="1.5" fill="none"/>
+<g font-size="14" fill="#14213d" font-weight="700">
+<line x1="160" y1="305" x2="70" y2="250" stroke="#c0392b" stroke-width="2"/><text x="70" y="240" text-anchor="middle">1 · Vacuum capsules</text>
+<line x1="300" y1="70" x2="180" y2="50" stroke="#c0392b" stroke-width="2"/><text x="175" y="45" text-anchor="end">2 · Strong spring</text>
+<line x1="450" y1="196" x2="470" y2="250" stroke="#c0392b" stroke-width="2"/><text x="470" y="270" text-anchor="middle">3 · Lever</text>
+<line x1="690" y1="125" x2="640" y2="230" stroke="#c0392b" stroke-width="2"/><text x="640" y="250" text-anchor="middle">4 · Fine chain on a spindle</text>
+<line x1="750" y1="110" x2="810" y2="190" stroke="#c0392b" stroke-width="2"/><text x="810" y="210" text-anchor="middle">5 · Hairspring</text>
+<line x1="726" y1="30" x2="800" y2="40" stroke="#c0392b" stroke-width="2"/><text x="805" y="45">6 · Pointer</text></g>
+<g font-size="12.5" fill="#3d4f63"><text x="610" y="320">Pressure UP → capsules squeezed → pointer turns clockwise</text><text x="610" y="342">Pressure DOWN → spring opens capsules → anticlockwise</text></g>
+</svg><figcaption>Simplified drawing of the mechanism. In a real barometer the parts are small and sit behind the dial. Some types also have a temperature-compensating link, which is why the dial may say “compensated”.</figcaption></figure>
+<h3>Step by step</h3>
+<ol><li><b>The capsules.</b> Thin, round metal boxes with wavy (corrugated) faces. Most of the air inside has been taken out.</li>
+<li><b>The spring.</b> Without it, the air outside would crush the empty capsules flat. The spring holds them open.</li>
+<li><b>Air pressure pushes.</b> More pressure squeezes the capsules a tiny bit, often less than a millimetre over the whole scale.</li>
+<li><b>The lever and chain magnify it.</b> The lever moves the chain, and the chain turns the spindle of the pointer.</li>
+<li><b>The hairspring</b> keeps the chain tight so the pointer does not wobble loose.</li>
+<li><b>The pointer</b> shows the pressure on the dial.</li></ol>
+<div class="like"><p><b>Think of it like this:</b> squeeze an empty plastic water bottle with the cap closed. Press harder and it gets smaller. Let go and it springs back. The barometer capsule does the same, only very slightly, and the levers make you see it.</p></div>
+<h3>The two hands on the dial</h3>
+<dl class="wd"><dt>Black pointer</dt><dd>Moved by the capsules. It shows the pressure now.</dd><dt>Brass setting hand</dt><dd>Moved only by you, with the knob in the centre of the glass. You put it over the black pointer when you read. Next time you look, the gap between them shows at once how much the pressure has risen or fallen.</dd></dl>
+</section>
+
+<!-- 4 -->
+<section class="lesson" id="L-read" hidden><h2><span>Topic 4 of 9</span>Reading the Barometer Correctly</h2><p class="sub">Tap, look straight, read, set</p>
+<h3>The procedure</h3>
+<ol><li><b>Read it last.</b> When you make a full weather observation, take the pressure reading last, after the other items.</li>
+<li><b>Tap gently.</b> Tap the glass lightly with your fingertip, just before you read. This frees the levers so the pointer moves to its true place. Tap softly: a hard knock can shift the pointer and add an error of its own.</li>
+<li><b>Put your eye in line.</b> Look straight at the pointer, not from the side. Looking from the side makes the pointer seem to sit over a different mark (this is called <b>parallax</b>).</li>
+<li><b>Read to one tenth.</b> Count the big numbers, then the small marks. On a dial marked every 1 hPa, judge the tenth between two marks.</li>
+<li><b>Look at the setting hand first</b>, before you move it: the gap tells you the change since the last reading.</li>
+<li><b>Set the setting hand</b> over the black pointer, ready for next time.</li>
+<li><b>Write it down</b> with the time, then apply the corrections (Topic 5).</li></ol>
+<h3>Worked example</h3>
+<div class="fx"><div>Big numbers on the dial: 1000, 1010, 1020. Small marks: every 1 hPa.</div><div>The pointer is past 1010 by 3 small marks, and a little less than half way to the fourth.</div><div>Reading = 1010 + 3 + 0.4 = <b>1013.4 hPa</b></div><div>Setting hand from last watch is on 1015.0. Change = 1013.4 − 1015.0 = <b>−1.6 hPa</b> (a fall)</div></div>
+<div class="warn"><b>Words on the dial:</b> some barometers have words like “Rain”, “Change” or “Fair”. Do not trust them. A pressure of 1005 hPa is normal in some seas and low in others. The <b>trend</b> tells you much more than the words.</div>
+</section>
+
+<!-- 5 -->
+<section class="lesson" id="L-corr" hidden><h2><span>Topic 5 of 9</span>Corrections: from the Dial to Sea-Level Pressure</h2><p class="sub">Weather maps and reports use pressure at sea level, so the reading must be corrected</p>
+<h3>Correction 1 · The correction card (index error)</h3>
+<p>The barometer is compared with an accurate standard, usually by a <b>Port Meteorological Officer (PMO)</b> when the ship is in port. The difference is written on a card or sticker next to the barometer, for example “<b>Correction +0.4 hPa</b>”. You <b>add</b> it to every reading, with its sign. A minus sign means you subtract.</p>
+<p class="mute">The NOAA observing handbook asks for the barometer to be checked by a PMO every three months. Your company may set its own period in its maintenance plan.</p>
+<p>On some ships the barometer is already adjusted to read sea-level pressure, and the card says so. Then you only apply the card. Always read the card first.</p>
+<h3>Correction 2 · Height above sea level</h3>
+<p>Pressure gets lower as you go up. Near sea level it drops by about <b>1 hPa for every 8 m</b> of height. A barometer on a bridge 20 m above the sea reads about 2.5 hPa <b>less</b> than the pressure at the sea surface. So you <b>add</b> a height correction.</p>
+<p>The ship’s barometer correction table gives the value for the height and the air temperature. This simulator uses the formula that such tables are based on:</p>
+<div class="fx"><div>Height correction (hPa) ≈ p × h ÷ (29.27 × T)</div><div>p = the reading after the card correction (hPa) · h = barometer height above the waterline (m) · T = air temperature in kelvin (°C + 273)</div></div>
+<p class="mute">Check: 1013 hPa at 9.1 m and 0 °C gives 1013 × 9.1 ÷ (29.27 × 273) = 1.15, about 1.2 hPa. The NOAA observing handbook table gives 1.2 hPa for the same height and temperature.</p>
+<div class="warn"><b>The height changes with the draft.</b> A bulk carrier in ballast floats much higher than when loaded. The bridge can be several metres higher above the water. Use the height for today’s draft, not a number from a different voyage.</div>
+<h3>Worked example</h3>
+<div class="fx"><div>Tapped reading: 1006.4 hPa · Card: correction +0.4 hPa</div><div>Step 1 · Card: 1006.4 + 0.4 = 1006.8 hPa</div><div>Step 2 · Height: barometer 22 m above the waterline, air 28 °C (301 K)</div><div>1006.8 × 22 ÷ (29.27 × 301) = 22149.6 ÷ 8810.3 = 2.51 → +2.5 hPa</div><div>Sea-level pressure = 1006.8 + 2.5 = <b>1009.3 hPa</b></div></div>
+<h3>Remember this</h3><ul><li>Card first, then height.</li><li>Higher barometer → bigger correction. Colder air → bigger correction.</li><li>The change over 3 hours does not need the height correction, because the height stays the same.</li></ul>
+</section>
+
+<!-- 6 -->
+<section class="lesson" id="L-trend" hidden><h2><span>Topic 6 of 9</span>Pressure Tendency: the Trend Is the Warning</h2><p class="sub">How fast and in which way the pressure changes</p>
+<p>The <b>pressure tendency</b> is how much the pressure changed in the <b>3 hours</b> before the observation, and how it changed (steady, up, down, up then down). The setting hand and the barograph show you this.</p>
+<h3>Words used in forecasts for a 3-hour change (Met Office)</h3>
+<table><tr><th>Change in the last 3 hours</th><th>Word used</th></tr><tr><td class="n">less than 0.1 hPa</td><td>Steady</td></tr><tr><td class="n">0.1 to 1.5 hPa</td><td>Rising slowly / falling slowly</td></tr><tr><td class="n">1.6 to 3.5 hPa</td><td>Rising / falling</td></tr><tr><td class="n">3.6 to 6.0 hPa</td><td>Rising quickly / falling quickly</td></tr><tr><td class="n">more than 6.0 hPa</td><td>Rising very rapidly / falling very rapidly</td></tr></table>
+<h3>The tropics: the barometer “breathes” twice a day</h3>
+<p>Near the equator the pressure goes up and down by itself every day, like a tide in the air. It is highest at about <b>1000 and 2200</b> local time and lowest at about <b>0400 and 1600</b>. The swing is often 1 to 3 hPa.</p>
+<figure><svg viewBox="0 0 900 260" role="img" aria-label="Daily pressure wave in the tropics with highs near 10 and 22 and lows near 04 and 16 local time" font-family="Arial,Helvetica,sans-serif"><rect width="900" height="260" fill="#f6f8fb"/>
+<g stroke="#d3deea"><path d="M60 40 H860 M60 100 H860 M60 160 H860 M60 220 H860"/></g>
+<g font-size="12" fill="#5b6e84" text-anchor="middle"><text x="60" y="245">00</text><text x="193" y="245">04</text><text x="260" y="245">06</text><text x="393" y="245">10</text><text x="460" y="245">12</text><text x="593" y="245">16</text><text x="660" y="245">18</text><text x="793" y="245">22</text><text x="860" y="245">24 h</text></g>
+<path id="dw" fill="none" stroke="#0a2a7a" stroke-width="3"/>
+<g font-size="13" font-weight="700" fill="#0f7a4d" text-anchor="middle"><text x="393" y="52">HIGH ≈ 1000</text><text x="793" y="52">HIGH ≈ 2200</text></g><g font-size="13" font-weight="700" fill="#b3261e" text-anchor="middle"><text x="193" y="210">LOW ≈ 0400</text><text x="593" y="210">LOW ≈ 1600</text></g>
+<text x="66" y="30" font-size="12" fill="#5b6e84">pressure</text></svg>
+<figcaption>The normal daily wave in the tropics (simplified). A fall between 1000 and 1600 can be completely normal.</figcaption></figure>
+<p>So in the tropics, a 3-hour fall can be only this daily wave. Two good checks:</p>
+<ol><li><b>Compare with the same time yesterday</b> (the 24-hour change). The daily wave cancels out, and what is left is the real change in the weather.</li>
+<li><b>Compare with the normal pressure</b> for that sea and month (from the Sailing Directions or climate tables). Bowditch gives an example for the South China Sea in August: a mean of about 1005 mb. A reading below about 1003 mb should alert you, and below 1000 mb it is rare.</li></ol>
+<div class="warn"><b>If the pressure falls at the time it should be rising</b> (for example between 0400 and 1000), the daily wave cannot explain it. Treat it as a warning.</div>
+<h3>How the barometer behaves as a tropical storm comes nearer (Bowditch)</h3>
+<ol><li>Far away (500 to 1000 miles): the barometer looks restless and pumps up and down a little.</li><li>Then a long, slow fall begins. At first it only seems to change the normal daily wave.</li><li>As the storm comes nearer, it falls faster and the daily wave is lost.</li><li>Close to the centre, it falls very steeply. In the eye of a strong storm it can be 50 to 70 hPa below normal.</li></ol>
+<div class="good"><b>Back to the situation in Topic 1:</b> from 0400 to 0700 the pressure fell 4.5 hPa while the daily wave should have raised it. That is “falling quickly”, at the wrong time of day, and 1004 hPa was already a little below the August mean. Tell the Master. Check the latest tropical cyclone warnings (NAVTEX, SafetyNET, weather fax). Watch the wind direction to find the bearing of the centre (Buys Ballot’s law), and read the barometer at least every hour.</div>
+</section>
+
+<!-- 7 -->
+<section class="lesson" id="L-sim" hidden><h2><span>Topic 7 of 9</span>Simulator and Graded Exercise</h2><p class="sub">Use the barometer like on the bridge: tap, read, set the hand, correct, judge the trend</p>
+<div class="sim">
+<div class="simgrid">
+<div class="dialbox"><canvas id="baro" width="940" height="940" aria-label="Aneroid barometer"></canvas></div>
+<div class="ctrl">
+<div class="clock" id="clock">0400<small id="clockSub">SHIP’S TIME</small></div>
+<label>Weather situation</label>
+<select id="scen"><option value="fair">Settled high pressure · mid-latitude</option><option value="front">Depression and cold front coming · mid-latitude</option><option value="trop">Tropics, normal day · daily pressure wave</option><option value="trs">Tropics · tropical storm coming nearer</option></select>
+<label>Time</label>
+<div class="row"><button class="sbtn" data-adv="0.5">+30 min</button><button class="sbtn" data-adv="1">+1 h</button><button class="sbtn" data-adv="3">+3 h</button><button class="sbtn" id="restart">Restart</button></div>
+<label>Barometer</label>
+<div class="row"><button class="sbtn pri" id="tap">Tap the glass</button><button class="sbtn" id="knL" title="Turn knob anticlockwise">◀ Knob</button><button class="sbtn" id="knR" title="Turn knob clockwise">Knob ▶</button></div>
+<div class="hint">Drag on the dial to move the brass setting hand, or use the knob buttons (0.1 hPa each). Hold Shift for 1 hPa.</div>
+<label>Barograph trace · last 24 hours</label>
+<canvas id="bgraph" width="760" height="300"></canvas>
+</div></div>
+
+<div class="task" id="task"></div>
+</div>
+<p class="mute">The pointer in this simulator sticks a little, like a real one, until you tap the glass. Your reading is only correct if you tap first.</p>
+</section>
+
+<!-- 8 -->
+<section class="lesson" id="L-mist" hidden><h2><span>Topic 8 of 9</span>Common Mistakes and a Real Accident</h2><p class="sub">What goes wrong, and what it can cost</p>
+<h3>Common mistakes</h3>
+<table><tr><th>Mistake</th><th>What happens</th><th>Do this instead</th></tr>
+<tr><td>Reading without tapping</td><td>The pointer is stuck a little behind. The reading and the trend are wrong.</td><td>Tap the glass gently, then read.</td></tr>
+<tr><td>Knocking it hard</td><td>The pointer jumps and the reading has a new error.</td><td>A light fingertip tap only.</td></tr>
+<tr><td>Reading from the side</td><td>Parallax: you read the wrong mark.</td><td>Eye straight in front of the pointer.</td></tr>
+<tr><td>Moving the setting hand before looking at it</td><td>The change since last watch is lost.</td><td>First read the gap, then set the hand.</td></tr>
+<tr><td>Forgetting the card correction</td><td>Every reading is out by the index error.</td><td>Apply the card, with its sign, every time.</td></tr>
+<tr><td>Using the wrong height</td><td>The sea-level pressure is wrong, especially between ballast and loaded.</td><td>Use today’s height above the waterline.</td></tr>
+<tr><td>Trusting the words “Fair” or “Rain”</td><td>A wrong idea of the weather.</td><td>Trust the trend, not the words.</td></tr>
+<tr><td>Ignoring the daily wave in the tropics</td><td>A false alarm, or a real fall is missed.</td><td>Compare with the same time yesterday and with the normal pressure for that sea and month.</td></tr>
+<tr><td>Believing an old forecast over a falling barometer</td><td>The ship goes on into weather that is worse than expected.</td><td>When they disagree, tell the Master and get the latest warning.</td></tr></table>
+<h3>Real accident · SS El Faro, 1 October 2015</h3>
+<div class="scene"><div class="t">Con-ro cargo ship · Jacksonville to San Juan · Hurricane Joaquin</div>
+<p>The US cargo ship <b>El Faro</b> sailed from Jacksonville, Florida, for San Juan, Puerto Rico, while Hurricane Joaquin was strengthening near the Bahamas. She sailed close to the storm, lost propulsion, flooded and sank on 1 October 2015. All 33 people on board were lost.</p>
+<p>The voyage data recorder kept the voices on the bridge. In the last hours the chief mate reported the barometer falling: <b>970 mb at 0424, 960 mb at 0445 and 950 mb at 0522</b>. That is about 20 hPa in one hour, the very steep fall that Bowditch describes near the centre of a storm.</p>
+<p>The US National Transportation Safety Board (NTSB) found that one of the safety issues was the use of <b>weather information that was not current</b>. Some of the forecasts the crew used were hours old and placed the storm wrongly.</p></div>
+<div class="good"><b>The lesson for the officer of the watch:</b> the barometer showed what was really happening at the ship. When the barometer and the forecast do not agree, the barometer is telling you something important. Report it to the Master at once, get the newest warnings, and think about changing the route early, while there is still time and sea room.</div>
+<h3>Check yourself</h3>
+<ol><li>Why do you tap the glass before reading? <span class="mute">(to free the levers so the pointer moves to its true place)</span></li><li>What is the brass setting hand for? <span class="mute">(to show the change since the last reading)</span></li><li>Why must you add a height correction? <span class="mute">(pressure is lower higher up, and the bridge is above the sea)</span></li><li>In the tropics the pressure fell 2 hPa between 1000 and 1600. Is that a storm? <span class="mute">(not by itself; compare with the same time yesterday)</span></li></ol>
+</section>
+
+<!-- 9 -->
+<section class="lesson" id="L-src" hidden><h2><span>Topic 9 of 9</span>Sources</h2><p class="sub">Where the facts in this lesson come from</p>
+<ol class="src">
+<li>World Meteorological Organization, <i>Guide to Instruments and Methods of Observation</i> (WMO-No. 8), Part I Chapter 3 “Measurement of atmospheric pressure” and Part II Chapter 4 “Marine observations”. <a href="https://community.wmo.int/node/36986" target="_blank" rel="noopener">community.wmo.int</a></li>
+<li>US National Weather Service, <i>Observing Handbook No. 1, Marine Surface Weather Observations</i> (2010), barometer section and height correction table, pp. 2-39 to 2-44. <a href="https://www.vos.noaa.gov/ObsHB-508/ObservingHandbook1_2010_508_compliant.pdf" target="_blank" rel="noopener">vos.noaa.gov</a></li>
+<li>Bowditch, <i>The American Practical Navigator</i> (2017), Chapter 39 “Tropical Cyclones”, §3909, §3913 and §3914. <a href="https://thenauticalalmanac.com/2017_Bowditch-_American_Practical_Navigator/Volume-_1/12-%20Part%2010-%20Marine%20Meteorology/Chapter%2039-%20Tropical%20Cyclones.pdf" target="_blank" rel="noopener">thenauticalalmanac.com</a></li>
+<li>Met Office, <i>Coast and sea glossary</i>: pressure tendency terms. <a href="https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary" target="_blank" rel="noopener">metoffice.gov.uk</a></li>
+<li>WMO Code Table 0200, characteristic of pressure tendency (codes 0 to 8). <a href="https://www.data.jma.go.jp/gmd/kaiyou/db/vessel_obs/data-report/doc/wmocode_eng.pdf" target="_blank" rel="noopener">JMA copy of WMO code tables</a></li>
+<li>K. Hamilton, “The Daily March of Barometric Pressure in the Tropics”, <i>Atmosphere</i> 15 (2024) 1052: highs near 1000 and 2200 local time. <a href="https://www.mdpi.com/2073-4433/15/9/1052" target="_blank" rel="noopener">mdpi.com</a></li>
+<li>NTSB, <i>Sinking of US Cargo Vessel SS El Faro</i>, Marine Accident Report NTSB/MAR-17/01 (2017). <a href="https://www.nhc.noaa.gov/pdf/ElFaro-NTSB-full.pdf" target="_blank" rel="noopener">nhc.noaa.gov</a></li>
+<li>The Maritime Executive, “NTSB Releases Transcript of El Faro Bridge Audio” (13 Dec 2016): barometer readings 970, 960 and 950 mb. <a href="https://maritime-executive.com/article/ntsb-releases-transcript-of-el-faro-bridge-audio" target="_blank" rel="noopener">maritime-executive.com</a></li>
+<li>Photo: R. Henrik Nilsson, Wikimedia Commons, CC BY 4.0.</li></ol>
+<p class="mute">Training only. Follow your ship’s instruments, its correction card and table, and your company procedures.</p>
+</section>
+
+<p class="nav2 noprint"><button type="button" data-go="-1">Back</button><button type="button" data-go="1">Next</button></p>
+</div>
+<script>
+(function(){
+/* ---------- tabs ---------- */
+var ORDER=['scene','what','how','read','corr','trend','sim','mist','src'], cur=0;
+function show(i){ cur=Math.max(0,Math.min(ORDER.length-1,i)); ORDER.forEach(function(k,j){ document.getElementById('L-'+k).hidden=j!==cur; });
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===ORDER[cur]); });
+  try{history.replaceState(null,'','#'+ORDER[cur]);}catch(e){} window.scrollTo(0,0); if(ORDER[cur]==='sim') drawAll(); }
+document.querySelectorAll('#tabs button').forEach(function(b){ b.onclick=function(){ show(ORDER.indexOf(b.dataset.l)); }; });
+document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ show(cur+(+b.dataset.go)); }; });
+
+/* daily-wave drawing in Topic 6 */
+(function(){ var d='',x,y; for(var h=0;h<=24;h+=0.25){ x=60+h*800/24; y=130-70*Math.cos(2*Math.PI*(h-10)/12); d+=(h?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); } document.getElementById('dw').setAttribute('d',d); })();
+
+/* ---------- pressure models (hours from scenario start) ---------- */
+var S2=function(clock,a){ return a*Math.cos(2*Math.PI*(clock-10)/12); };
+var SCEN={
+ fair:{start:4, name:'Settled high', p:function(t,c){ return 1021.2+0.25*t+S2(c,0.4); }},
+ front:{start:4, name:'Front coming', p:function(t){ if(t<=-18) return 1015.6; if(t<=0) return 1015.6-(t+18)*0.18; if(t<=7) return 1012.4-1.45*t-0.06*t*t; var low=1012.4-1.45*7-0.06*49; return low+Math.min(8,(t-7)*2.2); }},
+ trop:{start:4, name:'Tropics, normal day', p:function(t,c){ return 1008.6+S2(c,1.3)+0.25*Math.cos(2*Math.PI*(c-6)/24); }},
+ trs:{start:4, name:'Tropical storm coming', p:function(t,c){ var far=1007.2+S2(c,1.2)*(t<0?1:Math.max(0,1-t/18)), u=t<=30?t:60-t, drop=u<=0?0:50*Math.pow(u/30,3)+0.15*u; return far-drop; }}
+};
+var st={scen:'front', t:0, off:0.7, tapAnim:0, setHand:1000, rnd:Math.random};
+function clockOf(t){ return (SCEN[st.scen].start+t+240)%24; }
+function trueP(t){ var s=SCEN[st.scen]; return s.p(t, clockOf(t)); }
+function pointerP(){ return trueP(st.t)+st.off*(st.tapAnim?Math.cos(st.tapAnim*14)*Math.exp(-st.tapAnim*5):1); }
+function stickAfterMove(dp){ var m=0.35+Math.random()*0.5; st.off=(dp<0?1:-1)*m; }   // the pointer lags behind the change
+function hhmm(t){ var c=clockOf(t), h=Math.floor(c), m=Math.round((c-h)*60); if(m===60){h=(h+1)%24;m=0;} return (h<10?'0':'')+h+(m<10?'0':'')+m; }
+
+/* ---------- barometer drawing ---------- */
+var cv=document.getElementById('baro'), g=cv.getContext('2d'), W=940, C=470;
+var PMIN=940, PMAX=1060, DEG=2.5; // 2.5 degrees per hPa, 300 degrees in all
+function ang(p){ return ((p-1000)*DEG-90)*Math.PI/180; }       // 1000 hPa at the top
+function pFromAng(a){ var d=a*180/Math.PI+90; while(d>180)d-=360; while(d<-180)d+=360; return 1000+d/DEG; }
+function brassGrad(x0,y0,r0,r1,lit){ var gr=g.createRadialGradient(x0-r1*0.35,y0-r1*0.45,r0,x0,y0,r1); gr.addColorStop(0,lit?'#f6e3a2':'#e9cf84'); gr.addColorStop(0.45,'#c79b45'); gr.addColorStop(0.8,'#8f6a26'); gr.addColorStop(1,'#5e4415'); return gr; }
+function ring(r0,r1,fill){ var T=Math.PI*2; g.beginPath(); g.arc(C,C,r1,0,T); g.moveTo(C+r0,C); g.arc(C,C,r0,T,0,true); g.fillStyle=fill; g.fill(); }
+function drawBaro(){
+ g.clearRect(0,0,W,W);
+ // mounting lugs
+ for(var k=0;k<3;k++){ var a=(-90+k*120)*Math.PI/180, lx=C+Math.cos(a)*432, ly=C+Math.sin(a)*432;
+   g.beginPath(); g.arc(lx,ly,34,0,7); g.fillStyle=brassGrad(lx,ly,2,36); g.fill();
+   g.beginPath(); g.arc(lx,ly,11,0,7); g.fillStyle='#3b2c10'; g.fill(); g.strokeStyle='#d8bb73'; g.lineWidth=2; g.beginPath(); g.moveTo(lx-8,ly); g.lineTo(lx+8,ly); g.stroke(); }
+ // shadow + case
+ g.save(); g.shadowColor='rgba(0,0,0,.6)'; g.shadowBlur=40; g.shadowOffsetY=14; g.beginPath(); g.arc(C,C,420,0,7); g.fillStyle='#6b4f1c'; g.fill(); g.restore();
+ g.beginPath(); g.arc(C,C,420,0,7); g.fillStyle=brassGrad(C,C,10,430,true); g.fill();
+ // bezel rings
+ ring(386,404,(function(){ var gr=g.createLinearGradient(C-400,C-400,C+400,C+400); gr.addColorStop(0,'#f2dc95'); gr.addColorStop(.5,'#9c7430'); gr.addColorStop(1,'#e2c477'); return gr; })());
+ ring(372,386,'#5a4113');
+ // dial (enamel)
+ var dg=g.createRadialGradient(C-60,C-80,20,C,C,375); dg.addColorStop(0,'#fbf9f2'); dg.addColorStop(.85,'#efeadb'); dg.addColorStop(1,'#ddd6c2');
+ g.beginPath(); g.arc(C,C,372,0,7); g.fillStyle=dg; g.fill();
+ // outer mm Hg scale
+ g.strokeStyle='#2a2a2a'; g.fillStyle='#2a2a2a';
+ for(var mm=706; mm<=795; mm++){ var p=mm/0.750062; if(p<PMIN||p>PMAX) continue; var a2=ang(p), big=mm%10===0, mid=mm%5===0, r1=360, r0=big?336:mid?342:349;
+   g.lineWidth=big?3:1.6; g.beginPath(); g.moveTo(C+Math.cos(a2)*r0,C+Math.sin(a2)*r0); g.lineTo(C+Math.cos(a2)*r1,C+Math.sin(a2)*r1); g.stroke();
+   if(big){ g.save(); g.translate(C+Math.cos(a2)*318,C+Math.sin(a2)*318); g.rotate(Math.sin(a2)>0.2?a2-Math.PI/2:a2+Math.PI/2); g.font='600 21px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(mm,0,0); g.restore(); } }
+ g.lineWidth=1.4; g.beginPath(); g.arc(C,C,361,ang(PMIN),ang(PMAX)); g.stroke();
+ // inner hPa scale
+ g.lineWidth=2; g.beginPath(); g.arc(C,C,296,ang(PMIN),ang(PMAX)); g.stroke();
+ for(var hp=PMIN; hp<=PMAX; hp++){ var a3=ang(hp), b10=hp%10===0, b5=hp%5===0, ri=296, ro=b10?262:b5?270:280;
+   g.lineWidth=b10?3.4:b5?2.4:1.5; g.beginPath(); g.moveTo(C+Math.cos(a3)*ri,C+Math.sin(a3)*ri); g.lineTo(C+Math.cos(a3)*ro,C+Math.sin(a3)*ro); g.stroke();
+   if(b10){ g.save(); g.translate(C+Math.cos(a3)*228,C+Math.sin(a3)*228); g.font='700 29px Georgia,serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(hp,0,0); g.restore(); } }
+ g.font='700 26px Georgia,serif'; g.textAlign='center'; g.fillStyle='#1d1d1d'; g.fillText('hPa',C,C+262);
+ g.font='600 18px Georgia,serif'; g.fillText('mm Hg',C,C+336);
+ g.font='600 15px Arial'; g.fillStyle='#3d3a33'; g.fillText('PRECISION ANEROID BAROMETER',C,C-150); g.fillText('COMPENSATED',C,C-128);
+ g.font='600 13px Arial'; g.fillStyle='#6b6658'; g.fillText('ECADEMY TRAINING INSTRUMENT',C,C+150);
+ // pointer (black) – drawn on the dial
+ var pp=Math.max(PMIN,Math.min(PMAX,pointerP())), ap=ang(pp);
+ g.save(); g.translate(C,C); g.rotate(ap); g.shadowColor='rgba(0,0,0,.35)'; g.shadowBlur=6; g.shadowOffsetX=4; g.shadowOffsetY=5;
+ g.fillStyle='#111'; g.beginPath(); g.moveTo(-78,-9); g.lineTo(-70,0); g.lineTo(-78,9); g.lineTo(-30,4); g.lineTo(0,3.5); g.lineTo(300,1.1); g.lineTo(318,0); g.lineTo(300,-1.1); g.lineTo(0,-3.5); g.lineTo(-30,-4); g.closePath(); g.fill();
+ g.beginPath(); g.arc(-64,0,15,0,7); g.fill(); g.restore();
+ g.beginPath(); g.arc(C,C,15,0,7); g.fillStyle='#151515'; g.fill(); g.beginPath(); g.arc(C,C,6,0,7); g.fillStyle='#6e6e6e'; g.fill();
+ // glass + setting hand (on the glass, above the pointer)
+ var as=ang(st.setHand);
+ g.save(); g.translate(C,C); g.rotate(as); g.shadowColor='rgba(0,0,0,.3)'; g.shadowBlur=10; g.shadowOffsetX=8; g.shadowOffsetY=10;
+ var hg=g.createLinearGradient(0,-8,0,8); hg.addColorStop(0,'#f3dc94'); hg.addColorStop(.5,'#b98a33'); hg.addColorStop(1,'#7d5a1c'); g.fillStyle=hg;
+ g.beginPath(); g.moveTo(40,-5); g.lineTo(276,-2.5); g.lineTo(296,-9); g.lineTo(318,0); g.lineTo(296,9); g.lineTo(276,2.5); g.lineTo(40,5); g.closePath(); g.fill(); g.restore();
+ // knob in the centre of the glass
+ var kg=g.createRadialGradient(C-10,C-12,3,C,C,36); kg.addColorStop(0,'#f8e7ae'); kg.addColorStop(.5,'#c49840'); kg.addColorStop(1,'#6f501a');
+ g.save(); g.shadowColor='rgba(0,0,0,.45)'; g.shadowBlur=14; g.shadowOffsetY=8; g.beginPath(); g.arc(C,C,34,0,7); g.fillStyle=kg; g.fill(); g.restore();
+ g.strokeStyle='rgba(70,48,12,.75)'; g.lineWidth=2; for(var q=0;q<40;q++){ var aq=q*Math.PI/20+as; g.beginPath(); g.moveTo(C+Math.cos(aq)*29,C+Math.sin(aq)*29); g.lineTo(C+Math.cos(aq)*34,C+Math.sin(aq)*34); g.stroke(); }
+ g.beginPath(); g.arc(C,C,21,0,7); g.fillStyle=kg; g.fill();
+ // glass reflections
+ g.save(); g.beginPath(); g.arc(C,C,372,0,7); g.clip();
+ var rg=g.createLinearGradient(C-300,C-360,C+120,C+40); rg.addColorStop(0,'rgba(255,255,255,.34)'); rg.addColorStop(.35,'rgba(255,255,255,.08)'); rg.addColorStop(.36,'rgba(255,255,255,0)'); rg.addColorStop(1,'rgba(255,255,255,0)');
+ g.fillStyle=rg; g.beginPath(); g.ellipse(C-70,C-120,330,250,-0.5,0,7); g.fill();
+ g.strokeStyle='rgba(255,255,255,.22)'; g.lineWidth=10; g.beginPath(); g.arc(C,C,352,Math.PI*0.9,Math.PI*1.25); g.stroke();
+ var vg=g.createRadialGradient(C,C,300,C,C,372); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(60,45,20,.28)'); g.fillStyle=vg; g.fillRect(0,0,W,W);
+ g.restore();
+}
+
+/* ---------- barograph ---------- */
+var bc=document.getElementById('bgraph'), bg=bc.getContext('2d');
+function drawGraph(){
+ var w=bc.width,h=bc.height,t0=st.t-24, lo=1e9,hi=-1e9,k,p;
+ for(k=0;k<=96;k++){ p=trueP(t0+k/4); lo=Math.min(lo,p); hi=Math.max(hi,p); }
+ lo=Math.floor(lo-1); hi=Math.ceil(hi+1); if(hi-lo<8){ var m=(hi+lo)/2; lo=Math.floor(m-4); hi=Math.ceil(m+4); }
+ bg.fillStyle='#f3efe3'; bg.fillRect(0,0,w,h);
+ var X=function(tt){ return 50+(tt-t0)/24*(w-66); }, Y=function(pp){ return 14+(hi-pp)/(hi-lo)*(h-48); };
+ bg.font='20px Arial'; bg.fillStyle='#6b6658'; bg.textAlign='right';
+ var step=(hi-lo)>30?10:(hi-lo)>14?5:2;
+ for(p=Math.ceil(lo/step)*step;p<=hi;p+=step){ bg.strokeStyle='#cdbfa2'; bg.lineWidth=1; bg.beginPath(); bg.moveTo(50,Y(p)); bg.lineTo(w-16,Y(p)); bg.stroke(); bg.fillText(p,44,Y(p)+6); }
+ bg.textAlign='center';
+ for(k=0;k<=24;k+=2){ var tt=t0+k, c=clockOf(tt); bg.strokeStyle='#d9ccb0'; bg.beginPath(); bg.moveTo(X(tt),14); bg.lineTo(X(tt),h-34); bg.stroke(); if(k%4===0){ var hh=Math.round(c)%24; bg.fillText((hh<10?'0':'')+hh,X(tt),h-12); } }
+ bg.strokeStyle='#5b2a8c'; bg.lineWidth=2.6; bg.beginPath(); for(k=0;k<=192;k++){ var t2=t0+k/8; p=trueP(t2)+0.05*Math.sin(k*1.7); k?bg.lineTo(X(t2),Y(p)):bg.moveTo(X(t2),Y(p)); } bg.stroke();
+ bg.fillStyle='#5b2a8c'; bg.beginPath(); bg.arc(X(st.t),Y(trueP(st.t)),5,0,7); bg.fill();
+}
+function drawAll(){ drawBaro(); drawGraph(); document.getElementById('clock').firstChild.nodeValue=hhmm(st.t); }
+
+/* ---------- interaction ---------- */
+function tap(){ if(st.tapAnim) return; var t0=performance.now(); st.tapAnim=0.0001; (function an(now){ st.tapAnim=(now-t0)/1000; if(st.tapAnim>1.1){ st.tapAnim=0; st.off=0; st.tapped=true; drawBaro(); return; } drawBaro(); requestAnimationFrame(an); })(t0); }
+document.getElementById('tap').onclick=tap;
+function knob(d){ st.setHand=Math.max(PMIN,Math.min(PMAX,Math.round((st.setHand+d)*10)/10)); drawBaro(); }
+document.getElementById('knL').onclick=function(e){ knob(e.shiftKey?-1:-0.1); };
+document.getElementById('knR').onclick=function(e){ knob(e.shiftKey?1:0.1); };
+var drag=false;
+function evP(e){ var r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*W-C, y=(e.clientY-r.top)/r.height*W-C; return {x:x,y:y,r:Math.hypot(x,y)}; }
+cv.addEventListener('pointerdown',function(e){ var q=evP(e); if(q.r<45||q.r>390) return; drag=true; cv.setPointerCapture(e.pointerId); cv.style.cursor='grabbing'; move(e); });
+cv.addEventListener('pointermove',function(e){ if(drag) move(e); });
+cv.addEventListener('pointerup',function(){ drag=false; cv.style.cursor='grab'; });
+function move(e){ var q=evP(e); var p=pFromAng(Math.atan2(q.y,q.x)); st.setHand=Math.max(PMIN,Math.min(PMAX,Math.round(p*10)/10)); drawBaro(); }
+cv.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){knob(e.shiftKey?-1:-0.1);e.preventDefault();} if(e.key==='ArrowRight'){knob(e.shiftKey?1:0.1);e.preventDefault();} }); cv.tabIndex=0;
+function advance(h){ var before=trueP(st.t); st.t+=h; st.tapped=false; stickAfterMove(trueP(st.t)-before); drawAll(); }
+document.querySelectorAll('[data-adv]').forEach(function(b){ b.onclick=function(){ advance(+b.dataset.adv); }; });
+function setScen(k){ st.scen=k; st.t=0; st.off=(Math.random()<.5?-1:1)*(0.4+Math.random()*0.45); st.tapped=false; st.setHand=Math.round(trueP(0)-2-Math.random()*3); document.getElementById('scen').value=k; drawAll(); }
+document.getElementById('scen').onchange=function(){ setScen(this.value); };
+document.getElementById('restart').onclick=function(){ setScen(st.scen); };
+
+/* ---------- graded exercise ---------- */
+var TK=document.getElementById('task'), ex=null;
+function r1(x){ return Math.round(x*10)/10; }
+function newEx(){ ex={step:0, score:[], data:{}};
+  ex.data.card=[+0.4,-0.3,+0.6,-0.5,+0.2][Math.floor(Math.random()*5)];
+  ex.data.h=[18,21,24,27,30][Math.floor(Math.random()*5)];
+  ex.data.T=[24,27,29,31][Math.floor(Math.random()*4)];
+  setScen('front'); st.t=-2+Math.floor(Math.random()*3); stickAfterMove(-1); st.tapped=false; drawAll(); renderEx(); }
+var TITLES=['Read','Set the hand','Correct to sea level','Tendency','Tropics','Result'];
+function header(){ return '<div class="steps">'+TITLES.map(function(t,i){ return '<span class="'+(i<ex.step?'done':i===ex.step?'on':'')+'">'+(i+1)+' · '+t+'</span>'; }).join('')+'</div>'; }
+function renderEx(msg){
+ var s=ex.step, h=header();
+ if(s===0) h+='<h4>Task 1 · Read the barometer</h4><p class="q">Read the barometer the correct way and type the reading to one tenth of a hectopascal.</p><input type="number" step="0.1" id="ans"> hPa <button class="btn" id="chk">Check</button>';
+ if(s===1) h+='<h4>Task 2 · Set the setting hand</h4><p class="q">Now set the brass setting hand exactly over the black pointer, so the next officer can see the change. Use the knob buttons or drag on the dial.</p><button class="btn" id="chk">Check the setting hand</button>';
+ if(s===2) h+='<h4>Task 3 · Correct to sea-level pressure</h4><p class="q">The correction card says <b>correction '+(ex.data.card>0?'+':'')+ex.data.card.toFixed(1)+' hPa</b>. Today the barometer is <b>'+ex.data.h+' m</b> above the waterline and the air temperature is <b>'+ex.data.T+' °C</b>. Use your tapped reading of <b>'+ex.data.read.toFixed(1)+' hPa</b> and give the sea-level pressure.</p><p class="mute">Height correction ≈ p × h ÷ (29.27 × T), with T in kelvin = °C + 273.</p><input type="number" step="0.1" id="ans"> hPa <button class="btn" id="chk">Check</button>';
+ if(s===3) h+='<h4>Task 4 · Three hours later</h4><p class="q">Press <b>+3 h</b> in the panel above. Then read the barometer correctly and compare with your setting hand. Type the change in 3 hours (a fall is negative), and choose the forecast word.</p><input type="number" step="0.1" id="ans"> hPa <div class="opts" id="opts">'+['Falling slowly','Falling','Falling quickly','Falling very rapidly'].map(function(o){ return '<label><input type="radio" name="w" value="'+o+'">'+o+'</label>'; }).join('')+'</div><button class="btn" id="chk">Check</button>';
+ if(s===4) h+='<h4>Task 5 · A tropical afternoon</h4><p class="q">Your ship is in the Philippine Sea. At 1000 the corrected pressure was <b>1009.9 hPa</b>. At 1600 it is <b>1007.3 hPa</b>, a fall of 2.6 hPa. Yesterday at 1600 it was <b>1007.5 hPa</b>. What is the best judgement?</p><div class="opts" id="opts">'+[['a','A tropical storm is coming. Alter course now.'],['b','This is mostly the normal daily fall between 1000 and 1600. The 24-hour change is only −0.2 hPa. Keep watching.'],['c','The barometer is broken because it fell in fine weather.'],['d','Pressure in the tropics never changes, so ignore it.']].map(function(o){ return '<label><input type="radio" name="w" value="'+o[0]+'">'+o[1]+'</label>'; }).join('')+'</div><button class="btn" id="chk">Check</button>';
+ if(s===5){ var n=ex.score.filter(Boolean).length, pc=Math.round(n/5*100);
+   h+='<h4>Result</h4><p class="score">'+pc+'%</p><p>'+n+' of 5 tasks correct.</p><table><tr><th>Task</th><th>Result</th></tr>'+TITLES.slice(0,5).map(function(t,i){ return '<tr><td>'+(i+1)+' · '+t+'</td><td>'+(ex.score[i]?'Correct':'Not correct')+'</td></tr>'; }).join('')+'</table><p class="noprint"><button class="btn" id="prt">Print or save as PDF</button> <button class="btn ghost" id="again">Try again</button></p>'; }
+ if(msg) h+='<div class="fb '+(msg.ok?'ok':'no')+'">'+msg.t+'</div>';
+ if(msg && s<5) h+='<p><button class="btn" id="next">Next task</button></p>';
+ TK.innerHTML=h;
+ var chk=document.getElementById('chk'); if(chk && !msg) chk.onclick=check; else if(chk) chk.disabled=true;
+ var nx=document.getElementById('next'); if(nx) nx.onclick=function(){ ex.step++; renderEx(); };
+ var pr=document.getElementById('prt'); if(pr) pr.onclick=function(){ window.print(); };
+ var ag=document.getElementById('again'); if(ag) ag.onclick=newEx;
+}
+function val(){ var e=document.getElementById('ans'); return e && e.value!==''?parseFloat(e.value):NaN; }
+function choice(){ var e=document.querySelector('#opts input:checked'); return e?e.value:null; }
+function check(){
+ var s=ex.step, ok=false, t='';
+ if(s===0){ var v=val(), tp=trueP(st.t); if(isNaN(v)) return; ex.data.read=r1(tp); ex.data.p0=tp;
+   ok=Math.abs(v-tp)<=0.3 && st.tapped;
+   t=ok?'Correct. You tapped first and read '+v.toFixed(1)+' hPa.':(!st.tapped?'Not correct. You did not tap the glass first, so the pointer was stuck '+Math.abs(st.off).toFixed(1)+' hPa away from the true value. The true reading was '+tp.toFixed(1)+' hPa.':'Not correct. The true reading was '+tp.toFixed(1)+' hPa. Read the big numbers, then count the small marks.'); }
+ if(s===1){ var d=Math.abs(st.setHand-trueP(st.t)); ok=d<=0.3; ex.data.hand=st.setHand; t=ok?'Correct. The setting hand is over the pointer.':'Not correct. The setting hand is '+d.toFixed(1)+' hPa away from the pointer. Tap first, then set it exactly over the pointer.'; }
+ if(s===2){ var v2=val(); if(isNaN(v2)) return; var p1=ex.data.read+ex.data.card, hc=p1*ex.data.h/(29.27*(ex.data.T+273)), ans=r1(p1+hc);
+   ok=Math.abs(v2-ans)<=0.2; t=(ok?'Correct. ':'Not correct. ')+'Card: '+ex.data.read.toFixed(1)+' '+(ex.data.card<0?'−':'+')+' '+Math.abs(ex.data.card).toFixed(1)+' = '+p1.toFixed(1)+' hPa. Height: '+p1.toFixed(1)+' × '+ex.data.h+' ÷ (29.27 × '+(ex.data.T+273)+') = '+hc.toFixed(2)+' hPa. Sea-level pressure = '+ans.toFixed(1)+' hPa.'; }
+ if(s===3){ var v3=val(), w=choice(); if(isNaN(v3)||!w) return; if(st.t<ex.data.t0+2.9){ renderEx(); TK.insertAdjacentHTML('beforeend','<div class="fb no">First press +3 h in the panel above, then tap and read.</div>'); return; }
+   var now=trueP(st.t), ch=r1(now-ex.data.hand), a=Math.abs(ch), word=a<=1.5?'Falling slowly':a<=3.5?'Falling':a<=6?'Falling quickly':'Falling very rapidly';
+   var readOk=st.tapped && Math.abs(v3-ch)<=0.4, b=Math.abs(v3), word2=b<=1.5?'Falling slowly':b<=3.5?'Falling':b<=6?'Falling quickly':'Falling very rapidly'; ok=readOk && (w===word||w===word2);
+   t=(ok?'Correct. ':'Not correct. ')+(st.tapped?'':'You did not tap before reading. ')+'Now '+now.toFixed(1)+' hPa, setting hand '+ex.data.hand.toFixed(1)+' hPa: change '+ch.toFixed(1)+' hPa in 3 hours = “'+word+'”. A depression is coming nearer: tell the Master and get the latest forecast.'; }
+ if(s===4){ var w2=choice(); if(!w2) return; ok=w2==='b'; t=ok?'Correct. Between 1000 and 1600 the tropical pressure normally falls by 1 to 3 hPa. Compared with the same time yesterday, it has hardly changed.':'Not correct. Between 1000 and 1600 the pressure in the tropics normally falls by itself. Compare with the same time yesterday: only −0.2 hPa, so this is the normal daily wave. Keep watching.'; }
+ ex.score[s]=ok; renderEx({ok:ok,t:t});
+ if(s===2){ ex.data.t0=st.t; }
+}
+/* remember time when Task 4 starts */
+var _r=renderEx; renderEx=function(m){ if(ex&&ex.step===3&&ex.data.t0===undefined) ex.data.t0=st.t; _r(m); };
+
+/* ---------- start ---------- */
+newEx();
+var h=(location.hash||'').replace('#',''); show(ORDER.indexOf(h)>=0?ORDER.indexOf(h):0);
+window.__baro={st:st,trueP:trueP,ex:function(){return ex;}};
+})();
+</script></body></html>
