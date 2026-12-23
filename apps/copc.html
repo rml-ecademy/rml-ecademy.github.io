@@ -29,6 +29,7 @@ body.dr iframe{pointer-events:none}
 <script>
 const S = p => '<svg viewBox="0 0 48 48" aria-hidden="true">' + p + '</svg>', doc = c => `<path d="M10 3h20l9 9v33H10z" fill="#fff" stroke="#3b4d5a" stroke-width="1.6"/><path d="M30 3v9h9" fill="#dde6ec" stroke="#3b4d5a" stroke-width="1.6"/>${c}`;
 const ICON = {
+  port: S('<path d="M2 34h44v11H2z" fill="#4a8fb5"/><path d="M5 26h38l-4 11H9z" fill="#14263f"/><path d="M7.500 32h33l-1.700 5H9z" fill="#8a2a25"/><path d="M8 14h8v12H8z" fill="#f2f3ef" stroke="#445"/><path d="M19 22h5v4h-5zM26 22h5v4h-5zM33 22h5v4h-5z" fill="#8e352b"/><path d="M23 4v13M19 13l4 5 4-5" fill="none" stroke="#c98a00" stroke-width="3"/>'),
   bctl: S('<rect x="3" y="5" width="42" height="33" rx="2" fill="#1b1e23"/><rect x="6" y="8" width="36" height="27" fill="#2527a0"/><path d="M8 21.500h32" stroke="#36f2ff" stroke-width="2"/><path d="M12 10v9M20 10v9M28 10v9M36 10v9M12 24v9M20 24v9M28 24v9M36 24v9" stroke="#3df03d" stroke-width="4"/><path d="M17 17l4 4.500l-4 4.500zM25 17l-4 4.500l4 4.500z" fill="#fff"/><path d="M18 43h12M24 38v5" stroke="#333" stroke-width="3"/>'),
   bulk: S('<rect x="3" y="5" width="42" height="33" rx="2" fill="#808080" stroke="#222"/><rect x="3" y="5" width="42" height="6" fill="#408080"/><path d="M7 22h34l-3 9H11z" fill="#404040" stroke="#fff"/><path d="M13 22v8M20 22v8M27 22v8M34 22v8" stroke="#fff"/><path d="M12 28.500h24" stroke="#00a000" stroke-width="3"/><path d="M18 43h12M24 38v5" stroke="#333" stroke-width="3"/>'),
   stow: S('<rect x="6" y="5" width="36" height="38" rx="2" fill="#f7f4ea" stroke="#444" stroke-width="1.600"/><rect x="17" y="2" width="14" height="6" rx="1" fill="#8a97a1" stroke="#444"/><path d="M11 17h26l-3 7H14z" fill="#b98a4e" stroke="#444"/><path d="M12 30h24M12 35h24M12 39h15" stroke="#667"/>'),
@@ -38,9 +39,10 @@ const ICON = {
   exch: S(doc('<path d="M16 24h15l-4-4M33 33H18l4 4" fill="none" stroke="#2f7d4f" stroke-width="2.400"/>')) };
 /* p: protected simulator, opened with the student's own package. f: lesson page */
 const APPS = [ ['Cargo and stability', [
+  { k: 'port', n: 'Port Operation', t: 'Port Operation: cargo, ballast and draft marks', f: 'portop.html?v=f093c8fe', h: 'port' },
   { k: 'bulk', n: 'BULKCOM', t: 'BULKCOM Loading Computer', p: 'bulkcom', h: 'holds' }, { k: 'stow', n: 'Stow Plan', t: 'Stow Plan', p: 'stowplan', h: 'scen' }, { k: 'draft', n: 'Draft Survey', t: 'Manual Draft Survey Trainer', p: 'draft', h: 'intro:0' }, { k: 'mark', n: 'Draft Mark Corrections', t: 'Draft Mark Corrections', f: 'dmark.html', h: 'scene' } ] ],
  ['Ballast water', [
-  { k: 'bctl', n: 'Ballast Control', t: 'Ballast Control: Tanks and ORION', f: 'bwts.html?v=e574f214', h: 'mimic' },
+  { k: 'bctl', n: 'Ballast Control', t: 'Ballast Control: Tanks and ORION', f: 'bwts.html?v=b30f6f86', h: 'mimic' },
   { k: 'plan', n: 'Ballast Water Management Plan', t: 'Ballast Water Management Plan', f: 'kupx.html', h: 'bwmp' }, { k: 'exch', n: 'Ballast Exchange', t: 'Ballast Exchange and Contingency', f: 'kupx.html', h: 'bwexch' } ] ] ];
 const $ = s => document.querySelector(s), ALL = APPS.flatMap(g => g[1]), W = new Map(); let Z = 10, act = null;
 ALL.forEach((a, i) => a.i = i);
