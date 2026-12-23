@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chief Officer's PC</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:13px/1.35 "Segoe UI",system-ui,Arial,sans-serif;color:#111;overflow:hidden;background:#b9cfdf}
+button{font:inherit;color:inherit}button:focus-visible{outline:2px solid #fff;outline-offset:1px;box-shadow:0 0 0 4px #123c5c}
+#desk{position:absolute;inset:0 0 42px;overflow:hidden;background:linear-gradient(#9fbdd3 0,#d5e2ea 57%,#48708a 57%,#2c5570 72%,#1d4057 100%)}
+#ship{position:absolute;left:50%;top:57%;width:min(86%,1250px);transform:translate(-50%,-93%);pointer-events:none;user-select:none}
+#who{position:absolute;right:18px;bottom:14px;text-align:right;color:#fff;text-shadow:0 1px 2px #000a;pointer-events:none}#who b{display:block;font-size:17px;font-weight:600}
+#ic{position:absolute;left:10px;top:12px;bottom:8px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,96px);gap:4px 4px;align-content:start}
+.i{width:98px;height:94px;border:1px solid transparent;border-radius:3px;background:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 3px;cursor:pointer;color:#0b1f2e;text-align:center;line-height:1.2;font-size:12px}
+.i span{background:#eaf2f7cc;border-radius:2px;padding:1px 4px}.i:hover,.i:focus-visible{background:#ffffff55;border-color:#ffffffaa}.i svg{width:42px;height:42px;flex:none}
+#bar{position:absolute;left:0;right:0;bottom:0;height:42px;background:#16242f;color:#e9f0f5;display:flex;align-items:stretch;z-index:9000}
+#bar button{border:0;background:none;padding:0 14px;cursor:pointer;color:#e9f0f5}#bar button:hover{background:#2a3e4d}#st{font-weight:600;border-right:1px solid #33495a!important}
+#tk{flex:1;display:flex;min-width:0;overflow:hidden}#tk button{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:3px solid #5a7488}#tk button.on{background:#2f4757;border-bottom-color:#7cc4ee}
+#ck{padding:4px 14px;text-align:right;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sm{position:absolute;left:0;bottom:42px;width:290px;max-width:100%;max-height:calc(100% - 42px);overflow:auto;background:#f4f6f7;border:1px solid #6b7f8d;z-index:9001;padding:6px 0;box-shadow:0 3px 14px #0006}
+#sm h2{font-size:12px;font-weight:600;color:#4b5e6b;margin:8px 14px 4px}#sm button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 14px;text-align:left;cursor:pointer}#sm button:hover,#sm button:focus-visible{background:#cfe3f0}#sm svg{width:24px;height:24px;flex:none}
+.w{position:absolute;display:flex;flex-direction:column;background:#fff;border:1px solid #44596a;box-shadow:0 4px 18px #0007;min-width:300px;min-height:200px;resize:both;overflow:hidden}
+.w.mx{left:0!important;top:0!important;width:100%!important;height:100%!important;resize:none;border:0}.w[hidden],#sm[hidden]{display:none}
+.t{height:32px;flex:none;display:flex;align-items:center;background:#dfe6eb;padding-left:10px;gap:8px;user-select:none;touch-action:none}.w.ac .t{background:#fff;border-bottom:1px solid #b8c4cd}.t svg{width:17px;height:17px;flex:none}.t b{flex:1;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t button{width:42px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}.t button:hover{background:#c9d5de}.t button.x:hover{background:#c42b1c;color:#fff}.t button svg{width:11px;height:11px}
+.w iframe{flex:1;border:0;width:100%;background:#fff}.ms{position:absolute;inset:32px 0 0;display:grid;place-content:center;background:#fff;padding:20px;text-align:center;font-size:14px;color:#222}.ms[hidden]{display:none}
+body.dr iframe{pointer-events:none}
+@media(max-width:640px){#who{display:none}#ship{width:150%;left:60%}.i{width:88px}#tk button{max-width:96px;padding:0 8px}.t button.r{display:none}}
+</style></head><body>
+<div id="desk"><img id="ship" src="../assets/anchor_ship_photo.webp" alt=""><div id="ic"></div><div id="who"><b>MV ECADEMY EXPLORER</b>Ship's office, Chief Officer</div></div>
+<div id="sm" hidden></div>
+<div id="bar"><button type="button" id="st" aria-expanded="false">Start</button><div id="tk"></div><div id="ck"></div></div>
+<script>
+const S = p => '<svg viewBox="0 0 48 48" aria-hidden="true">' + p + '</svg>', doc = c => `<path d="M10 3h20l9 9v33H10z" fill="#fff" stroke="#3b4d5a" stroke-width="1.6"/><path d="M30 3v9h9" fill="#dde6ec" stroke="#3b4d5a" stroke-width="1.6"/>${c}`;
+const ICON = {
+  bulk: S('<rect x="3" y="5" width="42" height="33" rx="2" fill="#808080" stroke="#222"/><rect x="3" y="5" width="42" height="6" fill="#408080"/><path d="M7 22h34l-3 9H11z" fill="#404040" stroke="#fff"/><path d="M13 22v8M20 22v8M27 22v8M34 22v8" stroke="#fff"/><path d="M12 28.500h24" stroke="#00a000" stroke-width="3"/><path d="M18 43h12M24 38v5" stroke="#333" stroke-width="3"/>'),
+  stow: S('<rect x="6" y="5" width="36" height="38" rx="2" fill="#f7f4ea" stroke="#444" stroke-width="1.600"/><rect x="17" y="2" width="14" height="6" rx="1" fill="#8a97a1" stroke="#444"/><path d="M11 17h26l-3 7H14z" fill="#b98a4e" stroke="#444"/><path d="M12 30h24M12 35h24M12 39h15" stroke="#667"/>'),
+  draft: S('<path d="M4 4h22v40H4z" fill="#a32a22" stroke="#333"/><path d="M4 4h22v14H4z" fill="#1c2a3a"/><g fill="#fff" font-family="Arial" font-weight="700" font-size="9"><text x="8" y="14">12M</text><text x="8" y="27">8</text><text x="8" y="39">6</text></g><path d="M26 25c4-3 7 3 11 0s5 1 7 0v19H26z" fill="#4a90bd"/>'),
+  mark: S(doc('<path d="M15 20h19M15 26h19M15 32h12" stroke="#5b6d7a" stroke-width="2"/><path d="M29 38h8M33 34v8" stroke="#a32a22" stroke-width="2.200"/>')),
+  bwts: S('<path d="M2 24h9M37 24h9" stroke="#2f7d4f" stroke-width="6"/><rect x="11" y="13" width="26" height="22" rx="4" fill="#c9d2d8" stroke="#333" stroke-width="1.600"/><path d="M16 18h16M16 24h16M16 30h16" stroke="#7a5ad0" stroke-width="2.600"/><path d="M24 13V6M19 6h10" stroke="#333" stroke-width="2.400"/>'),
+  plan: S(doc('<path d="M15 32c3-3 6 2 9.500 0s6 1 9.500 0M15 37c3-3 6 2 9.500 0s6 1 9.500 0" fill="none" stroke="#2f7d4f" stroke-width="2.200"/><path d="M15 18h19M15 24h19" stroke="#5b6d7a" stroke-width="2"/>')),
+  exch: S(doc('<path d="M16 24h15l-4-4M33 33H18l4 4" fill="none" stroke="#2f7d4f" stroke-width="2.400"/>')) };
+/* p: protected simulator, opened with the student's own package. f: lesson page */
+const APPS = [ ['Cargo and stability', [
+  { k: 'bulk', n: 'BULKCOM', t: 'BULKCOM Loading Computer', p: 'bulkcom', h: 'holds' }, { k: 'stow', n: 'Stow Plan', t: 'Stow Plan', p: 'stowplan', h: 'scen' }, { k: 'draft', n: 'Draft Survey', t: 'Manual Draft Survey Trainer', p: 'draft', h: 'intro:0' }, { k: 'mark', n: 'Draft Mark Corrections', t: 'Draft Mark Corrections', f: 'dmark.html', h: 'scene' } ] ],
+ ['Ballast water', [
+  { k: 'bwts', n: 'BWTS', t: 'Ballast Water Treatment System: Operation and Records', f: 'kupx.html', h: 'bwts' }, { k: 'plan', n: 'Ballast Water Management Plan', t: 'Ballast Water Management Plan', f: 'kupx.html', h: 'bwmp' }, { k: 'exch', n: 'Ballast Exchange', t: 'Ballast Exchange and Contingency', f: 'kupx.html', h: 'bwexch' } ] ] ];
+const $ = s => document.querySelector(s), ALL = APPS.flatMap(g => g[1]), W = new Map(); let Z = 10, act = null;
+ALL.forEach((a, i) => a.i = i);
+$('#ic').innerHTML = ALL.map(a => `<button type="button" class="i" data-o="${a.i}">${ICON[a.k]}<span>${a.n}</span></button>`).join('');
+$('#sm').innerHTML = APPS.map(g => `<h2>${g[0]}</h2>` + g[1].map(a => `<button type="button" data-o="${a.i}">${ICON[a.k]}${a.t}</button>`).join('')).join('');
+const host = () => { try { return parent !== window && parent.ecademyGetHtml ? parent : null; } catch (e) { return null; } };
+function bar() { $('#tk').innerHTML = [...W].map(([i, w]) => `<button type="button" data-w="${i}" class="${act === i ? 'on' : ''}" title="${ALL[i].t}">${ALL[i].n}</button>`).join(''); W.forEach((w, i) => w.el.classList.toggle('ac', act === i)); }
+function front(i) { const w = W.get(i); w.el.hidden = false; w.el.style.zIndex = ++Z; act = i; bar(); }
+function hide(i) { W.get(i).el.hidden = true; act = [...W].filter(([j, w]) => !w.el.hidden).sort((a, b) => b[1].el.style.zIndex - a[1].el.style.zIndex).map(q => q[0])[0] ?? null; bar(); }
+function shut(i) { const w = W.get(i); hide(i); w.el.remove(); if (w.url) URL.revokeObjectURL(w.url); W.delete(i); bar(); }
+async function load(i) { const a = ALL[i], w = W.get(i), fr = w.el.querySelector('iframe'), ms = w.el.querySelector('.ms'); ms.hidden = false; ms.textContent = 'Opening ' + a.n + '…'; fr.onload = () => { if (fr.src !== 'about:blank') ms.hidden = true; };
+  if (a.f) { fr.src = a.f + '#' + a.h; return; } const H = host(); if (!H) { ms.textContent = 'Open this PC from the Chief Officer deck of ECADEMY to use ' + a.n + '.'; return; }
+  try { const html = await H.ecademyGetHtml(a.p); if (W.get(i) !== w) return; w.url = URL.createObjectURL(new Blob([html], { type: 'text/html' })); fr.src = w.url + '#' + a.h; } catch (e) { if (W.get(i) === w) ms.textContent = e.message || 'This program could not be opened. Check your connection and try again.'; } }
+function open(i) { $('#sm').hidden = true; $('#st').setAttribute('aria-expanded', 'false'); if (W.has(i)) return front(i); const a = ALL[i], el = document.createElement('section'), n = W.size, D = $('#desk'), ww = Math.min(1180, D.clientWidth - 60), hh = Math.min(740, D.clientHeight - 40); el.className = 'w mx'; el.setAttribute('aria-label', a.t); el.style.cssText = `left:${Math.min(30 + n * 26, 160)}px;top:${Math.min(14 + n * 24, 120)}px;width:${ww}px;height:${hh}px`;
+  el.innerHTML = `<div class="t">${ICON[a.k]}<b>${a.t}</b><button type="button" data-b="min" aria-label="Minimize">${S('<path d="M2 26h44" stroke="currentColor" stroke-width="4"/>')}</button><button type="button" class="r" data-b="max" aria-label="Maximize or restore">${S('<rect x="4" y="4" width="40" height="40" fill="none" stroke="currentColor" stroke-width="4"/>')}</button><button type="button" class="x" data-b="x" aria-label="Close">${S('<path d="M4 4l40 40M44 4L4 44" stroke="currentColor" stroke-width="4"/>')}</button></div><iframe title="${a.t}" allow="fullscreen; clipboard-write"></iframe><div class="ms"></div>`;
+  D.append(el); W.set(i, { el }); front(i); load(i);
+  const T = el.querySelector('.t'); let d = null; el.addEventListener('pointerdown', () => { if (act !== i) front(i); }); T.addEventListener('dblclick', e => { if (!e.target.closest('button')) el.classList.toggle('mx'); });
+  T.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.dataset.b === 'min' ? hide(i) : b.dataset.b === 'x' ? shut(i) : el.classList.toggle('mx'); });
+  T.addEventListener('pointerdown', e => { if (e.target.closest('button') || el.classList.contains('mx')) return; d = [e.clientX - el.offsetLeft, e.clientY - el.offsetTop]; T.setPointerCapture(e.pointerId); document.body.classList.add('dr'); });
+  T.addEventListener('pointermove', e => { if (!d) return; el.style.left = Math.max(80 - el.offsetWidth, Math.min(D.clientWidth - 80, e.clientX - d[0])) + 'px'; el.style.top = Math.max(0, Math.min(D.clientHeight - 32, e.clientY - d[1])) + 'px'; });
+  ['pointerup', 'pointercancel'].forEach(k => T.addEventListener(k, () => { d = null; document.body.classList.remove('dr'); })); }
+document.addEventListener('click', e => { const o = e.target.closest('[data-o]'), w = e.target.closest('[data-w]'); if (o) return open(+o.dataset.o); if (w) { const i = +w.dataset.w; return act === i ? hide(i) : front(i); } if (e.target.closest('#st')) { const m = $('#sm'); m.hidden = !m.hidden; $('#st').setAttribute('aria-expanded', String(!m.hidden)); } else if (!e.target.closest('#sm')) { $('#sm').hidden = true; $('#st').setAttribute('aria-expanded', 'false'); } });
+window.addEventListener('blur', () => setTimeout(() => { const f = document.activeElement; if (f && f.tagName === 'IFRAME') W.forEach((w, i) => { if (w.el.contains(f) && act !== i) front(i); }); }, 0));
+const tick = () => { const n = new Date(); $('#ck').innerHTML = n.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '<br>' + n.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }; tick(); setInterval(tick, 10000);
+</script></body></html>
