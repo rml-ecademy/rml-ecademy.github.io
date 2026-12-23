@@ -11,12 +11,14 @@ function P(x, z) { const b = cl((x - 163) / 22), a = cl((26 - x) / 26); let X = 
   if (z > 10) y += b * (1 - b) * 0.030 * Math.pow(z - 10, 2) * 4 * 0.45; if (z > D) y += (z - D) * 0.30 * b; y *= x > 184.99 ? 0 : 1; if (x < 26 && z > 14) X -= a * a * 0.22 * (z - 14); return [X, z, y]; }
 export const tex = (w, h, f, srgb = 1) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 /* real paint: plates between frames, dirt, chalking and rust streaks come from the position on the ship, so they stay sharp at any distance. "ao" is the ray-traced shade of each corner */
+export const NOISE = { value: null }; { const c = new Uint8Array([128, 128, 128, 255]); NOISE.value = new THREE.DataTexture(c, 1, 1); NOISE.value.needsUpdate = true; if (typeof document !== 'undefined') new THREE.TextureLoader().load(new URL('./noise3.png', import.meta.url).href, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 2; NOISE.value = t; }); }
 const FX = `
-float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float fb(vec3 p){return vn(p)*.5+vn(p*2.03)*.27+vn(p*4.1)*.15+vn(p*8.3)*.08;}`;
-export function weather(m, o) { const u = Object.assign({ rust: .3, dirt: .3, dent: 0, spot: 0, up: 0, fr: .8 }, o); m.onBeforeCompile = s => {
-  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;varying float vAo;varying vec3 vP;varying vec3 vN0;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo=ao;vP=position;vN0=normal;');
+uniform sampler2D nz3;
+vec2 pr(vec3 p){return vec2(p.x+p.z*.73,p.y+p.z*.41);}
+float vn(vec3 x){return texture2D(nz3,pr(x)*.0625).b;}
+float fb(vec3 p){return texture2D(nz3,pr(p)*.21).r;}`;
+export function weather(m, o) { const u = Object.assign({ rust: .3, dirt: .3, dent: 0, spot: 0, up: 0, fr: .8 }, o); m.onBeforeCompile = s => { s.uniforms.nz3 = NOISE;
+  s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;varying float vAo;varying vec3 vP;varying vec3 vN0;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo=ao;vP=position;vN0=normal;' + (o.thin ? '{vec4 e=modelViewMatrix*vec4(position,1.);transformed+=normal*(-e.z)*'+(.00042*o.thin).toFixed(6)+';}' : ''));
   s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;varying vec3 vP;varying vec3 vN0;' + FX)
    .replace('#include <color_fragment>', `#include <color_fragment>
    float px=length(fwidth(vP)); float A=max(vAo,.04); float big=fb(vP*vec3(.11,.16,.11)), mid=fb(vP*vec3(.7,.9,.7)), fine=px<.12?vn(vP*9.):.5; float vert=1.-abs(vN0.y);

@@ -1,0 +1,2 @@
+harbour_sky.jpg, harbour_trees.webp: made from HDRIs of Poly Haven / HDRI Haven (spruit_sunrise, noon_grass), CC0 public domain.
+water3d.js and waternormals.jpg: from the three.js project, MIT licence, changed.
