@@ -3145,7 +3145,9 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
       const DARK_FIRST = ['radar', 'radardemo', 'navdesk', 'worldocean', 'copc', 'bwts']; // radar screens stay full dark unless the student switches
       let mode = 'dim';
       function modeFor(app){ let m = null; try { m = localStorage.getItem('ecad_tone_' + app); } catch(_) {} return m || (DARK_FIRST.includes(app) ? 'dark' : 'dim'); }
-      let store = [], obs = null, busy = false, doc = null;
+      /* live simulators write styles many times a second: only new parts are toned there, not every change */
+      const LIVE = ['bridge', 'colreg', 'colregb', 'ecdis', 'dock', 'anchor', 'sextant', 'radar', 'radardemo', 'worldocean'];
+      let store = new Map(), obs = null, busy = false, doc = null;
       function parse(t){ t = t.trim(); let m;
         if(t[0] === '#'){ let h = t.slice(1); if(h.length === 3 || h.length === 4) h = h.split('').map(c => c + c).join(''); if(h.length !== 6 && h.length !== 8) return null; return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16), h.length === 8 ? parseInt(h.slice(6,8),16) / 255 : 1]; }
         if((m = t.match(/rgba?\(([^)]*)\)/i))){ const v = m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat); if(v.length < 3 || v.some(isNaN)) return null; return [v[0], v[1], v[2], v.length > 3 ? (v[3] > 1 ? v[3] / 100 : v[3]) : 1]; }
@@ -3160,7 +3162,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         return a < 1 ? `rgba(${o[0]},${o[1]},${o[2]},${+a.toFixed(3)})` : `rgb(${o[0]},${o[1]},${o[2]})`; }
       function fix(st){ if(!st) return;
         const names = PROPS.slice(); for(let i = 0; i < st.length; i++) if(st[i].startsWith('--')) names.push(st[i]);
-        for(const n of names){ const v = st.getPropertyValue(n); if(!v || !/#|rgb/i.test(v)) continue; const nv = v.replace(RX, lift); if(nv !== v){ const pr = st.getPropertyPriority(n); store.push([st, n, v, pr]); st.setProperty(n, nv, pr); } } }
+        for(const n of names){ const v = st.getPropertyValue(n); if(!v || !/#|rgb/i.test(v)) continue; const nv = v.replace(RX, lift); if(nv !== v){ const pr = st.getPropertyPriority(n); let o = store.get(st); if(!o) store.set(st, o = {}); o[n] = [v, pr]; st.setProperty(n, nv, pr); } } }
       function walk(rules){ for(const r of rules){ if(r.style) fix(r.style); if(r.cssRules) try { walk(r.cssRules); } catch(_) {} } }
       function on(d){ doc = d; busy = true;
         for(const sh of d.styleSheets){ try { walk(sh.cssRules); } catch(_) {} }
@@ -3169,8 +3171,8 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         obs = new MutationObserver(list => { if(busy) return; busy = true;
           for(const m of list){ if(m.type === 'attributes') fix(m.target.style); else m.addedNodes.forEach(n => { if(n.nodeType !== 1) return; if(n.tagName === 'STYLE') { try { walk(n.sheet.cssRules); } catch(_) {} } if(n.style) fix(n.style); n.querySelectorAll && n.querySelectorAll('[style]').forEach(el => fix(el.style)); }); }
           obs.takeRecords(); busy = false; });
-        obs.observe(d.documentElement, { subtree:true, childList:true, attributes:true, attributeFilter:['style'] }); }
-      function off(){ if(obs) obs.disconnect(); obs = null; busy = true; for(let i = store.length - 1; i >= 0; i--){ const [st, n, v, pr] = store[i]; try { st.setProperty(n, v, pr); } catch(_) {} } store = []; busy = false; }
+        obs.observe(d.documentElement, LIVE.includes(currentApp) ? { subtree:true, childList:true } : { subtree:true, childList:true, attributes:true, attributeFilter:['style'] }); }
+      function off(){ if(obs) obs.disconnect(); obs = null; busy = true; store.forEach((o, st) => { for(const n in o) try { st.setProperty(n, o[n][0], o[n][1]); } catch(_) {} }); store = new Map(); busy = false; }
       const btn = document.getElementById('appTone');
       function label(){ btn.innerHTML = mode === 'dim' ? '<i>◐</i><span class="lb"> Dim</span>' : '<i>●</i><span class="lb"> Dark</span>'; btn.setAttribute('aria-pressed', String(mode === 'dim')); }
       function apply(){ off(); mode = modeFor(currentApp); let d = null; try { d = frame.contentDocument; } catch(_) {} if(d && mode === 'dim' && d.documentElement) on(d); label(); }
@@ -3180,7 +3182,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
     })();
     function closeApp(){
       if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-      overlay.classList.remove('open'); document.body.style.overflow = ''; frame.removeAttribute('srcdoc'); if(frame.src.startsWith('blob:')) URL.revokeObjectURL(frame.src.split('#')[0]); frame.src = 'about:blank'; currentApp = null;
+      overlay.classList.remove('open'); document.body.style.overflow = ''; frame.removeAttribute('srcdoc'); if(frame.src.startsWith('blob:')) URL.revokeObjectURL(frame.src.split('#')[0]); frame.src = 'about:blank'; currentApp = null; window.ecademyCurrentApp = null;
     }
     document.getElementById('appClose').addEventListener('click', closeApp);
     /* ---------- Help: operating procedure for the open equipment (assets/help.json) ---------- */
@@ -3393,7 +3395,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
     else if (sh.type === "G") { for (let i = 0; i < 3; i++) { g2.beginPath(); g2.arc(-L * .2 + i * L * .2, 0, B * .36, 0, 7); g2.fill(); } }
     else { g2.fillRect(-L * .3, -B * .12, L * .62, B * .24); }
     g2.fillStyle = "#eaf6ff"; g2.fillRect(-L * .44, -B * .38, L * .1, B * .76); g2.restore(); }
-  function frame(now) { requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000); last = now; if (!texReady || !vis || document.hidden) return;
+  function frame(now) { requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000); last = now; if (!texReady || !vis || document.hidden || window.ecademyCurrentApp) return; /* the globe rests while a simulator is open */
     if (!reduce) { for (const sh of SHIPS) { const v = (sh.kn / 18) * .0045; sh.s += sh.dir * v * dt * 60 * .06; if (sh.s > sh.r.len) { sh.s = sh.r.len; sh.dir = -1; sh.trail = []; } if (sh.s < 0) { sh.s = 0; sh.dir = 1; sh.trail = []; } sh.tt += dt; const pos = at(sh.r, sh.s); sh.pos = pos; if (sh.tt > .25) { sh.tt = 0; sh.trail.push(pos); if (sh.trail.length > 28) sh.trail.shift(); } }
       if (follow) { const p = follow.pos, tgt = Math.atan2(p[0], p[2]); let d = tgt - spin; d = Math.atan2(Math.sin(d), Math.cos(d)); spin += d * Math.min(1, dt * 2.5); }
       else if (auto && !drag) spin -= dt * 2 * Math.PI / 120; } else SHIPS.forEach(sh => sh.pos = sh.pos || at(sh.r, sh.s));
