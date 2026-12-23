@@ -33,14 +33,13 @@ const ICON = {
   stow: S('<rect x="6" y="5" width="36" height="38" rx="2" fill="#f7f4ea" stroke="#444" stroke-width="1.600"/><rect x="17" y="2" width="14" height="6" rx="1" fill="#8a97a1" stroke="#444"/><path d="M11 17h26l-3 7H14z" fill="#b98a4e" stroke="#444"/><path d="M12 30h24M12 35h24M12 39h15" stroke="#667"/>'),
   draft: S('<path d="M4 4h22v40H4z" fill="#a32a22" stroke="#333"/><path d="M4 4h22v14H4z" fill="#1c2a3a"/><g fill="#fff" font-family="Arial" font-weight="700" font-size="9"><text x="8" y="14">12M</text><text x="8" y="27">8</text><text x="8" y="39">6</text></g><path d="M26 25c4-3 7 3 11 0s5 1 7 0v19H26z" fill="#4a90bd"/>'),
   mark: S(doc('<path d="M15 20h19M15 26h19M15 32h12" stroke="#5b6d7a" stroke-width="2"/><path d="M29 38h8M33 34v8" stroke="#a32a22" stroke-width="2.200"/>')),
-  bwts: S('<path d="M2 24h9M37 24h9" stroke="#2f7d4f" stroke-width="6"/><rect x="11" y="13" width="26" height="22" rx="4" fill="#c9d2d8" stroke="#333" stroke-width="1.600"/><path d="M16 18h16M16 24h16M16 30h16" stroke="#7a5ad0" stroke-width="2.600"/><path d="M24 13V6M19 6h10" stroke="#333" stroke-width="2.400"/>'),
   plan: S(doc('<path d="M15 32c3-3 6 2 9.500 0s6 1 9.500 0M15 37c3-3 6 2 9.500 0s6 1 9.500 0" fill="none" stroke="#2f7d4f" stroke-width="2.200"/><path d="M15 18h19M15 24h19" stroke="#5b6d7a" stroke-width="2"/>')),
   exch: S(doc('<path d="M16 24h15l-4-4M33 33H18l4 4" fill="none" stroke="#2f7d4f" stroke-width="2.400"/>')) };
 /* p: protected simulator, opened with the student's own package. f: lesson page */
 const APPS = [ ['Cargo and stability', [
   { k: 'bulk', n: 'BULKCOM', t: 'BULKCOM Loading Computer', p: 'bulkcom', h: 'holds' }, { k: 'stow', n: 'Stow Plan', t: 'Stow Plan', p: 'stowplan', h: 'scen' }, { k: 'draft', n: 'Draft Survey', t: 'Manual Draft Survey Trainer', p: 'draft', h: 'intro:0' }, { k: 'mark', n: 'Draft Mark Corrections', t: 'Draft Mark Corrections', f: 'dmark.html', h: 'scene' } ] ],
  ['Ballast water', [
-  { k: 'bwts', n: 'BWTS', t: 'Ballast Water Treatment System: Operation and Records', f: 'kupx.html', h: 'bwts' }, { k: 'plan', n: 'Ballast Water Management Plan', t: 'Ballast Water Management Plan', f: 'kupx.html', h: 'bwmp' }, { k: 'exch', n: 'Ballast Exchange', t: 'Ballast Exchange and Contingency', f: 'kupx.html', h: 'bwexch' } ] ] ];
+  { k: 'plan', n: 'Ballast Water Management Plan', t: 'Ballast Water Management Plan', f: 'kupx.html', h: 'bwmp' }, { k: 'exch', n: 'Ballast Exchange', t: 'Ballast Exchange and Contingency', f: 'kupx.html', h: 'bwexch' } ] ] ];
 const $ = s => document.querySelector(s), ALL = APPS.flatMap(g => g[1]), W = new Map(); let Z = 10, act = null;
 ALL.forEach((a, i) => a.i = i);
 $('#ic').innerHTML = ALL.map(a => `<button type="button" class="i" data-o="${a.i}">${ICON[a.k]}<span>${a.n}</span></button>`).join('');
