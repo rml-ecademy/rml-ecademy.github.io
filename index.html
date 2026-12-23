@@ -1899,7 +1899,7 @@ h1.hero-logo{padding-right:90px}h1.hero-logo img{width:100%!important;max-width:
 <details class="menu-group">
 <summary>ORION · Ballast Water Treatment System (BWTS)</summary>
 <div class="subtopics">
-<button class="topic-btn has-sim" data-app="bwts" data-start="mimic">ORION BWTS Control PC · Filter and Electrolysis · MV ECADEMY EXPLORER <span class="sim-tag">▶ LIVE SIM</span></button>
+<button class="topic-btn has-sim" data-app="bwts" data-start="mimic">Ballast Control PC · Tanks, Valves and ORION BWTS · MV ECADEMY EXPLORER <span class="sim-tag">▶ LIVE SIM</span></button>
 <button class="topic-btn has-sim sm" data-app="bwts" data-start="train">ORION Graded Exercises <span class="sim-tag">▶ SIM</span></button>
 <button class="topic-btn has-sim sm" data-app="bwts" data-start="guide">ORION Guide: How It Works, Steps and Alarms <span class="sim-tag">▶ LESSON</span></button>
 </div>
@@ -3126,7 +3126,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
         frame.removeAttribute('srcdoc');
         const hash = start ? '#' + encodeURI(start) : '';
         if(key === 'colrules') frame.src = 'colreg.html?v=' + COLREG_VER + (start ? '#r' + encodeURI(start) : '');
-        else if(key === 'dmark' || key === 'copc' || key === 'bwts' || (window.ECADEMY_FREE || []).includes(key)) frame.src = 'apps/' + key + '.html?v=' + ({"flare": "741f6195", "radardemo": "252f31cc", "kupx": "f0f1e37b", "wxfront": "22e53496", "reviewer": "52d99273", "sailings": "1dd5701a", "naveq": "d5ca1a23", "nav2": "1af62559", "nav3": "b6e0faea", "nav4": "0447f8c8", "seam2": "a2927214", "seam3": "f68ed607", "colregs": "1e383a0f", "seam6": "44a6fb7d", "nav6": "7564411f", "nav7": "0fea0f43", "seam5": "6f197c87", "seam4": "8caade18", "dwatch": "0c020d8d", "meto": "6578a6fe", "marcom": "0349a13c", "marenv": "73029ad3", "marpower": "a95b6b86", "ict": "e167c21e", "mgmt": "52525022", "marlaw": "4a71cc1d", "baro": "80e84a8b", "dmark": "69c41bcb", "copc": "5682c7a0", "bwts": "a8ba7c39", "seam1": "4984c57e"}[key] || '') + hash;
+        else if(key === 'dmark' || key === 'copc' || key === 'bwts' || (window.ECADEMY_FREE || []).includes(key)) frame.src = 'apps/' + key + '.html?v=' + ({"flare": "741f6195", "radardemo": "252f31cc", "kupx": "f0f1e37b", "wxfront": "22e53496", "reviewer": "52d99273", "sailings": "1dd5701a", "naveq": "d5ca1a23", "nav2": "1af62559", "nav3": "b6e0faea", "nav4": "0447f8c8", "seam2": "a2927214", "seam3": "f68ed607", "colregs": "1e383a0f", "seam6": "44a6fb7d", "nav6": "7564411f", "nav7": "0fea0f43", "seam5": "6f197c87", "seam4": "8caade18", "dwatch": "0c020d8d", "meto": "6578a6fe", "marcom": "0349a13c", "marenv": "73029ad3", "marpower": "a95b6b86", "ict": "e167c21e", "mgmt": "52525022", "marlaw": "4a71cc1d", "baro": "80e84a8b", "dmark": "69c41bcb", "copc": "bd0d0dab", "bwts": "4767702e", "seam1": "4984c57e"}[key] || '') + hash;
         else {
           loading.textContent = 'Unlocking simulator…';
           window.ecademyOpenProtected(key).then(url => { if(currentApp === key) frame.src = url + hash; })
