@@ -1,6 +1,6 @@
 /* The harbour round the ship: sky, hills with forest, trees, container yard, stained concrete and water. All made in code, so nothing heavy is downloaded. */
 import * as THREE from 'three';
-import { NOISE as NZ } from './explorer3d.js?v=13f54e3e';
+import { NOISE as NZ } from './explorer3d.js?v=3654dd53';
 export const SUN = new THREE.Vector3(105, 112, 150).normalize();
 const HAZE = 'vec3(.50,.62,.74)', NOISE = `float hh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
