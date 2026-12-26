@@ -36,9 +36,9 @@ import { Water } from '../assets/water3d.js?v=887a6041';
 import { EXRLoader } from '../assets/three-0.160.0/addons/loaders/EXRLoader.js';
 import { mergeGeometries } from '../assets/three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { gunzipSync } from '../assets/three-0.160.0/addons/libs/fflate.module.js';
-import { punch, sky as skyDome, harbourWater, concrete, nature } from '../assets/harbour3d.js?v=e3ae6e5d';
-import { makeShip } from '../assets/ship3d.js?v=662b3ca8';
-import { makeExplorer, makeCrane, weather, ones, moorFit, halfB, sternB, L, B, D, MARK } from '../assets/explorer3d.js?v=2649fe26';
+import { punch, sky as skyDome, harbourWater, concrete, nature } from '../assets/harbour3d.js?v=69d4ccce';
+import { makeShip } from '../assets/ship3d.js?v=4c389b2d';
+import { makeExplorer, makeCrane, weather, ones, moorFit, halfB, sternB, L, B, D, MARK } from '../assets/explorer3d.js?v=ffca73ee';
 const $ = s => document.querySelector(s), cl = (v, a, b) => Math.max(a, Math.min(b, v)), nf = (v, d = 0) => (+v || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /* ================= the ship: same hull, tanks and holds as BULKCOM ================= */
 const NS = 40, ZL = [0, .5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], SEC = Array.from({ length: NS + 1 }, (_, i) => ZL.map(z => halfB(L * i / NS, z)));

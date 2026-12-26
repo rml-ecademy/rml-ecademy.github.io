@@ -33,7 +33,7 @@ export function weather(m, o) { const u = Object.assign({ rust: .3, dirt: .3, de
    ${u.spot ? `rs+=smoothstep(.585,.70,fb(vP*vec3(.55,1.,.55)+11.))*${u.spot.toFixed(2)};` : ''}
    vec3 rc=mix(vec3(.17,.070,.030),vec3(.34,.165,.075),fine); c0=mix(c0,rc,clamp(rs,0.,.82)); diffuseColor.rgb=c0; float wRust=clamp(rs,0.,1.);`)
    .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-   roughnessFactor=clamp(roughnessFactor+(mid-.5)*.30+wRust*.35,.12,1.);`)
+   roughnessFactor=clamp(roughnessFactor+(mid-.5)*${(u.rn == null ? .3 : u.rn).toFixed(3)}+wRust*.35,.12,1.);`)
    .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
    ${u.dent ? `{ float k=smoothstep(.55,.06,px); float bay=vP.x/${u.fr.toFixed(2)}, st=vP.y/.85; float hh=(cos(bay*6.2832)*.5+cos(st*6.2832)*.22)*(.35+1.2*vn(vec3(floor(bay),floor(st),1.)))*.0042+ (fb(vP*.35)-.5)*.045; hh*=${u.dent.toFixed(2)}*k; vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition); vec3 r1=cross(dy,normal),r2=cross(normal,dx); float dt=dot(dx,r1); vec3 g=sign(dt)*(dFdx(hh)*r1+dFdy(hh)*r2); normal=normalize(abs(dt)*normal-g); }` : ''}`)
    .replace('#include <aomap_fragment>', `#include <aomap_fragment>
