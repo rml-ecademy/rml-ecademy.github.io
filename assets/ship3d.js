@@ -1,7 +1,7 @@
 /* MV ECADEMY EXPLORER, our own ship drawn from zero: hull, holds, hatch covers and four cranes that work. The ship file is locked and comes from the hub after login. */
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=ffca73ee';
-import { makeMob } from './mob3d.js?v=e86d6aaa';
+import { makeMob } from './mob3d.js?v=56545ac8';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
 let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, V = (x, y, z) => new THREE.Vector3(x, y, z);
