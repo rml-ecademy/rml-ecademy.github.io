@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=ffca73ee';
 import { makeMob } from './mob3d.js?v=9b3758bc';
-import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=bfa0dfe8';
+import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=6e0034c1';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=59fea9bb';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
@@ -148,7 +148,7 @@ export async function makeShip(buf, o = {}) {
         for (const z of [5.05, 2.7, -1.3]) post(3.86, z, LV, L3 - .15, .055); steps(4.33, -1.45, 0, -1, .94); }
       { /* port side: the stair goes straight up to the platform, and the way along the casing has five steps at its after end */ mir = true; pl(7.2, 11.15, 4.02, 5.16, L3); fence([[7.2, L3, 5.12], [10.84, L3, 5.12]]); brace(7.5, 11.1); steps(7.2, 4.62, -1, 0, .94); fence([[5.9, LB, 5.12], [4.96, LB, 5.12]]);
         const yl = 24.2; flight(11.35, LV, 8.59, yl, 5.24, 6.14); pl(7.69, 8.59, 5.2, 6.18, yl); flight(7.69, yl, 4.92, LB, 5.24, 6.14); for (const z of [5.24, 6.14]) fence([[8.59, yl, z], [7.69, yl, z]]); for (const x of [7.79, 8.49]) for (const z of [5.3, 6.08]) post(x, z, LV, yl - .15, .045); for (const z of [6.1, 2.85]) post(4.02, z, LV, LB - .15, .055); post(5.8, 5.08, LV, LB - .15, .05);
-        fence([[3.95, LB, -z0 - .58], [3.95, LB, 2.80]]); fence([[3.95, LB, -z0 + .58], [3.95, LB, 6.15], [4.9, LB, 6.15]]); }
+        fence([[3.95, LB, -z0 - .96], [3.95, LB, 2.80]]); fence([[3.95, LB, -z0 + .58], [3.95, LB, 6.15], [4.9, LB, 6.15]]); }
       for (const e of [false, true]) { mir = e;
         /* emergency lights */ for (const [x, y, z, k] of [[5.9, 29.0, 4.12, 1], [9.4, 29.0, 4.12, 1], [8.1, 25.9, 4.12, 1], [4.84, 29.3, e ? 3.55 : 1.2, 0], [4.84, 23.2, 1.6, 0]]) { if (k) { bx('dark', x - .16, x + .16, y - .05, y + .05, z, z + .09); bx('box', x - .13, x + .13, y - .065, y - .05, z + .02, z + .16); bx('dark', x - .16, x + .16, y + .02, y + .05, z, z + .19); } else { bx('dark', x - .09, x, y - .05, y + .05, z - .16, z + .16); bx('dark', x - .19, x, y + .02, y + .05, z - .16, z + .16); bx('box', x - .16, x - .02, y - .065, y - .05, z - .13, z + .13); } } }
       mir = false;
