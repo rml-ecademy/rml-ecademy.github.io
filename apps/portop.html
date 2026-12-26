@@ -37,7 +37,7 @@ import { EXRLoader } from '../assets/three-0.160.0/addons/loaders/EXRLoader.js';
 import { mergeGeometries } from '../assets/three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { gunzipSync } from '../assets/three-0.160.0/addons/libs/fflate.module.js';
 import { punch, sky as skyDome, harbourWater, concrete, nature } from '../assets/harbour3d.js?v=69d4ccce';
-import { makeShip } from '../assets/ship3d.js?v=b0dec5d0';
+import { makeShip } from '../assets/ship3d.js?v=75fb7bdd';
 import { makeExplorer, makeCrane, weather, ones, moorFit, halfB, sternB, L, B, D, MARK } from '../assets/explorer3d.js?v=ffca73ee';
 const $ = s => document.querySelector(s), cl = (v, a, b) => Math.max(a, Math.min(b, v)), nf = (v, d = 0) => (+v || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /* ================= the ship: same hull, tanks and holds as BULKCOM ================= */
