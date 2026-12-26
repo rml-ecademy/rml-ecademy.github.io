@@ -2,7 +2,7 @@
    Seats after the LSA Code 4.7.2 as amended: pan 480 mm wide, 650 mm clear in front of the backrest, backrest 1,075 mm above the pan, passage 480 mm wide */
 import * as THREE from 'three';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
-import { canopy, under, AFT, TUR, arch } from './ffboat.js?v=3e0828f3';
+import { canopy, under, AFT, houseGLSL, HSE, arch } from './ffboat.js?v=ac66e7ae';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const FLOOR = -.90, PAN = -.50, PITCH = .72;
 /* u of the backrest and z of each seat */
@@ -77,7 +77,7 @@ export function makeInside({ boat, M, std, ones, lab, hi, F, BA, ports }) {
   /* hand rails beside the passage, below the roof, and lamps */ flush(IN);
   for (const s of [-1, 1]) { pipe('ffm', [V(-1.5, .90, .30 * s), V(-1.0, .95, .30 * s), V(.4, 1.0, .30 * s), V(1.5, 1.0, .30 * s)], .014, 50); for (const u of [-1.4, 0, 1.4]) rod('ffm', V(u, .97, .30 * s), V(u, 1.16, .30 * s), .010, 8); } for (const u of [-1.6, -.1, 1.25]) { round('ffi', .30, .05, .12, .02, u, canopy(u, 1).y - .085, 0); box('ffd', .26, .012, .09, u, canopy(u, 1).y - .115, 0); }
   /* lining of the canopy */ grid('fft', (t, a) => { const u = -3.6 + (AFT - .06 + 3.6) * t, q = canopy(u, Math.min(1, a < .5 ? a * 2 : 2 - a * 2), a < .5 ? 1 : -1, -.045); return q; }, 70, 40);
-  M.fft = M.ffi.clone(); { const f = M.ffi.onBeforeCompile, k = M.ffi.customProgramCacheKey, n = a => a.toFixed(3); M.fft.onBeforeCompile = (s, r) => { f(s, r); s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n{vec2 q=vec2((vP.x-${n(TUR.u)})/${n(TUR.kx)},vP.z/${n(TUR.kz)});if(length(q)<.74)discard;}` + ports.filter(p => Math.abs(p[0].x - TUR.u) > 1.0 || p[0].y < 1.2).map(([c, d, r]) => `{vec3 q=vP-vec3(${n(c.x)},${n(c.y)},${n(c.z)}),d=vec3(${n(d.x)},${n(d.y)},${n(d.z)});float w=dot(q,d);if(abs(w)<.2&&length(q-w*d)<${n(r * 1.02)})discard;}`).join('')); }; M.fft.customProgramCacheKey = () => k() + 'lining'; }
+  M.fft = M.ffi.clone(); { const f = M.ffi.onBeforeCompile, k = M.ffi.customProgramCacheKey, n = a => a.toFixed(3); M.fft.onBeforeCompile = (s, r) => { f(s, r); s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n{${houseGLSL('vP.x', 'vP.y', 'vP.z', .03)}if(inH)discard;}` + ports.filter(p => !p[3]).map(([c, d, r]) => `{vec3 q=vP-vec3(${n(c.x)},${n(c.y)},${n(c.z)}),d=vec3(${n(d.x)},${n(d.y)},${n(d.z)});float w=dot(q,d);if(abs(w)<.2&&length(q-w*d)<${n(r * 1.02)})discard;}`).join('')); }; M.fft.customProgramCacheKey = () => k() + 'lining'; }
   /* searchlight handle in the roof */ rod('ffm', V(2.02, 1.86, .20), V(2.02, 1.66, .20), .012); rod('ffp', V(2.02, 1.67, .13), V(2.02, 1.67, .27), .015);
   flush(LIN, false); LID.add(LIN); boat.add(IN); IN.visible = LIN.visible = false;
   /* ---- below the stern: steering nozzle with its rudder, and the propeller in it. They stay visible when the canopy is closed ---- */
