@@ -24,7 +24,7 @@ export function weather(m, o) { const u = Object.assign({ rust: .3, dirt: .3, de
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float ao;varying float vAo;varying vec3 vP;varying vec3 vN0;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAo=ao;vP=position;vN0=normal;' + (o.thin ? '{vec4 e=modelViewMatrix*vec4(position,1.);transformed+=normal*(-e.z)*'+(.00042*o.thin).toFixed(6)+';}' : ''));
   s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAo;varying vec3 vP;varying vec3 vN0;' + FX)
    .replace('#include <color_fragment>', `#include <color_fragment>
-   float px=length(fwidth(vP)); float A=max(vAo,.04); float big=fb(vP*vec3(.11,.16,.11)), mid=fb(vP*vec3(.7,.9,.7)), fine=px<.12?vn(vP*9.):.5; float vert=1.-abs(vN0.y);
+   float px=length(fwidth(vP)); float A=max(vAo,.04);${u.clean ? ` /* clean paint: the baked shade stays only faintly on walls, a little more under a deck */ A=mix(1.,A,mix(${(+u.clean).toFixed(2)},min(1.,${(+u.clean).toFixed(2)}+.25),step(vN0.y,-.5)));` : ''} float big=fb(vP*vec3(.11,.16,.11)), mid=fb(vP*vec3(.7,.9,.7)), fine=px<.12?vn(vP*9.):.5; float vert=1.-abs(vN0.y);
    float strk=fb(vec3(vP.x*1.7,vP.y*.10,vP.z*1.7)+3.)*vn(vec3(vP.x*5.3,vP.y*.22,vP.z*5.3)); strk=smoothstep(.22,.46,strk)*vert;
    vec3 c0=diffuseColor.rgb; c0*=1.+(big-.5)*.34*${u.dirt.toFixed(2)}*2.+(mid-.5)*.20+(fine-.5)*.07; float lum=dot(c0,vec3(.3,.6,.1));
    c0=mix(c0,vec3(lum)*.9+vec3(.035,.034,.030),smoothstep(.42,.75,big)*.30*${u.dirt.toFixed(2)});
