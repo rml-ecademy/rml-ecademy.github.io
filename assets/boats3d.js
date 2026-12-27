@@ -1,6 +1,6 @@
 /* Survival craft of MV ECADEMY EXPLORER: liferafts in their cradles with the chain gate in the railing, the A-frame davit of the free-fall lifeboat, and the rescue boat in its chocks. Ship coordinates: x forward from the after perpendicular, y up from the keel, z to starboard */
 import * as THREE from 'three';
-import { tex, ones } from './explorer3d.js?v=a1f8761f';
+import { tex, ones } from './explorer3d.js?v=7b733a8a';
 import { buildFF, buildDoor, buildRollers, canopy, houseGLSL, AFT } from './ffboat.js?v=c74e1b80';
 import { makeInside } from './ffinside.js?v=ff340a55';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';

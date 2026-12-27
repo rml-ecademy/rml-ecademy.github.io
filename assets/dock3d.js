@@ -5,9 +5,9 @@ import { Water } from './water3d.js?v=c034bce6';
 import { EXRLoader } from './three-0.160.0/addons/loaders/EXRLoader.js';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { gunzipSync } from './three-0.160.0/addons/libs/fflate.module.js';
-import { punch, sky as skyDome, harbourWater, concrete, nature } from './harbour3d.js?v=65c59d97';
-import { makeShip } from './ship3d.js?v=51539fc3';
-import { NOISE, ones, weather } from './explorer3d.js?v=a1f8761f';
+import { punch, sky as skyDome, harbourWater, concrete, nature } from './harbour3d.js?v=d7733a71';
+import { makeShip } from './ship3d.js?v=ef5997fa';
+import { NOISE, ones, weather } from './explorer3d.js?v=7b733a8a';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), cl = (v, a, b) => Math.max(a, Math.min(b, v)), url = p => new URL(p, import.meta.url).href;
 const L2 = 92.5, DK = 18, Q = 3.6 /* the quay above the water */, OFF = 1.88 /* our ship is 32.26 m wide, the figures of the simulator are for 28.5 m: the ship is drawn this much farther out, so her side stands on the fenders when the simulator says so */;
