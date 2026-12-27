@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=ffca73ee';
 import { makeMob } from './mob3d.js?v=9b3758bc';
-import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=4a6c4e42';
+import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=e142d6e5';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=59fea9bb';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
@@ -240,5 +240,5 @@ export async function makeShip(buf, o = {}) {
   sign('SAFETY FIRST', 14, 1.02, .80, 29.89, '#8c0806', .32); sign(IMO, 8, .9, .56, 27.07, '#06080a', .16);
   const rd = new THREE.Object3D();
   const lsa = makeBoats(M, std, hi, fbo, BA); G.add(lsa.group);
-  return { group: G, lead, mob, fflb: lsa.fflb, shut: lsa.shut, winches, anchors, model: 'own', cfg: F, craneFor: (h, other) => h > 3 ? 0 : h === 3 && other === 4 ? 1 : 3 - h, holds, cranes, crane: M.crane, mats: M, P, propeller: pr, scanner: rd, markPoint(k, side, z) { const q = P(MARK[k][0], z), e = P(MARK[k][0] + .3, z), n = V(-(e[2] - q[2]), 0, .3).normalize(); return { p: V(q[0], q[1], q[2] * side), n: V(n.x, 0, n.z * side) }; } };
+  return { group: G, lead, mob, fflb: lsa.fflb, shut: lsa.shut, damp: lsa.damp, ways: lsa.ways, winches, anchors, model: 'own', cfg: F, craneFor: (h, other) => h > 3 ? 0 : h === 3 && other === 4 ? 1 : 3 - h, holds, cranes, crane: M.crane, mats: M, P, propeller: pr, scanner: rd, markPoint(k, side, z) { const q = P(MARK[k][0], z), e = P(MARK[k][0] + .3, z), n = V(-(e[2] - q[2]), 0, .3).normalize(); return { p: V(q[0], q[1], q[2] * side), n: V(n.x, 0, n.z * side) }; } };
 }
