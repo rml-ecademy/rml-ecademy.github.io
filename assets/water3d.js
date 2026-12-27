@@ -214,7 +214,7 @@ class Water extends Mesh {
 
 		scope.material = material;
 
-		scope.every = 2; let count = 0; const last = new Matrix4();
+		scope.every = 2; scope.hold = null; /* hold(true) hides what is not ready to be drawn in the reflection, hold(false) shows it again */ scope.rt = renderTarget; let count = 0; const last = new Matrix4();
 		scope.onBeforeRender = function ( renderer, scene, camera ) {
 			if ( count ++ % scope.every && ( scope.every > 2 || last.equals( camera.matrixWorld ) || count > 3 ) ) return;
 			last.copy( camera.matrixWorld );
@@ -309,7 +309,9 @@ class Water extends Mesh {
 			renderer.state.buffers.depth.setMask( true ); // make sure the depth buffer is writable so it can be properly cleared, see #18897
 
 			if ( renderer.autoClear === false ) renderer.clear();
+			const hold = scope.hold; if ( hold ) hold( true );
 			renderer.render( scene, mirrorCamera );
+			if ( hold ) hold( false );
 
 			scope.visible = true;
 
