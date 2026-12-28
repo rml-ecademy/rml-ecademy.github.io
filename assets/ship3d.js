@@ -1,7 +1,7 @@
 /* MV ECADEMY EXPLORER, our own ship drawn from zero: hull, holds, hatch covers and four cranes that work. The ship file is locked and comes from the hub after login. */
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=7b733a8a';
-import { hatchGear, OUT as HOUT } from './hatch3d.js?v=6f5d4eeb';
+import { hatchGear, OUT as HOUT } from './hatch3d.js?v=5ba25134';
 import { makeMob } from './mob3d.js?v=9b3758bc';
 import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=801f66b3';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=59fea9bb';
