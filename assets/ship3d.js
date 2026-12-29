@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=46c0d8f1';
 import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=41c66232';
 import { makeMob } from './mob3d.js?v=9b3758bc';
-import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=79c584cf';
+import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=80957577';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=77dc783f';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
