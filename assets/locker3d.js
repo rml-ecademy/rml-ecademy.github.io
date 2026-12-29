@@ -2,7 +2,7 @@
    Ship coordinates: x forward from the after perpendicular, y up from the keel, z to starboard. */
 import * as THREE from 'three';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
-import { CUT } from './explorer3d.js?v=7b733a8a';
+import { CUT } from './explorer3d.js?v=46c0d8f1';
 
 export const SHACKLE = 27.5, SHACKLES = 11, TOTAL = SHACKLE * SHACKLES;
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI2 = Math.PI * 2, D = .076, PT = 4 * D, N = Math.floor(TOTAL / PT);

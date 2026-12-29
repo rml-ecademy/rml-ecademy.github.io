@@ -13,9 +13,9 @@ float hLine(float d,float w,float p){return clamp(1.-(d-w)/max(p,1e-4),0.,1.)*mi
   float hRow=floor(hV/2.55), hs=abs(fract(hV/2.55+.5)-.5)*2.55, hx=fract(hU/10.4+hRow*.5+.5)-.5, hb=abs(hx)*10.4;
   float hSeam=max(hLine(hs,.007,hp),hLine(hb,.007,hp));
   float hW=${red ? '0.' : `smoothstep(-.5,.5,(vP.y-${LINE.toFixed(2)})/max(hp,.004))`};
-  float hC=fb(vP*vec3(.20,.26,.20)+5.), hG=${hi ? 'vn(vec3(vP.x*.13,hV*2.1,vP.z*.13)+9.)' : '.5'}, hD=fb(vec3(hU*6.5,vP.y*.16,3.))*smoothstep(.45,.70,vn(vec3(hU*.45,vP.y*.20,7.)));
-  vec3 hR=mix(vec3(.145,.0115,.0070),vec3(.195,.0175,.0105),smoothstep(.32,.68,hC)); hR=mix(hR,vec3(.230,.0270,.0165),smoothstep(.52,.70,hG)*.38); hR=mix(hR,vec3(.090,.0120,.0080),smoothstep(.38,.60,hD)*.20);
-  vec3 hK=mix(vec3(.0085,.0200,.0440),vec3(.0125,.0290,.0600),smoothstep(.32,.68,hC)); hK=mix(hK,vec3(.0210,.0420,.0760),smoothstep(.54,.72,hG)*.30); hK=mix(hK,vec3(.075,.044,.026),smoothstep(.40,.62,hD)*.08);
+  float hC=fb(vP*vec3(.20,.26,.20)+5.), hG=${hi ? 'vn(vec3(vP.x*.13,hV*2.1,vP.z*.13)+9.)' : '.5'}; /* fresh from drydock: no streaks */
+  vec3 hR=mix(vec3(.145,.0115,.0070),vec3(.195,.0175,.0105),smoothstep(.32,.68,hC)); hR=mix(hR,vec3(.230,.0270,.0165),smoothstep(.52,.70,hG)*.38);
+  vec3 hK=mix(vec3(.0085,.0200,.0440),vec3(.0125,.0290,.0600),smoothstep(.32,.68,hC)); hK=mix(hK,vec3(.0210,.0420,.0760),smoothstep(.54,.72,hG)*.30);
   vec3 hc=mix(hR,hK,hW); ${red ? '' : `hc=mix(hc,vec3(.60,.61,.58),hLine(abs(vP.y-${(LINE + .09).toFixed(2)}),.09,hp));`}
   hc*=1.-hSeam*.30;
   ${red ? '' : `/* sea chests: a frame and bars */ { vec2 q=vec2(abs(vP.x-33.2)-1.05,vP.y-3.55); q.x=abs(q.x); q.y=abs(q.y); if(!hB&&!hE&&q.x<.62&&q.y<.52){ float fr=step(.53,q.x)+step(.43,q.y), br=fract(vP.x/.115); float bar=smoothstep(.30-hp*9.,.30+hp*9.,abs(br-.5)*2.); hc=fr>0.?hc*.80:mix(vec3(.004),hc*.85,mix(bar,.55,smoothstep(.03,.09,hp))); } }`}
