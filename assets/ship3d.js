@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=46c0d8f1';
 import { rescueDavit } from './davit3d.js?v=c9f6b3e5';
-import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=0ca0ddf8';
+import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=95e2d41b';
 import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=927b3256';
 import { makeMob } from './mob3d.js?v=9b3758bc';
 import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=5deb2cfa';
