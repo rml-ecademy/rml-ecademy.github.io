@@ -6,7 +6,7 @@ import { EXRLoader } from './three-0.160.0/addons/loaders/EXRLoader.js';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { gunzipSync } from './three-0.160.0/addons/libs/fflate.module.js';
 import { punch, sky as skyDome, harbourWater, concrete, nature } from './harbour3d.js?v=1355c959';
-import { makeShip } from './ship3d.js?v=bd529abd';
+import { makeShip } from './ship3d.js?v=ede251d2';
 import { NOISE, ones, weather } from './explorer3d.js?v=46c0d8f1';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), cl = (v, a, b) => Math.max(a, Math.min(b, v)), url = p => new URL(p, import.meta.url).href;
