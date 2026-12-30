@@ -1,11 +1,11 @@
 /* MV ECADEMY EXPLORER, our own ship drawn from zero: hull, holds, hatch covers and four cranes that work. The ship file is locked and comes from the hub after login. */
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=46c0d8f1';
-import { rescueDavit } from './davit3d.js?v=b721ce2a';
+import { rescueDavit } from './davit3d.js?v=213dcd3b';
 import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=95e2d41b';
 import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=c280c4df';
 import { makeMob } from './mob3d.js?v=9b3758bc';
-import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=5deb2cfa';
+import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=5696b808';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=77dc783f';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
@@ -278,5 +278,5 @@ export async function makeShip(buf, o = {}) {
   sign('SAFETY FIRST', 14, 1.02, .80, 29.89, '#8c0806', .32); sign(IMO, 8, .9, .56, 27.07, '#06080a', .16);
   const rd = new THREE.Object3D();
   const lsa = makeBoats(M, std, hi, fbo, BA); G.add(lsa.group); roundPorts(G, M, std, hi, lsa.ways); /* the dark backing behind the after windows of the bridge stood across the battery room */ G.traverse(o => { if (!o.isMesh || o.name !== 'st_dark') return; o.updateMatrix(); const g = o.geometry, a = g.attributes.position, v = V(0, 0, 0), ix = g.index ? g.index.array : Uint32Array.from({ length: a.count }, (_, i) => i), K = [], out = i => { v.fromBufferAttribute(a, i).applyMatrix4(o.matrix); return v.x > 18.6 && v.x < 18.72 && v.y > 33.1 && v.y < 34.7 && v.z > -2.3 && v.z < 4.45; }; for (let i = 0; i < ix.length; i += 3) if (!(out(ix[i]) && out(ix[i + 1]) && out(ix[i + 2]))) K.push(ix[i], ix[i + 1], ix[i + 2]); if (K.length < ix.length) { o.geometry = g.clone(); o.geometry.setIndex(K); } });
-  return { group: G, lead, names, hcov, access, wbt, resc, deckLine, mob, fflb: lsa.fflb, shut: lsa.shut, damp: lsa.damp, bvent: lsa.bvent, spray: lsa.spray, ways: lsa.ways, winches, anchors, model: 'own', cfg: F, craneFor: (h, other) => h > 3 ? 0 : h === 3 && other === 4 ? 1 : 3 - h, holds, cranes, crane: M.crane, mats: M, P, propeller: pr, scanner: rd, markPoint(k, side, z) { const q = P(MARK[k][0], z), e = P(MARK[k][0] + .3, z), n = V(-(e[2] - q[2]), 0, .3).normalize(); return { p: V(q[0], q[1], q[2] * side), n: V(n.x, 0, n.z * side) }; } };
+  return { group: G, lead, names, hcov, access, wbt, resc, deckLine, mob, fflb: lsa.fflb, rboat: lsa.resc, shut: lsa.shut, damp: lsa.damp, bvent: lsa.bvent, spray: lsa.spray, ways: lsa.ways, winches, anchors, model: 'own', cfg: F, craneFor: (h, other) => h > 3 ? 0 : h === 3 && other === 4 ? 1 : 3 - h, holds, cranes, crane: M.crane, mats: M, P, propeller: pr, scanner: rd, markPoint(k, side, z) { const q = P(MARK[k][0], z), e = P(MARK[k][0] + .3, z), n = V(-(e[2] - q[2]), 0, .3).normalize(); return { p: V(q[0], q[1], q[2] * side), n: V(n.x, 0, n.z * side) }; } };
 }
