@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=46c0d8f1';
 import { rescueDavit } from './davit3d.js?v=213dcd3b';
-import { gangways, GATES, oldGway } from './gangway3d.js?v=10a51ba0';
+import { gangways, GATES, oldGway } from './gangway3d.js?v=e51f36ff';
 import { bridgeTop, oldBridge } from './bridge3d.js?v=0fb93791';
 import { wheelhouse, oldHouse } from './wheelhouse3d.js?v=2a6d1146';
 import { ventWheels, oldVent } from './vents3d.js?v=e5031f62';
