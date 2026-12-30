@@ -2,10 +2,11 @@
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=46c0d8f1';
 import { rescueDavit } from './davit3d.js?v=213dcd3b';
+import { ventWheels } from './vents3d.js?v=d5330ef5';
 import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=93af432d';
 import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=67b8ca33';
 import { makeMob } from './mob3d.js?v=9b3758bc';
-import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=d643d9ce';
+import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=694cefa7';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=77dc783f';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
@@ -240,7 +241,7 @@ export async function makeShip(buf, o = {}) {
     if (N === 4) { pair(0, 1, 1); pair(3, 2, -1); } else { single(0, 1, .66, 20.55); single(1, -1, HOUT, Y); }
     return { x: (x0 + x1) / 2, floor: y0, full: F.full - y0, open: 0, set(v) { this.open = v; const g = hcov[h]; if (g) { /* first the cover rests on the stop pads, then the hooks drop. Closing goes the other way round */ g.pairs.forEach(q => { q.set(Math.min(1, v / .95)); q.hook(Math.max(0, Math.min(1, (v - .955) / .045))); }); g.cleat(v > .001 ? 0 : 1); } }, cargo(fr, col, peak = 1) { cg.visible = fr > .003; cm.color.set(col); cg.position.y = y0 + fr * (F.full - y0) - .2; const q = 2.6 * peak * Math.min(1, fr * 6) * (fr > .93 ? .5 : 1); for (let k = 0; k < hp.count; k++) { const x = sx[k * 3], z = sx[k * 3 + 2], r = Math.hypot(x / (il / 2), z / (ihw / 2)); hp.setY(k, q * (1 - r) * .8 + (sn[k] - .5) * .24); } hp.needsUpdate = true; heap.computeVertexNormals(); } }; });
   const access = holdAccess({ G, M, holds: HOLD });
-  const wbt = ballastManholes({ hi, G, M, deckY: id => id === 'FPT' ? 20.36 : 18 }); wbt.air = ballastAir({ hi, G, M, deckY: id => id === 'FPT' ? 20.36 : 18 }); sideBitts({ G, M }); const resc = rescueDavit({ G, M });
+  const wbt = ballastManholes({ hi, G, M, deckY: id => id === 'FPT' ? 20.36 : 18 }); wbt.air = ballastAir({ hi, G, M, deckY: id => id === 'FPT' ? 20.36 : 18 }); sideBitts({ G, M }); const vents = ventWheels({ G, M, hi }); const resc = rescueDavit({ G, M });
   const hcov = hatchGear({ G, M, pairs, std });
   /* jib rests. Each crane post carries a bracket straight out to port and to starboard, square to the ship, with a walkway, a post and a saddle with rubber pads. The cranes stow in pairs, facing each other: crane 4 looks forward and lies in the port saddle of crane 3, crane 3 looks aft and lies in the starboard saddle of crane 4. Cranes 2 and 1 do the same */
   const RA = Math.asin(RZ / RR0), RS = TWR.map((q, i) => i % 2 ? Math.PI + RA : RA);
@@ -278,5 +279,5 @@ export async function makeShip(buf, o = {}) {
   sign('SAFETY FIRST', 14, 1.02, .80, 29.89, '#8c0806', .32); sign(IMO, 8, .9, .56, 27.07, '#06080a', .16);
   const rd = new THREE.Object3D();
   const lsa = makeBoats(M, std, hi, fbo, BA); G.add(lsa.group); roundPorts(G, M, std, hi, lsa.ways); /* the dark backing behind the after windows of the bridge stood across the battery room */ G.traverse(o => { if (!o.isMesh || o.name !== 'st_dark') return; o.updateMatrix(); const g = o.geometry, a = g.attributes.position, v = V(0, 0, 0), ix = g.index ? g.index.array : Uint32Array.from({ length: a.count }, (_, i) => i), K = [], out = i => { v.fromBufferAttribute(a, i).applyMatrix4(o.matrix); return v.x > 18.6 && v.x < 18.72 && v.y > 33.1 && v.y < 34.7 && v.z > -2.3 && v.z < 4.45; }; for (let i = 0; i < ix.length; i += 3) if (!(out(ix[i]) && out(ix[i + 1]) && out(ix[i + 2]))) K.push(ix[i], ix[i + 1], ix[i + 2]); if (K.length < ix.length) { o.geometry = g.clone(); o.geometry.setIndex(K); } });
-  return { group: G, lead, names, hcov, access, wbt, resc, deckLine, mob, fflb: lsa.fflb, rboat: lsa.resc, shut: lsa.shut, damp: lsa.damp, bvent: lsa.bvent, spray: lsa.spray, ways: lsa.ways, winches, anchors, model: 'own', cfg: F, craneFor: (h, other) => h > 3 ? 0 : h === 3 && other === 4 ? 1 : 3 - h, holds, cranes, crane: M.crane, mats: M, P, propeller: pr, scanner: rd, markPoint(k, side, z) { const q = P(MARK[k][0], z), e = P(MARK[k][0] + .3, z), n = V(-(e[2] - q[2]), 0, .3).normalize(); return { p: V(q[0], q[1], q[2] * side), n: V(n.x, 0, n.z * side) }; } };
+  return { group: G, lead, names, hcov, access, wbt, vents, resc, deckLine, mob, fflb: lsa.fflb, rboat: lsa.resc, shut: lsa.shut, damp: lsa.damp, bvent: lsa.bvent, spray: lsa.spray, ways: lsa.ways, winches, anchors, model: 'own', cfg: F, craneFor: (h, other) => h > 3 ? 0 : h === 3 && other === 4 ? 1 : 3 - h, holds, cranes, crane: M.crane, mats: M, P, propeller: pr, scanner: rd, markPoint(k, side, z) { const q = P(MARK[k][0], z), e = P(MARK[k][0] + .3, z), n = V(-(e[2] - q[2]), 0, .3).normalize(); return { p: V(q[0], q[1], q[2] * side), n: V(n.x, 0, n.z * side) }; } };
 }
