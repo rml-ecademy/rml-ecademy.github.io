@@ -2,11 +2,11 @@
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=46c0d8f1';
 import { rescueDavit } from './davit3d.js?v=213dcd3b';
-import { ventWheels } from './vents3d.js?v=d5330ef5';
-import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=93af432d';
+import { ventWheels, oldVent } from './vents3d.js?v=be40b805';
+import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=e2249495';
 import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=67b8ca33';
 import { makeMob } from './mob3d.js?v=9b3758bc';
-import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=694cefa7';
+import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=21a0cd04';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=77dc783f';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
@@ -85,6 +85,7 @@ export async function makeShip(buf, o = {}) {
     /* the running wheels stand close to the end of the panel, so that they carry it all the way until it stands upright */ { const w = /^h([1-4])([12])_(dark|hatch)$/.exec(n); if (w) { const f = +w[2] === 1 ? 1 : -1, c = HOLD[+w[1]][4][+w[2]][f > 0 ? 1 : 0] - f * .474; for (let i = 0; i < nv; i++) if (Math.abs(p[i * 3 + 2]) > 9.337 && Math.abs(p[i * 3] - c) < .18 && (w[3] === 'dark' || Math.abs(p[i * 3] - c) > .10) && p[i * 3 + 1] > 19.9 && p[i * 3 + 1] < 20.45) p[i * 3] += f * .29; } }
     /* the wheels of the covers stand on the trackway, clear above the slots of the cleats */ if (/^h\d\d_dark$/.test(n)) for (let i = 0; i < nv; i++) if (p[i * 3 + 1] > 19.9 && p[i * 3 + 1] < 20.27 && Math.abs(p[i * 3 + 2]) > 7.8) p[i * 3 + 1] += .112;
     /* the drain pipes of the coaming end under the trackway */ if (n === 'st_grey') for (let i = 0; i < nv; i++) { const x = p[i * 3], z = Math.abs(p[i * 3 + 2]); if (x > 30 && x < 163 && p[i * 3 + 1] > 19.9 && p[i * 3 + 1] < 20.03 && (x < 148 ? z > 9.36 && z < 9.62 : z > 7.86 && z < 8.12)) p[i * 3 + 1] = 19.965; }
+    /* the round heads of the mushroom ventilators go, see vents3d.js */ if (n === 'st_white' || n === 'st_pure') { const I0 = new Uint32Array(ib.buffer), out = q => oldVent(p[q * 3], p[q * 3 + 1], p[q * 3 + 2]); for (let i = 0; i < ni; i += 3) if (out(I0[i]) && out(I0[i + 1]) && out(I0[i + 2])) I0[i + 1] = I0[i + 2] = I0[i]; }
     /* the old ventilators and air pipes in the middle of the side deck go. They stand at the railing now, see ballastAir in wbt3d.js */ if (n === 'st_white' || n === 'st_grey') { const I0 = new Uint32Array(ib.buffer), out = q => { const x = p[q * 3], y = p[q * 3 + 1], z = Math.abs(p[q * 3 + 2]); return x > 30 && x < 160 && y > 17.95 && y < 19.25 && (n === 'st_white' ? z > 13.15 && z < 13.85 : z > 13.5 && z < 14.02); }; for (let i = 0; i < ni; i += 3) if (out(I0[i]) && out(I0[i + 1]) && out(I0[i + 2])) I0[i + 1] = I0[i + 2] = I0[i]; }
     /* the after bitts and the roller fairlead stood in the way of the gangway. The bitts stand beside the accommodation now, see sideBitts in wbt3d.js */ if (n === 'st_steel' || n === 'st_grey' || n === 'st_dark') { const I0 = new Uint32Array(ib.buffer), out = q => { const x = p[q * 3], y = p[q * 3 + 1], z = Math.abs(p[q * 3 + 2]); return y > 17.95 && y < 18.95 && (x > 31.2 && x < 33.6 && z > 13.995 && z < 14.95 || x > 33.2 && x < 35.0 && z > 15.38 && z < 15.98); }; for (let i = 0; i < ni; i += 3) if (out(I0[i]) && out(I0[i + 1]) && out(I0[i + 2])) I0[i + 1] = I0[i + 2] = I0[i]; }
     if (n === 'st_steel' || n === 'st_grey') { const I0 = new Uint32Array(ib.buffer), out = q => { const x = p[q * 3], y = p[q * 3 + 1], z = Math.abs(p[q * 3 + 2]); return y > 17.9 && y < 18.66 && (x > 2.5 && x < 4.1 && z > 13.45 && z < 14.05 || x > 6.9 && x < 8.5 && z > 14.45 && z < 15.05); }; for (let i = 0; i < ni; i += 3) if (out(I0[i]) && out(I0[i + 1]) && out(I0[i + 2])) I0[i + 1] = I0[i + 2] = I0[i]; }
