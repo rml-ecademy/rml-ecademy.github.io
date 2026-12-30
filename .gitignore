@@ -1,2 +1,4 @@
 tools/osm_cache/tiles/
 __pycache__/
+gz-*.gz
+srv.pid
