@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } from './explorer3d.js?v=46c0d8f1';
 import { rescueDavit } from './davit3d.js?v=213dcd3b';
-import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=95e2d41b';
+import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=93af432d';
 import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=c280c4df';
 import { makeMob } from './mob3d.js?v=9b3758bc';
 import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=5696b808';
@@ -240,7 +240,7 @@ export async function makeShip(buf, o = {}) {
     if (N === 4) { pair(0, 1, 1); pair(3, 2, -1); } else { single(0, 1, .66, 20.55); single(1, -1, HOUT, Y); }
     return { x: (x0 + x1) / 2, floor: y0, full: F.full - y0, open: 0, set(v) { this.open = v; const g = hcov[h]; if (g) { /* first the cover rests on the stop pads, then the hooks drop. Closing goes the other way round */ g.pairs.forEach(q => { q.set(Math.min(1, v / .95)); q.hook(Math.max(0, Math.min(1, (v - .955) / .045))); }); g.cleat(v > .001 ? 0 : 1); } }, cargo(fr, col, peak = 1) { cg.visible = fr > .003; cm.color.set(col); cg.position.y = y0 + fr * (F.full - y0) - .2; const q = 2.6 * peak * Math.min(1, fr * 6) * (fr > .93 ? .5 : 1); for (let k = 0; k < hp.count; k++) { const x = sx[k * 3], z = sx[k * 3 + 2], r = Math.hypot(x / (il / 2), z / (ihw / 2)); hp.setY(k, q * (1 - r) * .8 + (sn[k] - .5) * .24); } hp.needsUpdate = true; heap.computeVertexNormals(); } }; });
   const access = holdAccess({ G, M, holds: HOLD });
-  const wbt = ballastManholes({ G, M, deckY: id => id === 'FPT' ? 20.36 : 18 }); wbt.air = ballastAir({ G, M, deckY: id => id === 'FPT' ? 20.36 : 18 }); sideBitts({ G, M }); const resc = rescueDavit({ G, M });
+  const wbt = ballastManholes({ hi, G, M, deckY: id => id === 'FPT' ? 20.36 : 18 }); wbt.air = ballastAir({ hi, G, M, deckY: id => id === 'FPT' ? 20.36 : 18 }); sideBitts({ G, M }); const resc = rescueDavit({ G, M });
   const hcov = hatchGear({ G, M, pairs, std });
   /* jib rests. Each crane post carries a bracket straight out to port and to starboard, square to the ship, with a walkway, a post and a saddle with rubber pads. The cranes stow in pairs, facing each other: crane 4 looks forward and lies in the port saddle of crane 3, crane 3 looks aft and lies in the starboard saddle of crane 4. Cranes 2 and 1 do the same */
   const RA = Math.asin(RZ / RR0), RS = TWR.map((q, i) => i % 2 ? Math.PI + RA : RA);
