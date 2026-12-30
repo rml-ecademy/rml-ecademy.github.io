@@ -11,7 +11,7 @@ export const oldVent = (x, y, z) => VENTS.some(([, , k, [X, Y, Z]]) => k !== 's'
 export const VENTS = [...[4, 3, 2, 1].flatMap((n, i) => { const x0 = [57.8, 87.4, 117.0, 146.6][i]; return [[0, -3.5], [2.7, -3.5], [0, 3.5], [2.7, 3.5]].map(([d, z], k) => ['m' + n, k, 'm', [x0 + d, 20.80, z], ['MAST HOUSE', 'No.' + n]]); }),
   ['fs', 0, 'f', [167.2, 20.35, -3.6], ['BOSUN', 'STORE']], ['fs', 1, 'f', [167.2, 20.35, 3.6], ['BOSUN', 'STORE']], ['fs', 2, 's', [165.4, 20.35, -12.9], ['BOSUN', 'STORE']],
   ['pr', 0, 's', [164.5, 20.35, 12.75], ['PAINT', 'ROOM']], ['pr', 1, 's', [166.0, 20.35, 14.75], ['PAINT', 'ROOM']],
-  ['wh', 0, 'w', [25.4, 34.85, 0], ['WHEEL', 'HOUSE']], ['br', 0, 'b', [19.9, 34.86, 1.55], ['BATTERY ROOM', 'KEEP OPEN', 'CLOSE ONLY', 'IN FIRE']]];
+  ['wh', 0, 'w', [23.0, 34.85, -4.2], ['WHEEL', 'HOUSE']], ['br', 0, 'b', [19.9, 34.86, 1.55], ['BATTERY ROOM', 'KEEP OPEN', 'CLOSE ONLY', 'IN FIRE']]];
 /* place of the indicator rod on the top: behind the wheel, seen from the front */
 const rod = (z, R) => { const a = z < -.1 ? -.95 : .95, e = a + 2.5; return [Math.cos(e) * R * .37, Math.sin(e) * R * .37]; };
 export function ventWheels({ G, M, hi = true }) {
