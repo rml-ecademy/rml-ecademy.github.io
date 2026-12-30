@@ -4,7 +4,7 @@ import { weather, tex, ones, makeCrane, moorFit, FIT, sternB, L, B, D, MARK } fr
 import { rescueDavit } from './davit3d.js?v=213dcd3b';
 import { gangways, GATES, oldGway } from './gangway3d.js?v=10a51ba0';
 import { bridgeTop, oldBridge } from './bridge3d.js?v=0fb93791';
-import { wheelhouse, oldHouse } from './wheelhouse3d.js?v=378e969f';
+import { wheelhouse, oldHouse } from './wheelhouse3d.js?v=2a6d1146';
 import { ventWheels, oldVent } from './vents3d.js?v=e5031f62';
 import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=802ab9de';
 import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=67b8ca33';
