@@ -9,7 +9,7 @@ import { ventWheels, oldVent } from './vents3d.js?v=e5031f62';
 import { ballastManholes, ballastAir, sideBitts } from './wbt3d.js?v=802ab9de';
 import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=67b8ca33';
 import { makeMob } from './mob3d.js?v=9b3758bc';
-import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=fca58461';
+import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=12f3fd86';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=77dc783f';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
