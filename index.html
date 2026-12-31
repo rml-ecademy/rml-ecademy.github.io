@@ -3677,6 +3677,7 @@ wefax: { title: 'Weather Fax Receiver & Chart Reading', src: 'app-wefax', file: 
   const linkError = hp.get('error_description');
   let FROM_LINK = hp.has('access_token');                    // arrived from Google / an emailed link (supabase-js clears the hash itself)
   const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
+  window.ECADEMY_ECDIS = (fn, args) => /^ecdis_(my_tasks|submit|admin_assign|admin_close|admin_list)$/.test(fn) ? sb.rpc(fn, args) : Promise.reject(new Error('not allowed'));   // ECDIS: assigned voyages, one-time submission and scores (the database checks who is asking)
   if (AFF_NEW) { try { let v = localStorage.getItem('ecad_vis'); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('ecad_vis', v); } sb.rpc('aff_click', { p_code: AFF_CODE, p_visitor: v }).then(() => {}, () => {}); } catch (_) {} }
   window.ECADEMY_SB = sb;
 
