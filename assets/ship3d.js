@@ -11,7 +11,7 @@ import { hatchGear, holdAccess, OUT as HOUT } from './hatch3d.js?v=1a380253';
 import { fireStations, oldBox } from './fire3d.js?v=cf1265e4';
 import { houseStairs, stairRail, oldPost } from './stairs3d.js?v=0d5a4887';
 import { makeMob } from './mob3d.js?v=9b3758bc';
-import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=26af02f0';
+import { makeBoats, oldPiece, boatPiece, gateGLSL, SZ, rampPiece, oldStrut } from './boats3d.js?v=619d8c91';
 import { hullPaint, bronzePaint, anodes } from './hull3d.js?v=77dc783f';
 import { mergeGeometries } from './three-0.160.0/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from './three-0.160.0/addons/libs/meshopt_decoder.module.js';
