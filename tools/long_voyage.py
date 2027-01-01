@@ -58,13 +58,13 @@ def main():
         inold = lambda x, y: any(q[0] <= x <= q[2] and q[1] <= y <= q[3] for q in boxes)
         for c in b["cells"]:
             e = E.get(c["id"])
-            if c["band"] == 1 or not e or c["id"] in seen: continue
+            if c["band"] == 1 or not e: continue
             bb = e[3]
             if any(q[0] <= bb[0] + .05 and q[1] <= bb[1] + .05 and q[2] >= bb[2] - .05 and q[3] >= bb[3] - .05 for q in boxes): continue
             if far(bb, REACH[c["band"]]): continue
-            seen.add(c["id"]); X = c["box"]
-            cells.append(dict(id=c["id"], band=c["band"], name=c["name"], src=p, kx=round(k, 8), dx=f4(dx), dy=f4(dy), box=[f4(X[0] * k + dx), f4(X[1] + dy), f4(X[2] * k + dx), f4(X[3] + dy)], res=c["res"], rx=round(c["res"] * k, 8), nx=c["nx"], ny=c["ny"], x0=f4(c["x0"] * k + dx), y0=f4(c["y0"] + dy), real=c["real"], coast=c.get("coast"), **(dict(na=1) if not_held(c, bb) else {})))
-            enc.append(e[:4] + [e[4], e[6], e[6]] + e[7:])
+            ID = c["id"] + ("A" if c["id"] in seen else ""); seen.add(ID); X = c["box"]   # two worldwide packs can use the same number
+            cells.append(dict(id=ID, **(dict(f=c["id"]) if ID != c["id"] else {}), band=c["band"], name=c["name"], src=p, kx=round(k, 8), dx=f4(dx), dy=f4(dy), box=[f4(X[0] * k + dx), f4(X[1] + dy), f4(X[2] * k + dx), f4(X[3] + dy)], res=c["res"], rx=round(c["res"] * k, 8), nx=c["nx"], ny=c["ny"], x0=f4(c["x0"] * k + dx), y0=f4(c["y0"] + dy), real=c["real"], coast=c.get("coast"), **(dict(na=1) if not_held(c, bb) else {})))
+            enc.append([ID] + e[1:4] + [e[4], e[6], e[6]] + e[7:])
         near = lambda q, r=70: not far([q[0], q[1], q[0], q[1]], r)
         pts = lambda a: a.get("ring") or a.get("pts") or [a["circle"][:2]]
         def take(J, out, why):
